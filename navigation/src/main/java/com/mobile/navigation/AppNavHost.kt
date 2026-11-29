@@ -1,0 +1,115 @@
+package com.mobile.navigation
+
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalContext
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import com.mobile.core.data.local.ShopPreferences
+import com.mobile.ui.screen.AddInventoryScreen
+import com.mobile.ui.screen.HomeScreen
+import com.mobile.ui.screen.InventoryListScreen
+import com.mobile.ui.screen.OnboardingScreen
+import com.mobile.ui.screen.ShopSetupScreen
+import com.mobile.ui.screen.SplashScreen
+import com.mobile.ui.viewmodel.AddInventoryViewModel
+import com.mobile.ui.viewmodel.InventoryListViewModel
+
+@Composable
+fun AppNavHost(
+    navController: NavHostController = rememberNavController()
+) {
+    val context = LocalContext.current
+    val prefs = remember(context) { ShopPreferences(context) }
+
+    NavHost(
+        navController = navController,
+        startDestination = AppRoutes.SPLASH
+    ) {
+        composable(AppRoutes.SPLASH) {
+            SplashScreen(
+                onSplashFinished = {
+                    val destination = if (prefs.isSetupComplete) {
+                        AppRoutes.HOME
+                    } else {
+                        AppRoutes.ONBOARDING
+                    }
+                    navController.navigate(destination) {
+                        popUpTo(AppRoutes.SPLASH) { inclusive = true }
+                    }
+                }
+            )
+        }
+
+        composable(AppRoutes.ONBOARDING) {
+            OnboardingScreen(
+                onOnboardingFinished = {
+                    navController.navigate(AppRoutes.SETUP) {
+                        popUpTo(AppRoutes.ONBOARDING) { inclusive = true }
+                    }
+                }
+            )
+        }
+
+        composable(AppRoutes.SETUP) {
+            ShopSetupScreen(
+                initialShopName = prefs.shopName,
+                initialLogoUri = prefs.shopLogoUri,
+                initialBusinessType = prefs.businessType,
+                onSetupComplete = { newShopName, newLogoUri, newBusinessType ->
+                    prefs.shopName = newShopName
+                    prefs.shopLogoUri = newLogoUri
+                    prefs.businessType = newBusinessType
+                    prefs.isSetupComplete = true
+
+                    navController.navigate(AppRoutes.HOME) {
+                        popUpTo(AppRoutes.SETUP) { inclusive = true }
+                    }
+                }
+            )
+        }
+
+        composable(AppRoutes.HOME) {
+            HomeScreen(
+                shopName = prefs.shopName,
+                logoUri = prefs.shopLogoUri,
+                businessType = prefs.businessType,
+                onEditShopClick = {
+                    navController.navigate(AppRoutes.SETUP)
+                },
+                onInventoryClick = {
+                    navController.navigate(AppRoutes.INVENTORY)
+                }
+            )
+        }
+
+        composable(AppRoutes.INVENTORY) {
+            val viewModel: InventoryListViewModel = hiltViewModel()
+            InventoryListScreen(
+                viewModel = viewModel,
+                onBackClick = {
+                    navController.popBackStack()
+                },
+                onAddItemClick = {
+                    navController.navigate(AppRoutes.ADD_INVENTORY)
+                }
+            )
+        }
+
+        composable(AppRoutes.ADD_INVENTORY) {
+            val viewModel: AddInventoryViewModel = hiltViewModel()
+            AddInventoryScreen(
+                viewModel = viewModel,
+                onBackClick = {
+                    navController.popBackStack()
+                },
+                onSaveSuccess = {
+                    navController.popBackStack()
+                }
+            )
+        }
+    }
+}

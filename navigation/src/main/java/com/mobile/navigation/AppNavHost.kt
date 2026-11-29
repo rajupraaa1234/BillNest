@@ -13,10 +13,12 @@ import com.mobile.ui.screen.AddInventoryScreen
 import com.mobile.ui.screen.HomeScreen
 import com.mobile.ui.screen.InventoryListScreen
 import com.mobile.ui.screen.OnboardingScreen
+import com.mobile.ui.screen.ProductListScreen
 import com.mobile.ui.screen.ShopSetupScreen
 import com.mobile.ui.screen.SplashScreen
 import com.mobile.ui.viewmodel.AddInventoryViewModel
 import com.mobile.ui.viewmodel.InventoryListViewModel
+import com.mobile.ui.viewmodel.ProductListViewModel
 
 @Composable
 fun AppNavHost(
@@ -82,6 +84,22 @@ fun AppNavHost(
                 },
                 onInventoryClick = {
                     navController.navigate(AppRoutes.INVENTORY)
+                },
+                onProductsClick = {
+                    navController.navigate(AppRoutes.PRODUCTS)
+                }
+            )
+        }
+
+        composable(AppRoutes.PRODUCTS) {
+            val viewModel: ProductListViewModel = hiltViewModel()
+            ProductListScreen(
+                viewModel = viewModel,
+                onBackClick = {
+                    navController.popBackStack()
+                },
+                onAddProductClick = {
+                    navController.navigate(AppRoutes.ADD_INVENTORY)
                 }
             )
         }

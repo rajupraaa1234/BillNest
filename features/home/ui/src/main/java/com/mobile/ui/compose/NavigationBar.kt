@@ -22,7 +22,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 @Composable
-internal fun NavigationBar() {
+internal fun NavigationBar(
+    onProductsClick: () -> Unit = {}
+) {
     var selectedTab by remember { mutableIntStateOf(0) }
     NavigationBar(
         containerColor = Color.White,
@@ -40,7 +42,12 @@ internal fun NavigationBar() {
             val isSelected = selectedTab == index
             NavigationBarItem(
                 selected = isSelected,
-                onClick = { selectedTab = index },
+                onClick = {
+                    selectedTab = index
+                    if (index == 1) {
+                        onProductsClick()
+                    }
+                },
                 icon = {
                     Icon(
                         imageVector = icon,

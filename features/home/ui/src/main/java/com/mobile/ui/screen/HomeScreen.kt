@@ -32,7 +32,8 @@ fun HomeScreen(
     logoUri: String?,
     businessType: String,
     onEditShopClick: () -> Unit,
-    onInventoryClick: () -> Unit = {}
+    onInventoryClick: () -> Unit = {},
+    onProductsClick: () -> Unit = {}
 ) {
 
     Scaffold(
@@ -60,7 +61,8 @@ fun HomeScreen(
             CustomButton({}, "New Sale")
             QuickActionGrid(
                 onQuickActionClick = {},
-                onInventoryClick = onInventoryClick
+                onInventoryClick = onInventoryClick,
+                onProductsClick = onProductsClick
             )
             Spacer(modifier = Modifier.height(16.dp))
         }

@@ -13,3 +13,28 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# Gradle generated files
+.gradle/
+**/build/
+
+# Kotlin generated files
+.kotlin/
+
+# Android Studio
+.idea/caches/
+.idea/workspace.xml
+.idea/tasks.xml
+*.iml
+
+# Local machine configuration
+local.properties
+
+# Generated binaries
+*.class
+*.jar
+*.apk
+*.aab
+
+# macOS
+.DS_Store

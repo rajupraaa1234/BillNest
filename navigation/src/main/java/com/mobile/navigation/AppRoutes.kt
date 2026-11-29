@@ -5,6 +5,7 @@ object AppRoutes {
     const val ONBOARDING = "onboarding"
     const val SETUP = "setup"
     const val HOME = "home"
+    const val PRODUCTS = "products"
     const val INVENTORY = "inventory"
     const val ADD_INVENTORY = "add_inventory"
 }

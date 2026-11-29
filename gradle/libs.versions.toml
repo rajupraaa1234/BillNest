@@ -17,14 +17,20 @@ lifecycle = "2.9.0"
 retrofit = "2.11.0"
 okhttp = "4.12.0"
 hilt = "2.59.2"
-ksp = "2.3.7"
+ksp = "2.0.21-1.0.28"
+room = "2.6.1"
 mockk = "1.13.17"
 work_version = "2.12.0"
 coroutines-test = "1.10.2"
 hiltWork = "1.2.0"
 hiltCommon = "1.4.0"
+androidx-hilt = "1.2.0"
+
 
 [libraries]
+room-runtime = { group = "androidx.room", name = "room-runtime", version.ref = "room" }
+room-compiler = { group = "androidx.room", name = "room-compiler", version.ref = "room" }
+room-ktx = { group = "androidx.room", name = "room-ktx", version.ref = "room" }
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }
@@ -52,6 +58,11 @@ lifecycle-viewmodel-compose = { module = "androidx.lifecycle:lifecycle-viewmodel
 javax-inject = { module = "javax.inject:javax.inject", version = "1" }
 compose-material-icons-core = { module = "androidx.compose.material:material-icons-core", version = "1.7.8" }
 compose-material-icons-extended = { module = "androidx.compose.material:material-icons-extended", version = "1.7.8" }
+hilt-navigation-compose = { group = "androidx.hilt", name = "hilt-navigation-compose", version.ref = "androidx-hilt" }
+
+
+#noinspection SimilarGradleDependency
+androidx-navigation-compose = { module = "androidx.navigation:navigation-compose", version = "2.9.6" }
 
 #Unit Test
 mockk = { module = "io.mockk:mockk", version.ref = "mockk" }

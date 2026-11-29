@@ -20,6 +20,7 @@
             <option value="$PROJECT_DIR$/features/onboarding/ui" />
             <option value="$PROJECT_DIR$/features/shopsetup" />
             <option value="$PROJECT_DIR$/features/shopsetup/ui" />
+            <option value="$PROJECT_DIR$/navigation" />
           </set>
         </option>
       </GradleProjectSettings>

@@ -1,0 +1,10 @@
+package com.mobile.navigation
+
+object AppRoutes {
+    const val SPLASH = "splash"
+    const val ONBOARDING = "onboarding"
+    const val SETUP = "setup"
+    const val HOME = "home"
+    const val INVENTORY = "inventory"
+    const val ADD_INVENTORY = "add_inventory"
+}

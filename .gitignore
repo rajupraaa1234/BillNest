@@ -38,3 +38,7 @@ local.properties
 
 # macOS
 .DS_Store
+
+# Gradle generated files
+.gradle/
+**/build/

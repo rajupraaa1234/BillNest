@@ -19,8 +19,13 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -65,7 +70,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -100,6 +108,13 @@ fun BillingScreen(
 ) {
     val uiState by viewModel.uiState.collectAsState()
     val context = LocalContext.current
+    val keyboardController = LocalSoftwareKeyboardController.current
+    val focusManager = LocalFocusManager.current
+
+    fun hideKeyboard() {
+        keyboardController?.hide()
+        focusManager.clearFocus()
+    }
 
     val categories = listOf("All", "Grocery", "General", "Medical", "Clothing", "Electronics", "Other")
     val paymentModes = listOf("CASH", "UPI", "CARD")
@@ -114,6 +129,9 @@ fun BillingScreen(
     }
 
     Scaffold(
+        modifier = Modifier
+            .fillMaxSize()
+            .imePadding(),
         topBar = {
             TopAppBar(
                 title = {
@@ -197,6 +215,11 @@ fun BillingScreen(
                         )
                     },
                     singleLine = true,
+                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                    keyboardActions = KeyboardActions(
+                        onSearch = { hideKeyboard() },
+                        onDone = { hideKeyboard() }
+                    ),
                     colors = OutlinedTextFieldDefaults.colors(
                         focusedBorderColor = Color(0xFF673AB7),
                         unfocusedBorderColor = Color.LightGray.copy(alpha = 0.5f),
@@ -226,7 +249,10 @@ fun BillingScreen(
                                     if (isSelected) Color(0xFF673AB7) else Color.LightGray.copy(alpha = 0.5f),
                                     RoundedCornerShape(16.dp)
                                 )
-                                .clickable { viewModel.onCategorySelected(category) }
+                                .clickable {
+                                    hideKeyboard()
+                                    viewModel.onCategorySelected(category)
+                                }
                                 .padding(horizontal = 14.dp, vertical = 6.dp)
                         ) {
                             Text(
@@ -280,7 +306,10 @@ fun BillingScreen(
                                 product = product,
                                 remainingStock = remainingStock,
                                 isWeighted = isWeighted,
-                                onAddClick = { viewModel.onProductClick(product) }
+                                onAddClick = {
+                                    hideKeyboard()
+                                    viewModel.onProductClick(product)
+                                }
                             )
                         }
                     }
@@ -289,7 +318,9 @@ fun BillingScreen(
 
             // Bottom Section: Cart Items & Calculations Sheet
             Surface(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .imePadding(),
                 color = Color.White,
                 shadowElevation = 12.dp,
                 shape = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp)
@@ -297,7 +328,8 @@ fun BillingScreen(
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(16.dp),
+                        .padding(16.dp)
+                        .verticalScroll(rememberScrollState()),
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     // Cart Header
@@ -330,7 +362,10 @@ fun BillingScreen(
                                 fontSize = 12.sp,
                                 color = Color.Red,
                                 fontWeight = FontWeight.SemiBold,
-                                modifier = Modifier.clickable { viewModel.clearCart() }
+                                modifier = Modifier.clickable {
+                                    hideKeyboard()
+                                    viewModel.clearCart()
+                                }
                             )
                         }
                     }
@@ -361,12 +396,17 @@ fun BillingScreen(
                                     cartItem = cartItem,
                                     isWeighted = isWeighted,
                                     onQuantityChange = { newQty ->
+                                        hideKeyboard()
                                         viewModel.updateCartQuantity(cartItem.product, newQty)
                                     },
                                     onEditWeight = {
+                                        hideKeyboard()
                                         viewModel.openWeightSelection(cartItem.product)
                                     },
-                                    onRemove = { viewModel.removeFromCart(cartItem.product) }
+                                    onRemove = {
+                                        hideKeyboard()
+                                        viewModel.removeFromCart(cartItem.product)
+                                    }
                                 )
                             }
                         }
@@ -378,7 +418,10 @@ fun BillingScreen(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clickable { isCustomerSectionExpanded = !isCustomerSectionExpanded },
+                            .clickable {
+                                hideKeyboard()
+                                isCustomerSectionExpanded = !isCustomerSectionExpanded
+                            },
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
@@ -407,6 +450,7 @@ fun BillingScreen(
                                     placeholder = { Text("Customer Name") },
                                     modifier = Modifier.weight(1f),
                                     singleLine = true,
+                                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
                                     shape = RoundedCornerShape(8.dp)
                                 )
                                 OutlinedTextField(
@@ -415,7 +459,13 @@ fun BillingScreen(
                                     placeholder = { Text("Phone Number") },
                                     modifier = Modifier.weight(1f),
                                     singleLine = true,
-                                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone),
+                                    keyboardOptions = KeyboardOptions(
+                                        keyboardType = KeyboardType.Phone,
+                                        imeAction = ImeAction.Done
+                                    ),
+                                    keyboardActions = KeyboardActions(
+                                        onDone = { hideKeyboard() }
+                                    ),
                                     shape = RoundedCornerShape(8.dp)
                                 )
                             }
@@ -434,7 +484,10 @@ fun BillingScreen(
                                             .clip(RoundedCornerShape(8.dp))
                                             .background(if (isSelected) Color(0xFF673AB7) else Color(0xFFF8F9FE))
                                             .border(1.dp, if (isSelected) Color(0xFF673AB7) else Color.LightGray, RoundedCornerShape(8.dp))
-                                            .clickable { viewModel.updatePaymentMode(mode) }
+                                            .clickable {
+                                                hideKeyboard()
+                                                viewModel.updatePaymentMode(mode)
+                                            }
                                             .padding(horizontal = 12.dp, vertical = 6.dp)
                                     ) {
                                         Text(
@@ -466,7 +519,10 @@ fun BillingScreen(
                         }
 
                         Button(
-                            onClick = { viewModel.generateAndSaveBill(shouldPrint = true) },
+                            onClick = {
+                                hideKeyboard()
+                                viewModel.generateAndSaveBill(shouldPrint = true)
+                            },
                             enabled = uiState.cartItems.isNotEmpty() && !uiState.isLoading,
                             colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF673AB7)),
                             shape = RoundedCornerShape(12.dp),

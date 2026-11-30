@@ -4,17 +4,21 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import com.mobile.core.data.local.dao.BillDao
 import com.mobile.core.data.local.dao.InventoryDao
+import com.mobile.core.data.local.entity.BillEntity
+import com.mobile.core.data.local.entity.BillItemEntity
 import com.mobile.core.data.local.entity.InventoryEntity
 
 @Database(
-    entities = [InventoryEntity::class],
-    version = 1,
+    entities = [InventoryEntity::class, BillEntity::class, BillItemEntity::class],
+    version = 2,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {
 
     abstract fun inventoryDao(): InventoryDao
+    abstract fun billDao(): BillDao
 
     companion object {
         @Volatile
@@ -26,7 +30,9 @@ abstract class AppDatabase : RoomDatabase() {
                     context.applicationContext,
                     AppDatabase::class.java,
                     "billnest_database"
-                ).build()
+                )
+                .fallbackToDestructiveMigration()
+                .build()
                 INSTANCE = instance
                 instance
             }

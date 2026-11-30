@@ -1,0 +1,325 @@
+package com.mobile.ui.viewmodel
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.mobile.core.data.local.ShopPreferences
+import com.mobile.core.data.model.Bill
+import com.mobile.core.data.model.CartItem
+import com.mobile.core.data.model.InventoryItem
+import com.mobile.core.data.printer.BluetoothPrinterDevice
+import com.mobile.core.data.printer.BluetoothPrinterManager
+import com.mobile.core.data.printer.PrinterConnectionState
+import com.mobile.core.data.repository.BillRepository
+import com.mobile.core.data.repository.InventoryRepository
+import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import javax.inject.Inject
+
+@HiltViewModel
+class BillingViewModel @Inject constructor(
+    private val inventoryRepository: InventoryRepository,
+    private val billRepository: BillRepository,
+    private val shopPreferences: ShopPreferences,
+    val printerManager: BluetoothPrinterManager
+) : ViewModel() {
+
+    private val _uiState = MutableStateFlow(BillingUiState())
+    val uiState: StateFlow<BillingUiState> = _uiState.asStateFlow()
+
+    init {
+        loadInventory()
+        observePrinterState()
+        loadPairedPrinters()
+        autoConnectSavedPrinter()
+    }
+
+    private fun loadInventory() {
+        viewModelScope.launch {
+            inventoryRepository.getAllItems().collectLatest { products ->
+                _uiState.update { state ->
+                    val filtered = filterProductsList(
+                        products = products,
+                        query = state.searchQuery,
+                        category = state.selectedCategory
+                    )
+                    state.copy(
+                        availableProducts = products,
+                        filteredProducts = filtered
+                    )
+                }
+            }
+        }
+    }
+
+    private fun observePrinterState() {
+        viewModelScope.launch {
+            printerManager.connectionState.collectLatest { state ->
+                _uiState.update { it.copy(printerState = state) }
+            }
+        }
+        viewModelScope.launch {
+            printerManager.connectedDevice.collectLatest { device ->
+                _uiState.update { it.copy(connectedDevice = device) }
+            }
+        }
+        viewModelScope.launch {
+            printerManager.statusMessage.collectLatest { msg ->
+                if (!msg.isNullOrBlank()) {
+                    _uiState.update { it.copy(toastMessage = msg) }
+                }
+            }
+        }
+    }
+
+    fun loadPairedPrinters() {
+        val paired = printerManager.getPairedDevices()
+        _uiState.update { it.copy(pairedDevices = paired) }
+    }
+
+    private fun autoConnectSavedPrinter() {
+        val savedAddress = shopPreferences.printerAddress
+        if (!savedAddress.isNullOrBlank() && printerManager.hasBluetoothPermission()) {
+            viewModelScope.launch {
+                printerManager.connectToPrinter(savedAddress)
+            }
+        }
+    }
+
+    fun onSearchQueryChanged(query: String) {
+        _uiState.update { state ->
+            val filtered = filterProductsList(
+                products = state.availableProducts,
+                query = query,
+                category = state.selectedCategory
+            )
+            state.copy(searchQuery = query, filteredProducts = filtered)
+        }
+    }
+
+    fun onCategorySelected(category: String) {
+        _uiState.update { state ->
+            val filtered = filterProductsList(
+                products = state.availableProducts,
+                query = state.searchQuery,
+                category = category
+            )
+            state.copy(selectedCategory = category, filteredProducts = filtered)
+        }
+    }
+
+    private fun filterProductsList(
+        products: List<InventoryItem>,
+        query: String,
+        category: String
+    ): List<InventoryItem> {
+        return products.filter { item ->
+            val matchesCategory = category == "All" || item.category.equals(category, ignoreCase = true)
+            val matchesQuery = query.isBlank() ||
+                    item.name.contains(query, ignoreCase = true) ||
+                    item.category.contains(query, ignoreCase = true) ||
+                    (item.barcode != null && item.barcode!!.contains(query, ignoreCase = true))
+            matchesCategory && matchesQuery
+        }
+    }
+
+    fun addToCart(product: InventoryItem, quantityToAdd: Double = 1.0) {
+        _uiState.update { state ->
+            val currentCart = state.cartItems.toMutableList()
+            val existingIndex = currentCart.indexOfFirst { it.product.id == product.id }
+
+            if (existingIndex >= 0) {
+                val existingItem = currentCart[existingIndex]
+                val newQty = existingItem.quantity + quantityToAdd
+                currentCart[existingIndex] = CartItem(
+                    product = product,
+                    quantity = newQty,
+                    itemTotal = product.sellingPrice * newQty
+                )
+            } else {
+                currentCart.add(
+                    CartItem(
+                        product = product,
+                        quantity = quantityToAdd,
+                        itemTotal = product.sellingPrice * quantityToAdd
+                    )
+                )
+            }
+
+            recalculateTotals(state.copy(cartItems = currentCart))
+        }
+    }
+
+    fun updateCartQuantity(product: InventoryItem, newQty: Double) {
+        _uiState.update { state ->
+            val currentCart = state.cartItems.toMutableList()
+            val existingIndex = currentCart.indexOfFirst { it.product.id == product.id }
+
+            if (existingIndex >= 0) {
+                if (newQty <= 0) {
+                    currentCart.removeAt(existingIndex)
+                } else {
+                    currentCart[existingIndex] = CartItem(
+                        product = product,
+                        quantity = newQty,
+                        itemTotal = product.sellingPrice * newQty
+                    )
+                }
+            }
+
+            recalculateTotals(state.copy(cartItems = currentCart))
+        }
+    }
+
+    fun removeFromCart(product: InventoryItem) {
+        _uiState.update { state ->
+            val updatedCart = state.cartItems.filterNot { it.product.id == product.id }
+            recalculateTotals(state.copy(cartItems = updatedCart))
+        }
+    }
+
+    fun clearCart() {
+        _uiState.update { state ->
+            recalculateTotals(state.copy(cartItems = emptyList(), customerName = "", customerPhone = ""))
+        }
+    }
+
+    fun updateCustomerName(name: String) {
+        _uiState.update { it.copy(customerName = name) }
+    }
+
+    fun updateCustomerPhone(phone: String) {
+        _uiState.update { it.copy(customerPhone = phone) }
+    }
+
+    fun updatePaymentMode(mode: String) {
+        _uiState.update { it.copy(paymentMode = mode) }
+    }
+
+    fun updateDiscount(discount: Double) {
+        _uiState.update { recalculateTotals(it.copy(discountAmount = discount)) }
+    }
+
+    fun updateTaxPercentage(taxPct: Double) {
+        _uiState.update { recalculateTotals(it.copy(taxPercentage = taxPct)) }
+    }
+
+    private fun recalculateTotals(state: BillingUiState): BillingUiState {
+        val subtotal = state.cartItems.sumOf { it.itemTotal }
+        val taxAmt = (subtotal - state.discountAmount).coerceAtLeast(0.0) * (state.taxPercentage / 100.0)
+        val grandTotal = (subtotal - state.discountAmount + taxAmt).coerceAtLeast(0.0)
+
+        return state.copy(
+            subtotal = subtotal,
+            taxAmount = taxAmt,
+            grandTotal = grandTotal
+        )
+    }
+
+    fun showPrinterDialog() {
+        loadPairedPrinters()
+        _uiState.update { it.copy(isPrinterDialogVisible = true) }
+    }
+
+    fun hidePrinterDialog() {
+        _uiState.update { it.copy(isPrinterDialogVisible = false) }
+    }
+
+    fun connectToPrinterDevice(device: BluetoothPrinterDevice) {
+        viewModelScope.launch {
+            shopPreferences.printerAddress = device.address
+            shopPreferences.printerName = device.name
+            val success = printerManager.connectToPrinter(device.address)
+            if (success) {
+                _uiState.update { it.copy(isPrinterDialogVisible = false) }
+            }
+        }
+    }
+
+    fun disconnectPrinter() {
+        printerManager.disconnect()
+        shopPreferences.printerAddress = null
+        shopPreferences.printerName = null
+    }
+
+    fun generateAndSaveBill(shouldPrint: Boolean = true) {
+        val currentState = _uiState.value
+        if (currentState.cartItems.isEmpty()) {
+            _uiState.update { it.copy(toastMessage = "Cart is empty. Add items to generate bill.") }
+            return
+        }
+
+        viewModelScope.launch {
+            _uiState.update { it.copy(isLoading = true) }
+
+            val billNumber = "BN-${System.currentTimeMillis().toString().takeLast(6)}"
+            val bill = Bill(
+                billNumber = billNumber,
+                customerName = currentState.customerName.ifBlank { "Walk-in Customer" },
+                customerPhone = currentState.customerPhone,
+                paymentMode = currentState.paymentMode,
+                subtotal = currentState.subtotal,
+                discount = currentState.discountAmount,
+                tax = currentState.taxAmount,
+                totalAmount = currentState.grandTotal,
+                createdAt = System.currentTimeMillis(),
+                items = currentState.cartItems
+            )
+
+            val generatedId = billRepository.createBill(bill)
+            val savedBill = bill.copy(id = generatedId)
+
+            _uiState.update {
+                it.copy(
+                    isLoading = false,
+                    lastGeneratedBill = savedBill,
+                    isReceiptDialogVisible = true,
+                    toastMessage = "Bill $billNumber saved successfully!"
+                )
+            }
+
+            if (shouldPrint && currentState.printerState == PrinterConnectionState.CONNECTED) {
+                printBill(savedBill)
+            }
+        }
+    }
+
+    fun printBill(bill: Bill? = _uiState.value.lastGeneratedBill) {
+        val targetBill = bill ?: return
+        viewModelScope.launch {
+            if (printerManager.connectionState.value != PrinterConnectionState.CONNECTED) {
+                _uiState.update { it.copy(isPrinterDialogVisible = true, toastMessage = "Please connect to Bluetooth thermal printer first") }
+                return@launch
+            }
+
+            printerManager.printReceipt(
+                bill = targetBill,
+                shopName = shopPreferences.shopName,
+                shopAddress = shopPreferences.shopAddress,
+                shopPhone = shopPreferences.shopPhone
+            )
+        }
+    }
+
+    fun dismissReceiptDialog() {
+        _uiState.update {
+            it.copy(
+                isReceiptDialogVisible = false,
+                cartItems = emptyList(),
+                customerName = "",
+                customerPhone = "",
+                discountAmount = 0.0,
+                subtotal = 0.0,
+                grandTotal = 0.0
+            )
+        }
+    }
+
+    fun clearToastMessage() {
+        _uiState.update { it.copy(toastMessage = null) }
+    }
+}

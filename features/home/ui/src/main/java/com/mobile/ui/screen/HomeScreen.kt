@@ -33,7 +33,9 @@ fun HomeScreen(
     businessType: String,
     onEditShopClick: () -> Unit,
     onInventoryClick: () -> Unit = {},
-    onProductsClick: () -> Unit = {}
+    onProductsClick: () -> Unit = {},
+    onNewSaleClick: () -> Unit = {},
+    onBillHistoryClick: () -> Unit = {}
 ) {
 
     Scaffold(
@@ -58,11 +60,12 @@ fun HomeScreen(
             Spacer(modifier = Modifier.height(4.dp))
             StatusBanner(onEditShopClick, shopName)
             ShopMetricCard()
-            CustomButton({}, "New Sale")
+            CustomButton(onNewSaleClick, "New Sale / Billing")
             QuickActionGrid(
                 onQuickActionClick = {},
                 onInventoryClick = onInventoryClick,
-                onProductsClick = onProductsClick
+                onProductsClick = onProductsClick,
+                onBillHistoryClick = onBillHistoryClick
             )
             Spacer(modifier = Modifier.height(16.dp))
         }

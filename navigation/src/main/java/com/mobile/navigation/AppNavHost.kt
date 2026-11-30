@@ -10,6 +10,8 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.mobile.core.data.local.ShopPreferences
 import com.mobile.ui.screen.AddInventoryScreen
+import com.mobile.ui.screen.BillHistoryScreen
+import com.mobile.ui.screen.BillingScreen
 import com.mobile.ui.screen.HomeScreen
 import com.mobile.ui.screen.InventoryListScreen
 import com.mobile.ui.screen.OnboardingScreen
@@ -17,6 +19,8 @@ import com.mobile.ui.screen.ProductListScreen
 import com.mobile.ui.screen.ShopSetupScreen
 import com.mobile.ui.screen.SplashScreen
 import com.mobile.ui.viewmodel.AddInventoryViewModel
+import com.mobile.ui.viewmodel.BillHistoryViewModel
+import com.mobile.ui.viewmodel.BillingViewModel
 import com.mobile.ui.viewmodel.InventoryListViewModel
 import com.mobile.ui.viewmodel.ProductListViewModel
 
@@ -87,6 +91,37 @@ fun AppNavHost(
                 },
                 onProductsClick = {
                     navController.navigate(AppRoutes.PRODUCTS)
+                },
+                onNewSaleClick = {
+                    navController.navigate(AppRoutes.BILLING)
+                },
+                onBillHistoryClick = {
+                    navController.navigate(AppRoutes.BILL_HISTORY)
+                }
+            )
+        }
+
+        composable(AppRoutes.BILLING) {
+            val viewModel: BillingViewModel = hiltViewModel()
+            BillingScreen(
+                viewModel = viewModel,
+                shopName = prefs.shopName,
+                onBackClick = {
+                    navController.popBackStack()
+                },
+                onHistoryClick = {
+                    navController.navigate(AppRoutes.BILL_HISTORY)
+                }
+            )
+        }
+
+        composable(AppRoutes.BILL_HISTORY) {
+            val viewModel: BillHistoryViewModel = hiltViewModel()
+            BillHistoryScreen(
+                viewModel = viewModel,
+                shopName = prefs.shopName,
+                onBackClick = {
+                    navController.popBackStack()
                 }
             )
         }

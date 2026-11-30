@@ -11,6 +11,7 @@ import com.mobile.core.data.printer.BluetoothPrinterManager
 import com.mobile.core.data.printer.PrinterConnectionState
 import com.mobile.core.data.repository.BillRepository
 import com.mobile.core.data.repository.InventoryRepository
+import com.mobile.ui.state.BillingUiState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -127,14 +128,96 @@ class BillingViewModel @Inject constructor(
         }
     }
 
+    fun getRemainingStock(product: InventoryItem): Double {
+        val inCartQty = _uiState.value.cartItems.find { it.product.id == product.id }?.quantity ?: 0.0
+        return (product.quantity - inCartQty).coerceAtLeast(0.0)
+    }
+
+    fun isWeightedItem(product: InventoryItem): Boolean {
+        if (product.pricingType == com.mobile.core.data.model.PricingType.WEIGHT) return true
+        val unit = product.unit.lowercase()
+        return unit.contains("kg") || unit.contains("g") || unit.contains("gram") || unit.contains("ltr") || unit.contains("liter") || unit == "l"
+    }
+
+    fun onProductClick(product: InventoryItem) {
+        val remaining = getRemainingStock(product)
+        if (remaining <= 0) {
+            _uiState.update { it.copy(toastMessage = "${product.name} is Out of Stock!") }
+            return
+        }
+
+        if (isWeightedItem(product)) {
+            _uiState.update { it.copy(weightDialogProduct = product) }
+        } else {
+            addToCart(product, 1.0)
+        }
+    }
+
+    fun openWeightSelection(product: InventoryItem) {
+        val remaining = getRemainingStock(product)
+        if (remaining <= 0) {
+            _uiState.update { it.copy(toastMessage = "${product.name} is Out of Stock!") }
+            return
+        }
+        _uiState.update { it.copy(weightDialogProduct = product) }
+    }
+
+    fun dismissWeightSelection() {
+        _uiState.update { it.copy(weightDialogProduct = null) }
+    }
+
+    fun confirmWeightedItem(product: InventoryItem, weightInKg: Double) {
+        val totalAvailable = product.quantity
+
+        if (weightInKg > totalAvailable) {
+            _uiState.update {
+                it.copy(
+                    toastMessage = "Cannot add $weightInKg ${product.unit}. Max available stock is $totalAvailable ${product.unit}!"
+                )
+            }
+            return
+        }
+
+        _uiState.update { state ->
+            val currentCart = state.cartItems.toMutableList()
+            val existingIndex = currentCart.indexOfFirst { it.product.id == product.id }
+
+            if (existingIndex >= 0) {
+                currentCart[existingIndex] = CartItem(
+                    product = product,
+                    quantity = weightInKg,
+                    itemTotal = product.sellingPrice * weightInKg
+                )
+            } else {
+                currentCart.add(
+                    CartItem(
+                        product = product,
+                        quantity = weightInKg,
+                        itemTotal = product.sellingPrice * weightInKg
+                    )
+                )
+            }
+
+            recalculateTotals(state.copy(cartItems = currentCart, weightDialogProduct = null))
+        }
+    }
+
     fun addToCart(product: InventoryItem, quantityToAdd: Double = 1.0) {
+        val remaining = getRemainingStock(product)
+        if (remaining <= 0) {
+            _uiState.update { it.copy(toastMessage = "${product.name} is Out of Stock!") }
+            return
+        }
+
+        val safeAddQty = if (quantityToAdd > remaining) remaining else quantityToAdd
+
         _uiState.update { state ->
             val currentCart = state.cartItems.toMutableList()
             val existingIndex = currentCart.indexOfFirst { it.product.id == product.id }
 
             if (existingIndex >= 0) {
                 val existingItem = currentCart[existingIndex]
-                val newQty = existingItem.quantity + quantityToAdd
+                val newQty = (existingItem.quantity + safeAddQty).coerceAtMost(product.quantity)
                 currentCart[existingIndex] = CartItem(
                     product = product,
                     quantity = newQty,
@@ -144,8 +227,8 @@ class BillingViewModel @Inject constructor(
                 currentCart.add(
                     CartItem(
                         product = product,
-                        quantity = quantityToAdd,
-                        itemTotal = product.sellingPrice * quantityToAdd
+                        quantity = safeAddQty,
+                        itemTotal = product.sellingPrice * safeAddQty
                     )
                 )
             }
@@ -155,18 +238,24 @@ class BillingViewModel @Inject constructor(
     }
 
     fun updateCartQuantity(product: InventoryItem, newQty: Double) {
+        if (newQty > product.quantity) {
+            _uiState.update { it.copy(toastMessage = "Cannot exceed available stock of ${product.quantity} ${product.unit}!") }
+        }
+
+        val clampedQty = newQty.coerceAtMost(product.quantity)
+
         _uiState.update { state ->
             val currentCart = state.cartItems.toMutableList()
             val existingIndex = currentCart.indexOfFirst { it.product.id == product.id }
 
             if (existingIndex >= 0) {
-                if (newQty <= 0) {
+                if (clampedQty <= 0) {
                     currentCart.removeAt(existingIndex)
                 } else {
                     currentCart[existingIndex] = CartItem(
                         product = product,
-                        quantity = newQty,
-                        itemTotal = product.sellingPrice * newQty
+                        quantity = clampedQty,
+                        itemTotal = product.sellingPrice * clampedQty
                     )
                 }
             }

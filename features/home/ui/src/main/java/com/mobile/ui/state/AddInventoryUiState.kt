@@ -1,4 +1,4 @@
-package com.mobile.ui.viewmodel
+package com.mobile.ui.state
 
 import com.mobile.core.data.model.PricingType
 

@@ -21,6 +21,7 @@ import java.util.Locale
 import java.util.UUID
 import javax.inject.Inject
 import javax.inject.Singleton
+import kotlin.math.roundToInt
 
 enum class PrinterConnectionState {
     DISCONNECTED,
@@ -255,10 +256,12 @@ class BluetoothPrinterManager @Inject constructor(
             } else {
                 item.product.name
             }
-            val qtyStr = if (item.quantity % 1.0 == 0.0) {
+            val qtyStr = if (item.quantity < 1.0 && (item.product.unit.lowercase().contains("kg") || item.product.unit.lowercase().contains("g"))) {
+                "${(item.quantity * 1000).roundToInt()}g"
+            } else if (item.quantity % 1.0 == 0.0) {
                 item.quantity.toInt().toString()
             } else {
-                String.format(Locale.getDefault(), "%.1f", item.quantity)
+                String.format(Locale.US, "%.3f", item.quantity).replace(Regex("0+$"), "").replace(Regex("\\.$"), "")
             }
             val rateStr = String.format(Locale.getDefault(), "%.1f", item.product.sellingPrice)
             val amtStr = String.format(Locale.getDefault(), "%.1f", item.itemTotal)

@@ -43,6 +43,7 @@ import com.mobile.core.data.model.Bill
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import kotlin.math.roundToInt
 
 @Composable
 fun BillReceiptDialog(
@@ -235,6 +236,13 @@ fun BillReceiptDialog(
 
                         // Item Rows
                         bill.items.forEach { cartItem ->
+                            val qtyDisplay = if (cartItem.quantity < 1.0 && (cartItem.product.unit.lowercase().contains("kg") || cartItem.product.unit.lowercase().contains("g"))) {
+                                "${(cartItem.quantity * 1000).roundToInt()}g"
+                            } else if (cartItem.quantity % 1.0 == 0.0) {
+                                cartItem.quantity.toInt().toString()
+                            } else {
+                                String.format(Locale.US, "%.3f", cartItem.quantity).replace(Regex("0+$"), "").replace(Regex("\\.$"), "")
+                            }
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.SpaceBetween
@@ -247,7 +255,7 @@ fun BillReceiptDialog(
                                     color = Color.Black
                                 )
                                 Text(
-                                    text = if (cartItem.quantity % 1.0 == 0.0) cartItem.quantity.toInt().toString() else String.format(Locale.getDefault(), "%.1f", cartItem.quantity),
+                                    text = qtyDisplay,
                                     fontSize = 11.sp,
                                     fontFamily = FontFamily.Monospace,
                                     modifier = Modifier.weight(0.6f),

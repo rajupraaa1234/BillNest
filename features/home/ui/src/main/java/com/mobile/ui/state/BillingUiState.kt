@@ -1,4 +1,4 @@
-package com.mobile.ui.viewmodel
+package com.mobile.ui.state
 
 import com.mobile.core.data.model.Bill
 import com.mobile.core.data.model.CartItem
@@ -25,6 +25,7 @@ data class BillingUiState(
     val pairedDevices: List<BluetoothPrinterDevice> = emptyList(),
     val isPrinterDialogVisible: Boolean = false,
     val isReceiptDialogVisible: Boolean = false,
+    val weightDialogProduct: InventoryItem? = null,
     val lastGeneratedBill: Bill? = null,
     val isLoading: Boolean = false,
     val toastMessage: String? = null

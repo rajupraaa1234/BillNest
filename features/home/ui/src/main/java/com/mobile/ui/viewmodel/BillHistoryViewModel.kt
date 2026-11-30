@@ -6,6 +6,7 @@ import com.mobile.core.data.local.ShopPreferences
 import com.mobile.core.data.model.Bill
 import com.mobile.core.data.printer.BluetoothPrinterManager
 import com.mobile.core.data.repository.BillRepository
+import com.mobile.ui.state.BillHistoryUiState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow

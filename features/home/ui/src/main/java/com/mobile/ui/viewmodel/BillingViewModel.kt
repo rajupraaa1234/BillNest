@@ -86,7 +86,7 @@ class BillingViewModel @Inject constructor(
         val savedAddress = shopPreferences.printerAddress
         if (!savedAddress.isNullOrBlank() && printerManager.hasBluetoothPermission()) {
             viewModelScope.launch {
-                printerManager.connectToPrinter(savedAddress)
+                printerManager.connectToPrinter(savedAddress, isAutoConnect = true)
             }
         }
     }
@@ -342,6 +342,17 @@ class BillingViewModel @Inject constructor(
             return
         }
 
+        // Check printer connection first
+        if (printerManager.connectionState.value != PrinterConnectionState.CONNECTED) {
+            _uiState.update {
+                it.copy(
+                    isPrinterDialogVisible = true,
+                    toastMessage = "Printer is disconnected! Please connect thermal printer to print bill."
+                )
+            }
+            return
+        }
+
         val billNumber = "BN-${System.currentTimeMillis().toString().takeLast(6)}"
         val billPreview = Bill(
             billNumber = billNumber,
@@ -367,41 +378,56 @@ class BillingViewModel @Inject constructor(
     fun finalizeBillAndPrint() {
         val targetBill = _uiState.value.lastGeneratedBill ?: return
 
+        // 1. CHECK IF PRINTER IS CONNECTED
+        if (printerManager.connectionState.value != PrinterConnectionState.CONNECTED) {
+            _uiState.update {
+                it.copy(
+                    isPrinterDialogVisible = true,
+                    toastMessage = "Printer is disconnected! Please connect thermal printer to complete bill."
+                )
+            }
+            return
+        }
+
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true) }
 
-            // 1. Save bill & deduct stock from DB
-            val generatedId = billRepository.createBill(targetBill)
-            val savedBill = targetBill.copy(id = generatedId)
+            // 2. ATTEMPT PRINT RECEIPT FIRST
+            val printResult = printerManager.printReceipt(
+                bill = targetBill,
+                shopName = shopPreferences.shopName,
+                shopAddress = shopPreferences.shopAddress,
+                shopPhone = shopPreferences.shopPhone
+            )
 
-            // 2. Print bill if connected
-            if (printerManager.connectionState.value == PrinterConnectionState.CONNECTED) {
-                printerManager.printReceipt(
-                    bill = savedBill,
-                    shopName = shopPreferences.shopName,
-                    shopAddress = shopPreferences.shopAddress,
-                    shopPhone = shopPreferences.shopPhone
-                )
-            }
+            if (printResult.isSuccess) {
+                // 3. IF PRINT SUCCEEDED -> SAVE BILL & DEDUCT STOCK IN DB
+                val generatedId = billRepository.createBill(targetBill)
+                val savedBill = targetBill.copy(id = generatedId)
 
-            // 3. Clear cart, dismiss dialog, and notify user
-            _uiState.update { state ->
-                recalculateTotals(
-                    state.copy(
-                        isLoading = false,
-                        isReceiptDialogVisible = false,
-                        lastGeneratedBill = null,
-                        cartItems = emptyList(),
-                        customerName = "",
-                        customerPhone = "",
-                        discountAmount = 0.0,
-                        toastMessage = if (printerManager.connectionState.value == PrinterConnectionState.CONNECTED) {
-                            "Bill ${savedBill.billNumber} printed & stock updated!"
-                        } else {
-                            "Bill ${savedBill.billNumber} saved & stock updated!"
-                        }
+                // 4. RESET CART & CLOSE RECEIPT POPUP
+                _uiState.update { state ->
+                    recalculateTotals(
+                        state.copy(
+                            isLoading = false,
+                            isReceiptDialogVisible = false,
+                            lastGeneratedBill = null,
+                            cartItems = emptyList(),
+                            customerName = "",
+                            customerPhone = "",
+                            discountAmount = 0.0,
+                            toastMessage = "Bill ${savedBill.billNumber} printed & stock updated!"
+                        )
                     )
-                )
+                }
+            } else {
+                // 5. IF PRINT FAILED -> DO NOT DEDUCT DB, DO NOT CLEAR CART
+                _uiState.update {
+                    it.copy(
+                        isLoading = false,
+                        toastMessage = "Print failed: ${printResult.exceptionOrNull()?.message ?: "Unknown error"}. Inventory stock not changed."
+                    )
+                }
             }
         }
     }

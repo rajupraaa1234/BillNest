@@ -10,8 +10,11 @@ import android.os.Build
 import androidx.core.content.ContextCompat
 import com.mobile.core.data.model.Bill
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.withContext
 import java.io.OutputStream
@@ -54,8 +57,8 @@ class BluetoothPrinterManager @Inject constructor(
     private val _connectedDevice = MutableStateFlow<BluetoothPrinterDevice?>(null)
     val connectedDevice: StateFlow<BluetoothPrinterDevice?> = _connectedDevice.asStateFlow()
 
-    private val _statusMessage = MutableStateFlow<String?>(null)
-    val statusMessage: StateFlow<String?> = _statusMessage.asStateFlow()
+    private val _statusMessage = MutableSharedFlow<String>(extraBufferCapacity = 1)
+    val statusMessage: SharedFlow<String> = _statusMessage.asSharedFlow()
 
     // Standard Serial Port Profile (SPP) UUID
     private val SPP_UUID: UUID = UUID.fromString("00001101-0000-1000-8000-00805F9B34FB")
@@ -96,16 +99,16 @@ class BluetoothPrinterManager @Inject constructor(
     }
 
     @SuppressLint("MissingPermission")
-    suspend fun connectToPrinter(deviceAddress: String): Boolean = withContext(Dispatchers.IO) {
+    suspend fun connectToPrinter(deviceAddress: String, isAutoConnect: Boolean = false): Boolean = withContext(Dispatchers.IO) {
         if (!hasBluetoothPermission()) {
-            _statusMessage.value = "Bluetooth permission is required"
+            if (!isAutoConnect) _statusMessage.tryEmit("Bluetooth permission is required")
             _connectionState.value = PrinterConnectionState.ERROR
             return@withContext false
         }
 
         try {
             _connectionState.value = PrinterConnectionState.CONNECTING
-            _statusMessage.value = "Connecting to thermal printer..."
+            if (!isAutoConnect) _statusMessage.tryEmit("Connecting to thermal printer...")
 
             disconnect() // Close any existing socket
 
@@ -124,12 +127,12 @@ class BluetoothPrinterManager @Inject constructor(
             )
             _connectedDevice.value = printerDevice
             _connectionState.value = PrinterConnectionState.CONNECTED
-            _statusMessage.value = "Connected to ${printerDevice.name}"
+            if (!isAutoConnect) _statusMessage.tryEmit("Connected to ${printerDevice.name}")
             true
         } catch (e: Exception) {
             disconnect()
             _connectionState.value = PrinterConnectionState.ERROR
-            _statusMessage.value = "Connection failed: ${e.localizedMessage}"
+            if (!isAutoConnect) _statusMessage.tryEmit("Connection failed: ${e.localizedMessage}")
             false
         }
     }
@@ -181,10 +184,10 @@ class BluetoothPrinterManager @Inject constructor(
             val bytes = generateESCPSBillData(bill, shopName, shopAddress, shopPhone)
             outputStream?.write(bytes)
             outputStream?.flush()
-            _statusMessage.value = "Bill printed successfully!"
+            _statusMessage.tryEmit("Bill printed successfully!")
             Result.success(Unit)
         } catch (e: Exception) {
-            _statusMessage.value = "Print error: ${e.localizedMessage}"
+            _statusMessage.tryEmit("Print error: ${e.localizedMessage}")
             Result.failure(e)
         }
     }

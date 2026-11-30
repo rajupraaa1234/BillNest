@@ -21,6 +21,7 @@ import com.mobile.ui.screen.SplashScreen
 import com.mobile.ui.viewmodel.AddInventoryViewModel
 import com.mobile.ui.viewmodel.BillHistoryViewModel
 import com.mobile.ui.viewmodel.BillingViewModel
+import com.mobile.ui.viewmodel.HomeViewModel
 import com.mobile.ui.viewmodel.InventoryListViewModel
 import com.mobile.ui.viewmodel.ProductListViewModel
 
@@ -79,7 +80,9 @@ fun AppNavHost(
         }
 
         composable(AppRoutes.HOME) {
+            val viewModel: HomeViewModel = hiltViewModel()
             HomeScreen(
+                viewModel = viewModel,
                 shopName = prefs.shopName,
                 logoUri = prefs.shopLogoUri,
                 businessType = prefs.businessType,

@@ -23,6 +23,16 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlin.text.ifEmpty
 
+private fun getGreeting(): String {
+    val hour = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY)
+    return when (hour) {
+        in 4..11 -> "Good Morning 👋"
+        in 12..16 -> "Good Afternoon 👋"
+        in 17..21 -> "Good Evening 👋"
+        else -> "Good Night 👋"
+    }
+}
+
 @Composable
 internal fun StatusBanner(
     onEditShopClick: () -> Unit,
@@ -35,7 +45,7 @@ internal fun StatusBanner(
     ) {
         Column {
             Text(
-                text = "Good Morning 👋",
+                text = getGreeting(),
                 fontSize = 14.sp,
                 color = Color.Gray,
                 fontWeight = FontWeight.Medium

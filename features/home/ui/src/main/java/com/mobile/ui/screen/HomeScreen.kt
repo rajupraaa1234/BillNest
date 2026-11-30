@@ -14,6 +14,8 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
@@ -24,10 +26,12 @@ import com.mobile.ui.compose.ShopMetricCard
 import com.mobile.ui.compose.StatusBanner
 import com.mobile.ui.compose.TopActionBar
 import com.mobile.ui.compose.TopAppBar
+import com.mobile.ui.viewmodel.HomeViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomeScreen(
+    viewModel: HomeViewModel,
     shopName: String,
     logoUri: String?,
     businessType: String,
@@ -37,6 +41,7 @@ fun HomeScreen(
     onNewSaleClick: () -> Unit = {},
     onBillHistoryClick: () -> Unit = {}
 ) {
+    val uiState by viewModel.uiState.collectAsState()
 
     Scaffold(
         topBar = {
@@ -59,7 +64,7 @@ fun HomeScreen(
         ) {
             Spacer(modifier = Modifier.height(4.dp))
             StatusBanner(onEditShopClick, shopName)
-            ShopMetricCard()
+            ShopMetricCard(uiState = uiState)
             CustomButton(onNewSaleClick, "New Sale / Billing")
             QuickActionGrid(
                 onQuickActionClick = {},
@@ -71,7 +76,3 @@ fun HomeScreen(
         }
     }
 }
-
-
-
-

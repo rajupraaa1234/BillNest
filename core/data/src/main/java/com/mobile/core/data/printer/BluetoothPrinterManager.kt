@@ -147,6 +147,26 @@ class BluetoothPrinterManager @Inject constructor(
         }
     }
 
+    private fun formatReceiptQuantity(item: com.mobile.core.data.model.CartItem): String {
+        val qty = item.quantity
+        val unitStr = item.product.unit
+        val unitLower = unitStr.lowercase()
+        val isVolume = unitLower.contains("ltr") || unitLower.contains("liter") || unitLower == "l"
+        val isWeight = unitLower.contains("kg") || unitLower == "g" || unitLower.contains("gram") || isVolume
+
+        return if (isWeight && qty < 1.0) {
+            val smallUnit = if (isVolume) "ml" else "g"
+            "${(qty * 1000).roundToInt()}$smallUnit"
+        } else if (qty % 1.0 == 0.0) {
+            "${qty.toInt()}$unitStr"
+        } else {
+            val formattedNumber = String.format(Locale.US, "%.3f", qty)
+                .replace(Regex("0+$"), "")
+                .replace(Regex("\\.$"), "")
+            "$formattedNumber$unitStr"
+        }
+    }
+
     suspend fun printReceipt(
         bill: Bill,
         shopName: String,
@@ -256,13 +276,7 @@ class BluetoothPrinterManager @Inject constructor(
             } else {
                 item.product.name
             }
-            val qtyStr = if (item.quantity < 1.0 && (item.product.unit.lowercase().contains("kg") || item.product.unit.lowercase().contains("g"))) {
-                "${(item.quantity * 1000).roundToInt()}g"
-            } else if (item.quantity % 1.0 == 0.0) {
-                item.quantity.toInt().toString()
-            } else {
-                String.format(Locale.US, "%.3f", item.quantity).replace(Regex("0+$"), "").replace(Regex("\\.$"), "")
-            }
+            val qtyStr = formatReceiptQuantity(item)
             val rateStr = String.format(Locale.getDefault(), "%.1f", item.product.sellingPrice)
             val amtStr = String.format(Locale.getDefault(), "%.1f", item.itemTotal)
 

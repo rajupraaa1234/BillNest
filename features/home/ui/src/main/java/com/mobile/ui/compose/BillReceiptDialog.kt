@@ -40,10 +40,31 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import com.mobile.core.data.model.Bill
+import com.mobile.core.data.model.CartItem
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import kotlin.math.roundToInt
+
+private fun formatReceiptQuantity(cartItem: CartItem): String {
+    val qty = cartItem.quantity
+    val unitStr = cartItem.product.unit
+    val unitLower = unitStr.lowercase()
+    val isVolume = unitLower.contains("ltr") || unitLower.contains("liter") || unitLower == "l"
+    val isWeight = unitLower.contains("kg") || unitLower == "g" || unitLower.contains("gram") || isVolume
+
+    return if (isWeight && qty < 1.0) {
+        val smallUnit = if (isVolume) "ml" else "g"
+        "${(qty * 1000).roundToInt()} $smallUnit"
+    } else if (qty % 1.0 == 0.0) {
+        "${qty.toInt()} $unitStr"
+    } else {
+        val formattedNumber = String.format(Locale.US, "%.3f", qty)
+            .replace(Regex("0+$"), "")
+            .replace(Regex("\\.$"), "")
+        "$formattedNumber $unitStr"
+    }
+}
 
 @Composable
 fun BillReceiptDialog(
@@ -199,14 +220,14 @@ fun BillReceiptDialog(
                                 fontSize = 11.sp,
                                 fontWeight = FontWeight.Bold,
                                 fontFamily = FontFamily.Monospace,
-                                modifier = Modifier.weight(1.5f)
+                                modifier = Modifier.weight(1.3f)
                             )
                             Text(
                                 text = "QTY",
                                 fontSize = 11.sp,
                                 fontWeight = FontWeight.Bold,
                                 fontFamily = FontFamily.Monospace,
-                                modifier = Modifier.weight(0.6f),
+                                modifier = Modifier.weight(0.9f),
                                 textAlign = TextAlign.Center
                             )
                             Text(
@@ -236,13 +257,7 @@ fun BillReceiptDialog(
 
                         // Item Rows
                         bill.items.forEach { cartItem ->
-                            val qtyDisplay = if (cartItem.quantity < 1.0 && (cartItem.product.unit.lowercase().contains("kg") || cartItem.product.unit.lowercase().contains("g"))) {
-                                "${(cartItem.quantity * 1000).roundToInt()}g"
-                            } else if (cartItem.quantity % 1.0 == 0.0) {
-                                cartItem.quantity.toInt().toString()
-                            } else {
-                                String.format(Locale.US, "%.3f", cartItem.quantity).replace(Regex("0+$"), "").replace(Regex("\\.$"), "")
-                            }
+                            val qtyDisplay = formatReceiptQuantity(cartItem)
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.SpaceBetween
@@ -251,14 +266,14 @@ fun BillReceiptDialog(
                                     text = cartItem.product.name,
                                     fontSize = 11.sp,
                                     fontFamily = FontFamily.Monospace,
-                                    modifier = Modifier.weight(1.5f),
+                                    modifier = Modifier.weight(1.3f),
                                     color = Color.Black
                                 )
                                 Text(
                                     text = qtyDisplay,
                                     fontSize = 11.sp,
                                     fontFamily = FontFamily.Monospace,
-                                    modifier = Modifier.weight(0.6f),
+                                    modifier = Modifier.weight(0.9f),
                                     textAlign = TextAlign.Center,
                                     color = Color.Black
                                 )

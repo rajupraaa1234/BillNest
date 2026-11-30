@@ -342,68 +342,78 @@ class BillingViewModel @Inject constructor(
             return
         }
 
+        val billNumber = "BN-${System.currentTimeMillis().toString().takeLast(6)}"
+        val billPreview = Bill(
+            billNumber = billNumber,
+            customerName = currentState.customerName.ifBlank { "Walk-in Customer" },
+            customerPhone = currentState.customerPhone,
+            paymentMode = currentState.paymentMode,
+            subtotal = currentState.subtotal,
+            discount = currentState.discountAmount,
+            tax = currentState.taxAmount,
+            totalAmount = currentState.grandTotal,
+            createdAt = System.currentTimeMillis(),
+            items = currentState.cartItems
+        )
+
+        _uiState.update {
+            it.copy(
+                lastGeneratedBill = billPreview,
+                isReceiptDialogVisible = true
+            )
+        }
+    }
+
+    fun finalizeBillAndPrint() {
+        val targetBill = _uiState.value.lastGeneratedBill ?: return
+
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true) }
 
-            val billNumber = "BN-${System.currentTimeMillis().toString().takeLast(6)}"
-            val bill = Bill(
-                billNumber = billNumber,
-                customerName = currentState.customerName.ifBlank { "Walk-in Customer" },
-                customerPhone = currentState.customerPhone,
-                paymentMode = currentState.paymentMode,
-                subtotal = currentState.subtotal,
-                discount = currentState.discountAmount,
-                tax = currentState.taxAmount,
-                totalAmount = currentState.grandTotal,
-                createdAt = System.currentTimeMillis(),
-                items = currentState.cartItems
-            )
+            // 1. Save bill & deduct stock from DB
+            val generatedId = billRepository.createBill(targetBill)
+            val savedBill = targetBill.copy(id = generatedId)
 
-            val generatedId = billRepository.createBill(bill)
-            val savedBill = bill.copy(id = generatedId)
-
-            _uiState.update {
-                it.copy(
-                    isLoading = false,
-                    lastGeneratedBill = savedBill,
-                    isReceiptDialogVisible = true,
-                    toastMessage = "Bill $billNumber saved successfully!"
+            // 2. Print bill if connected
+            if (printerManager.connectionState.value == PrinterConnectionState.CONNECTED) {
+                printerManager.printReceipt(
+                    bill = savedBill,
+                    shopName = shopPreferences.shopName,
+                    shopAddress = shopPreferences.shopAddress,
+                    shopPhone = shopPreferences.shopPhone
                 )
             }
 
-            if (shouldPrint && currentState.printerState == PrinterConnectionState.CONNECTED) {
-                printBill(savedBill)
+            // 3. Clear cart, dismiss dialog, and notify user
+            _uiState.update { state ->
+                recalculateTotals(
+                    state.copy(
+                        isLoading = false,
+                        isReceiptDialogVisible = false,
+                        lastGeneratedBill = null,
+                        cartItems = emptyList(),
+                        customerName = "",
+                        customerPhone = "",
+                        discountAmount = 0.0,
+                        toastMessage = if (printerManager.connectionState.value == PrinterConnectionState.CONNECTED) {
+                            "Bill ${savedBill.billNumber} printed & stock updated!"
+                        } else {
+                            "Bill ${savedBill.billNumber} saved & stock updated!"
+                        }
+                    )
+                )
             }
         }
     }
 
     fun printBill(bill: Bill? = _uiState.value.lastGeneratedBill) {
-        val targetBill = bill ?: return
-        viewModelScope.launch {
-            if (printerManager.connectionState.value != PrinterConnectionState.CONNECTED) {
-                _uiState.update { it.copy(isPrinterDialogVisible = true, toastMessage = "Please connect to Bluetooth thermal printer first") }
-                return@launch
-            }
-
-            printerManager.printReceipt(
-                bill = targetBill,
-                shopName = shopPreferences.shopName,
-                shopAddress = shopPreferences.shopAddress,
-                shopPhone = shopPreferences.shopPhone
-            )
-        }
+        finalizeBillAndPrint()
     }
 
     fun dismissReceiptDialog() {
         _uiState.update {
             it.copy(
-                isReceiptDialogVisible = false,
-                cartItems = emptyList(),
-                customerName = "",
-                customerPhone = "",
-                discountAmount = 0.0,
-                subtotal = 0.0,
-                grandTotal = 0.0
+                isReceiptDialogVisible = false
             )
         }
     }

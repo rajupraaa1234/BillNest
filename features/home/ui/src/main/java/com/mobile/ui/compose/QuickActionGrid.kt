@@ -38,7 +38,8 @@ import androidx.compose.ui.unit.sp
 fun QuickActionGrid(
     onQuickActionClick: () -> Unit = {},
     onInventoryClick: () -> Unit = {},
-    onProductsClick: () -> Unit = {}
+    onProductsClick: () -> Unit = {},
+    onBillHistoryClick: () -> Unit = {}
 ) {
     Card(
         modifier = Modifier.fillMaxWidth(),
@@ -55,7 +56,7 @@ fun QuickActionGrid(
             ) {
                 ActionItem(title = "Products", icon = Icons.Default.Category, onClick = onProductsClick)
                 ActionItem(title = "Inventory", icon = Icons.Default.Inventory2, onClick = onInventoryClick)
-                ActionItem(title = "Reports", icon = Icons.Default.Analytics)
+                ActionItem(title = "Bill History", icon = Icons.Default.Analytics, onClick = onBillHistoryClick)
             }
 
             Row(

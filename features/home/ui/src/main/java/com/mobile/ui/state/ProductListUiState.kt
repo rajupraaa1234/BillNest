@@ -1,7 +1,6 @@
-package com.mobile.ui.viewmodel
+package com.mobile.ui.state
 
 import com.mobile.core.data.model.InventoryItem
-import com.mobile.core.data.model.PricingType
 
 data class ProductListUiState(
     val products: List<InventoryItem> = emptyList(),

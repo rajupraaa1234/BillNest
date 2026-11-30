@@ -35,7 +35,7 @@ class InventoryRepositoryImpl(
         inventoryDao.deleteItem(item.toEntity())
     }
 
-    override suspend fun deleteItemById(id: Int) = withContext(Dispatchers.IO) {
+    override suspend fun deleteItemById(id: Int): Unit = withContext(Dispatchers.IO) {
         inventoryDao.deleteItemById(id)
     }
 }

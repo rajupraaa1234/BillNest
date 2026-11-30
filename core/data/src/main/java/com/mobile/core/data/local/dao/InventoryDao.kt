@@ -28,5 +28,5 @@ interface InventoryDao {
     fun deleteItem(item: InventoryEntity)
 
     @Query("DELETE FROM inventory WHERE id = :id")
-    fun deleteItemById(id: Int)
+    fun deleteItemById(id: Int): Int
 }

@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.mobile.core.data.model.InventoryItem
 import com.mobile.core.data.model.PricingType
 import com.mobile.core.data.repository.InventoryRepository
+import com.mobile.ui.state.AddInventoryUiState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow

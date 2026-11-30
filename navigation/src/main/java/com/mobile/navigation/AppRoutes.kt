@@ -8,4 +8,6 @@ object AppRoutes {
     const val PRODUCTS = "products"
     const val INVENTORY = "inventory"
     const val ADD_INVENTORY = "add_inventory"
+    const val BILLING = "billing"
+    const val BILL_HISTORY = "bill_history"
 }

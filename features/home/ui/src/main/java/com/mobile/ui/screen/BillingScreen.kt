@@ -531,6 +531,7 @@ fun BillingScreen(
             bill = uiState.lastGeneratedBill!!,
             shopName = shopName,
             onPrintClick = { viewModel.printBill() },
+            onSaveWithoutPrint = { viewModel.completeSaleWithoutPrint() },
             onDismiss = viewModel::dismissReceiptDialog
         )
     }

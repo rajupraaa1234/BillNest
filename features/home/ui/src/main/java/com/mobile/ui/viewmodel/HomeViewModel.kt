@@ -34,18 +34,28 @@ class HomeViewModel @Inject constructor(
                 billRepository.getAllBills(),
                 inventoryRepository.getAllItems()
             ) { bills, items ->
-                val startOfDay = Calendar.getInstance().apply {
-                    set(Calendar.HOUR_OF_DAY, 0)
-                    set(Calendar.MINUTE, 0)
-                    set(Calendar.SECOND, 0)
-                    set(Calendar.MILLISECOND, 0)
-                }.timeInMillis
+                val calendar = Calendar.getInstance()
+                calendar.set(Calendar.HOUR_OF_DAY, 0)
+                calendar.set(Calendar.MINUTE, 0)
+                calendar.set(Calendar.SECOND, 0)
+                calendar.set(Calendar.MILLISECOND, 0)
+                val startOfDay = calendar.timeInMillis
 
-                val todaysBills = bills.filter { it.createdAt >= startOfDay }
+                val endOfDayCalendar = Calendar.getInstance()
+                endOfDayCalendar.set(Calendar.HOUR_OF_DAY, 23)
+                endOfDayCalendar.set(Calendar.MINUTE, 59)
+                endOfDayCalendar.set(Calendar.SECOND, 59)
+                endOfDayCalendar.set(Calendar.MILLISECOND, 999)
+                val endOfDay = endOfDayCalendar.timeInMillis
+
+                val todaysBills = bills.filter { it.createdAt in startOfDay..endOfDay }
                 val todaysSales = todaysBills.sumOf { it.totalAmount }
                 val todaysBillsCount = todaysBills.size
 
-                val totalItemsInStock = items.filter { it.quantity > 0 }.sumOf { it.quantity }.toInt()
+                val totalItemsInStock = items.filter { it.quantity > 0 }
+                    .sumOf { it.quantity }
+                    .let { kotlin.math.round(it).toInt() }
+
                 val lowStockCount = items.count { it.quantity <= 5.0 }
 
                 HomeUiState(

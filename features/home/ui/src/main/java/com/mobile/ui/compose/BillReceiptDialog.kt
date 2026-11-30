@@ -71,6 +71,7 @@ fun BillReceiptDialog(
     bill: Bill,
     shopName: String,
     onPrintClick: () -> Unit,
+    onSaveWithoutPrint: () -> Unit = {},
     onDismiss: () -> Unit
 ) {
     val dateFormat = remember { SimpleDateFormat("dd MMM yyyy, hh:mm a", Locale.getDefault()) }
@@ -366,29 +367,40 @@ fun BillReceiptDialog(
                 // Action Buttons
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     OutlinedButton(
                         onClick = onDismiss,
                         modifier = Modifier.weight(1f),
-                        shape = RoundedCornerShape(10.dp)
+                        shape = RoundedCornerShape(10.dp),
+                        contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 4.dp, vertical = 8.dp)
                     ) {
-                        Text("Close")
+                        Text("Close", fontSize = 12.sp)
+                    }
+
+                    OutlinedButton(
+                        onClick = onSaveWithoutPrint,
+                        modifier = Modifier.weight(1.2f),
+                        shape = RoundedCornerShape(10.dp),
+                        contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 4.dp, vertical = 8.dp)
+                    ) {
+                        Text("Save Only", fontSize = 12.sp, fontWeight = FontWeight.Bold)
                     }
 
                     Button(
                         onClick = onPrintClick,
-                        modifier = Modifier.weight(1.5f),
+                        modifier = Modifier.weight(1.4f),
                         shape = RoundedCornerShape(10.dp),
-                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF673AB7))
+                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF673AB7)),
+                        contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 4.dp, vertical = 8.dp)
                     ) {
                         Icon(
                             imageVector = Icons.Default.Print,
                             contentDescription = null,
-                            modifier = Modifier.size(18.dp)
+                            modifier = Modifier.size(16.dp)
                         )
-                        Spacer(modifier = Modifier.width(6.dp))
-                        Text("Print Receipt")
+                        Spacer(modifier = Modifier.width(4.dp))
+                        Text("Print & Save", fontSize = 12.sp, fontWeight = FontWeight.Bold)
                     }
                 }
             }

@@ -342,17 +342,6 @@ class BillingViewModel @Inject constructor(
             return
         }
 
-        // Check printer connection first
-        if (printerManager.connectionState.value != PrinterConnectionState.CONNECTED) {
-            _uiState.update {
-                it.copy(
-                    isPrinterDialogVisible = true,
-                    toastMessage = "Printer is disconnected! Please connect thermal printer to print bill."
-                )
-            }
-            return
-        }
-
         val billNumber = "BN-${System.currentTimeMillis().toString().takeLast(6)}"
         val billPreview = Bill(
             billNumber = billNumber,
@@ -375,6 +364,32 @@ class BillingViewModel @Inject constructor(
         }
     }
 
+    fun completeSaleWithoutPrint() {
+        val targetBill = _uiState.value.lastGeneratedBill ?: return
+
+        viewModelScope.launch {
+            _uiState.update { it.copy(isLoading = true) }
+
+            val generatedId = billRepository.createBill(targetBill)
+            val savedBill = targetBill.copy(id = generatedId)
+
+            _uiState.update { state ->
+                recalculateTotals(
+                    state.copy(
+                        isLoading = false,
+                        isReceiptDialogVisible = false,
+                        lastGeneratedBill = null,
+                        cartItems = emptyList(),
+                        customerName = "",
+                        customerPhone = "",
+                        discountAmount = 0.0,
+                        toastMessage = "Bill ${savedBill.billNumber} saved & stock updated!"
+                    )
+                )
+            }
+        }
+    }
+
     fun finalizeBillAndPrint() {
         val targetBill = _uiState.value.lastGeneratedBill ?: return
 
@@ -383,7 +398,7 @@ class BillingViewModel @Inject constructor(
             _uiState.update {
                 it.copy(
                     isPrinterDialogVisible = true,
-                    toastMessage = "Printer is disconnected! Please connect thermal printer to complete bill."
+                    toastMessage = "Printer is disconnected! Please connect thermal printer to print receipt."
                 )
             }
             return

@@ -19,7 +19,11 @@ import java.util.Locale
 fun ShopMetricCard(
     uiState: HomeUiState = HomeUiState()
 ) {
-    val salesFormatted = "₹${String.format(Locale.getDefault(), "%,.2f", uiState.todaysSales)}"
+    val salesFormatted = if (uiState.todaysSales % 1.0 == 0.0) {
+        "₹${String.format(Locale.getDefault(), "%,.0f", uiState.todaysSales)}"
+    } else {
+        "₹${String.format(Locale.getDefault(), "%,.2f", uiState.todaysSales)}"
+    }
     val billsFormatted = String.format(Locale.getDefault(), "%,d", uiState.todaysBillsCount)
     val stockFormatted = String.format(Locale.getDefault(), "%,d", uiState.totalItemsInStock)
     val lowStockFormatted = String.format(Locale.getDefault(), "%,d", uiState.lowStockCount)

@@ -48,7 +48,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.mobile.core.data.model.Bill
 import com.mobile.sdk.compose.R
+import com.mobile.ui.compose.AppNavigationBar
 import com.mobile.ui.compose.BillReceiptDialog
+import com.mobile.ui.compose.BottomNavTab
 import com.mobile.ui.viewmodel.BillHistoryViewModel
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -60,7 +62,10 @@ fun BillHistoryScreen(
     viewModel: BillHistoryViewModel,
     shopName: String,
     upiId: String = stringResource(R.string.upId),
-    onBackClick: () -> Unit
+    onBackClick: () -> Unit,
+    onHomeClick: () -> Unit = {},
+    onProductsClick: () -> Unit = {},
+    onBillingClick: () -> Unit = {}
 ) {
     val uiState by viewModel.uiState.collectAsState()
 
@@ -92,6 +97,15 @@ fun BillHistoryScreen(
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.White)
+            )
+        },
+        bottomBar = {
+            AppNavigationBar(
+                currentTab = BottomNavTab.SALES,
+                onHomeClick = onHomeClick,
+                onProductsClick = onProductsClick,
+                onBillingClick = onBillingClick,
+                onSalesClick = {}
             )
         }
     ) { innerPadding ->

@@ -136,6 +136,17 @@ fun AppNavHost(
                 },
                 onHistoryClick = {
                     navController.navigate(AppRoutes.BILL_HISTORY)
+                },
+                onHomeClick = {
+                    navController.navigate(AppRoutes.HOME) {
+                        popUpTo(AppRoutes.HOME) { inclusive = true }
+                    }
+                },
+                onProductsClick = {
+                    navController.navigate(AppRoutes.PRODUCTS)
+                },
+                onSalesClick = {
+                    navController.navigate(AppRoutes.BILL_HISTORY)
                 }
             )
         }
@@ -147,6 +158,17 @@ fun AppNavHost(
                 shopName = prefs.shopName,
                 onBackClick = {
                     navController.popBackStack()
+                },
+                onHomeClick = {
+                    navController.navigate(AppRoutes.HOME) {
+                        popUpTo(AppRoutes.HOME) { inclusive = true }
+                    }
+                },
+                onProductsClick = {
+                    navController.navigate(AppRoutes.PRODUCTS)
+                },
+                onBillingClick = {
+                    navController.navigate(AppRoutes.BILLING)
                 }
             )
         }
@@ -170,6 +192,17 @@ fun AppNavHost(
                 viewModel = viewModel,
                 onBackClick = {
                     navController.popBackStack()
+                },
+                onHomeClick = {
+                    navController.navigate(AppRoutes.HOME) {
+                        popUpTo(AppRoutes.HOME) { inclusive = true }
+                    }
+                },
+                onBillingClick = {
+                    navController.navigate(AppRoutes.BILLING)
+                },
+                onSalesClick = {
+                    navController.navigate(AppRoutes.BILL_HISTORY)
                 },
                 onAddProductClick = {
                     navController.navigate(AppRoutes.ADD_INVENTORY)

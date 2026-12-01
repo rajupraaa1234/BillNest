@@ -23,8 +23,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.mobile.sdk.compose.components.CustomButton
+import com.mobile.ui.compose.AppNavigationBar
 import com.mobile.ui.compose.BackupRestoreDialog
-import com.mobile.ui.compose.NavigationBar
+import com.mobile.ui.compose.BottomNavTab
 import com.mobile.ui.compose.QuickActionGrid
 import com.mobile.ui.compose.ShopMetricCard
 import com.mobile.ui.compose.StatusBanner
@@ -57,7 +58,15 @@ fun HomeScreen(
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.White)
             )
         },
-        bottomBar = { NavigationBar() }
+        bottomBar = {
+            AppNavigationBar(
+                currentTab = BottomNavTab.HOME,
+                onHomeClick = {},
+                onProductsClick = onProductsClick,
+                onBillingClick = onNewSaleClick,
+                onSalesClick = onBillHistoryClick
+            )
+        }
     ) { innerPadding ->
         Column(
             modifier = Modifier

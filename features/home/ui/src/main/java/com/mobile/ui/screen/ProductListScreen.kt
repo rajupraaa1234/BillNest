@@ -64,6 +64,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.mobile.core.data.model.InventoryItem
 import com.mobile.core.data.model.PricingType
+import com.mobile.ui.compose.AppNavigationBar
+import com.mobile.ui.compose.BottomNavTab
 import com.mobile.ui.viewmodel.ProductListViewModel
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -74,6 +76,9 @@ import java.util.Locale
 fun ProductListScreen(
     viewModel: ProductListViewModel,
     onBackClick: () -> Unit,
+    onHomeClick: () -> Unit = {},
+    onBillingClick: () -> Unit = {},
+    onSalesClick: () -> Unit = {},
     onAddProductClick: () -> Unit,
     onEditProductClick: (Int) -> Unit = {}
 ) {
@@ -118,6 +123,15 @@ fun ProductListScreen(
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.White)
+            )
+        },
+        bottomBar = {
+            AppNavigationBar(
+                currentTab = BottomNavTab.PRODUCTS,
+                onHomeClick = onHomeClick,
+                onProductsClick = {},
+                onBillingClick = onBillingClick,
+                onSalesClick = onSalesClick
             )
         },
         floatingActionButton = {

@@ -72,6 +72,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
@@ -86,6 +87,7 @@ import com.mobile.ui.compose.PrinterSelectionDialog
 import com.mobile.ui.compose.WeightSelectionDialog
 import com.mobile.ui.viewmodel.BillingViewModel
 import java.util.Locale
+import com.mobile.sdk.compose.R
 import kotlin.math.roundToInt
 
 private fun formatQuantityString(quantity: Double): String {
@@ -103,7 +105,7 @@ private fun formatQuantityString(quantity: Double): String {
 fun BillingScreen(
     viewModel: BillingViewModel,
     shopName: String,
-    upiId: String = "pinkvity@upi",
+    upiId: String = stringResource(R.string.upId),
     onBackClick: () -> Unit,
     onHistoryClick: () -> Unit
 ) {

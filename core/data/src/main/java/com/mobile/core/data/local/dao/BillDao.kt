@@ -24,6 +24,10 @@ interface BillDao {
     fun getAllBillsWithItems(): Flow<List<BillWithItems>>
 
     @Transaction
+    @Query("SELECT * FROM bills ORDER BY createdAt DESC")
+    fun getAllBillsWithItemsListSync(): List<BillWithItems>
+
+    @Transaction
     @Query("SELECT * FROM bills WHERE id = :billId")
     fun getBillWithItemsById(billId: Long): BillWithItems?
 

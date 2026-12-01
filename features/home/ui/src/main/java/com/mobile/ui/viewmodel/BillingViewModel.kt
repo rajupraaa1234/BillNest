@@ -412,7 +412,8 @@ class BillingViewModel @Inject constructor(
                 bill = targetBill,
                 shopName = shopPreferences.shopName,
                 shopAddress = shopPreferences.shopAddress,
-                shopPhone = shopPreferences.shopPhone
+                shopPhone = shopPreferences.shopPhone,
+                upiId = shopPreferences.upiId
             )
 
             if (printResult.isSuccess) {

@@ -9,6 +9,8 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.mobile.core.data.local.ShopPreferences
+import com.mobile.core.data.repository.DataBackupEntryPoint
+import dagger.hilt.android.EntryPointAccessors
 import androidx.compose.runtime.LaunchedEffect
 import androidx.navigation.NavType
 import androidx.navigation.navArgument
@@ -67,10 +69,22 @@ fun AppNavHost(
         }
 
         composable(AppRoutes.SETUP) {
+            val backupRepository = remember(context) {
+                try {
+                    EntryPointAccessors.fromApplication(
+                        context.applicationContext,
+                        DataBackupEntryPoint::class.java
+                    ).dataBackupRepository()
+                } catch (_: Exception) {
+                    null
+                }
+            }
+
             ShopSetupScreen(
                 initialShopName = prefs.shopName,
                 initialLogoUri = prefs.shopLogoUri,
                 initialBusinessType = prefs.businessType,
+                dataBackupRepository = backupRepository,
                 onSetupComplete = { newShopName, newLogoUri, newBusinessType ->
                     prefs.shopName = newShopName
                     prefs.shopLogoUri = newLogoUri

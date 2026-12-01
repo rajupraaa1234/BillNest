@@ -14,6 +14,7 @@ data class InventoryItem(
     val sellingPrice: Double,
     val quantity: Double,
     val unit: String = "Pcs",
+    val minStockThreshold: Double = 5.0,
     val barcode: String? = null,
     val description: String? = null,
     val createdAt: Long = System.currentTimeMillis()

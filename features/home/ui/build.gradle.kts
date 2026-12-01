@@ -50,4 +50,5 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.tooling)
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)
+    implementation("com.google.zxing:core:3.5.3")
 }

@@ -39,7 +39,8 @@ fun HomeScreen(
     onInventoryClick: () -> Unit = {},
     onProductsClick: () -> Unit = {},
     onNewSaleClick: () -> Unit = {},
-    onBillHistoryClick: () -> Unit = {}
+    onBillHistoryClick: () -> Unit = {},
+    onLowStockClick: () -> Unit = {}
 ) {
     val uiState by viewModel.uiState.collectAsState()
 
@@ -70,7 +71,8 @@ fun HomeScreen(
                 onQuickActionClick = {},
                 onInventoryClick = onInventoryClick,
                 onProductsClick = onProductsClick,
-                onBillHistoryClick = onBillHistoryClick
+                onBillHistoryClick = onBillHistoryClick,
+                onLowStockClick = onLowStockClick
             )
             Spacer(modifier = Modifier.height(16.dp))
         }

@@ -103,6 +103,7 @@ private fun formatQuantityString(quantity: Double): String {
 fun BillingScreen(
     viewModel: BillingViewModel,
     shopName: String,
+    upiId: String = "pinkvity@upi",
     onBackClick: () -> Unit,
     onHistoryClick: () -> Unit
 ) {
@@ -586,6 +587,7 @@ fun BillingScreen(
         BillReceiptDialog(
             bill = uiState.lastGeneratedBill!!,
             shopName = shopName,
+            upiId = upiId,
             onPrintClick = { viewModel.printBill() },
             onSaveWithoutPrint = { viewModel.completeSaleWithoutPrint() },
             onDismiss = viewModel::dismissReceiptDialog

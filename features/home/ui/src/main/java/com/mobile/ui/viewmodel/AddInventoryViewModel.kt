@@ -76,6 +76,37 @@ class AddInventoryViewModel @Inject constructor(
         _uiState.update { it.copy(unit = unit) }
     }
 
+    fun onMinStockThresholdChanged(threshold: String) {
+        _uiState.update { it.copy(minStockThreshold = threshold) }
+    }
+
+    fun loadItemForEditing(productId: Int) {
+        viewModelScope.launch {
+            _uiState.update { it.copy(isLoading = true) }
+            val item = repository.getItemById(productId)
+            if (item != null) {
+                _uiState.update {
+                    it.copy(
+                        editingProductId = item.id,
+                        name = item.name,
+                        category = item.category,
+                        pricingType = item.pricingType,
+                        costPrice = item.costPrice.toString(),
+                        sellingPrice = item.sellingPrice.toString(),
+                        quantity = item.quantity.toString(),
+                        unit = item.unit,
+                        minStockThreshold = item.minStockThreshold.toString(),
+                        barcode = item.barcode ?: "",
+                        description = item.description ?: "",
+                        isLoading = false
+                    )
+                }
+            } else {
+                _uiState.update { it.copy(isLoading = false, errorMessage = "Item not found") }
+            }
+        }
+    }
+
     fun onBarcodeChanged(barcode: String) {
         _uiState.update { it.copy(barcode = barcode) }
     }
@@ -128,7 +159,10 @@ class AddInventoryViewModel @Inject constructor(
             return
         }
 
+        val minThresholdVal = state.minStockThreshold.toDoubleOrNull() ?: 5.0
+
         val item = InventoryItem(
+            id = state.editingProductId ?: 0,
             name = state.name.trim(),
             category = state.category,
             pricingType = state.pricingType,
@@ -136,6 +170,7 @@ class AddInventoryViewModel @Inject constructor(
             sellingPrice = sellingPriceVal!!,
             quantity = quantityVal!!,
             unit = state.unit.trim().ifEmpty { if (state.pricingType == PricingType.PIECE) "Pcs" else "Kg" },
+            minStockThreshold = minThresholdVal,
             barcode = state.barcode.trim().ifEmpty { null },
             description = state.description.trim().ifEmpty { null }
         )
@@ -143,7 +178,11 @@ class AddInventoryViewModel @Inject constructor(
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true, errorMessage = null) }
             try {
-                repository.insertItem(item)
+                if (state.editingProductId != null && state.editingProductId > 0) {
+                    repository.updateItem(item)
+                } else {
+                    repository.insertItem(item)
+                }
                 _uiState.update { it.copy(isLoading = false, isSaved = true) }
                 onSuccess()
             } catch (e: Exception) {

@@ -70,6 +70,7 @@ private fun formatReceiptQuantity(cartItem: CartItem): String {
 fun BillReceiptDialog(
     bill: Bill,
     shopName: String,
+    upiId: String = "pinkvity@upi",
     onPrintClick: () -> Unit,
     onSaveWithoutPrint: () -> Unit = {},
     onDismiss: () -> Unit
@@ -140,10 +141,11 @@ fun BillReceiptDialog(
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
+                        .weight(1f, fill = false)
                         .clip(RoundedCornerShape(12.dp))
                         .background(Color(0xFFFFFDE7))
                         .border(1.dp, Color(0xFFFFE082), RoundedCornerShape(12.dp))
-                        .padding(16.dp)
+                        .padding(12.dp)
                 ) {
                     Column(
                         modifier = Modifier
@@ -352,6 +354,15 @@ fun BillReceiptDialog(
                             fontSize = 12.sp,
                             color = Color.Gray,
                             fontFamily = FontFamily.Monospace
+                        )
+
+                        // UPI Payment QR Code for Customer Scanning
+                        UpiQrCodeView(
+                            upiId = upiId,
+                            shopName = shopName,
+                            amount = bill.totalAmount,
+                            billNumber = bill.billNumber,
+                            modifier = Modifier.padding(vertical = 4.dp)
                         )
 
                         Text(

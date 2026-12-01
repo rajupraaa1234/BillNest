@@ -9,11 +9,15 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.mobile.core.data.local.ShopPreferences
+import androidx.compose.runtime.LaunchedEffect
+import androidx.navigation.NavType
+import androidx.navigation.navArgument
 import com.mobile.ui.screen.AddInventoryScreen
 import com.mobile.ui.screen.BillHistoryScreen
 import com.mobile.ui.screen.BillingScreen
 import com.mobile.ui.screen.HomeScreen
 import com.mobile.ui.screen.InventoryListScreen
+import com.mobile.ui.screen.LowStockAlertScreen
 import com.mobile.ui.screen.OnboardingScreen
 import com.mobile.ui.screen.ProductListScreen
 import com.mobile.ui.screen.ShopSetupScreen
@@ -23,6 +27,7 @@ import com.mobile.ui.viewmodel.BillHistoryViewModel
 import com.mobile.ui.viewmodel.BillingViewModel
 import com.mobile.ui.viewmodel.HomeViewModel
 import com.mobile.ui.viewmodel.InventoryListViewModel
+import com.mobile.ui.viewmodel.LowStockAlertViewModel
 import com.mobile.ui.viewmodel.ProductListViewModel
 
 @Composable
@@ -100,6 +105,9 @@ fun AppNavHost(
                 },
                 onBillHistoryClick = {
                     navController.navigate(AppRoutes.BILL_HISTORY)
+                },
+                onLowStockClick = {
+                    navController.navigate(AppRoutes.LOW_STOCK_ALERTS)
                 }
             )
         }
@@ -129,6 +137,19 @@ fun AppNavHost(
             )
         }
 
+        composable(AppRoutes.LOW_STOCK_ALERTS) {
+            val viewModel: LowStockAlertViewModel = hiltViewModel()
+            LowStockAlertScreen(
+                viewModel = viewModel,
+                onBackClick = {
+                    navController.popBackStack()
+                },
+                onEditItemClick = { productId ->
+                    navController.navigate("${AppRoutes.ADD_INVENTORY}?productId=$productId")
+                }
+            )
+        }
+
         composable(AppRoutes.PRODUCTS) {
             val viewModel: ProductListViewModel = hiltViewModel()
             ProductListScreen(
@@ -138,6 +159,9 @@ fun AppNavHost(
                 },
                 onAddProductClick = {
                     navController.navigate(AppRoutes.ADD_INVENTORY)
+                },
+                onEditProductClick = { productId ->
+                    navController.navigate("${AppRoutes.ADD_INVENTORY}?productId=$productId")
                 }
             )
         }
@@ -151,12 +175,33 @@ fun AppNavHost(
                 },
                 onAddItemClick = {
                     navController.navigate(AppRoutes.ADD_INVENTORY)
+                },
+                onEditItemClick = { productId ->
+                    navController.navigate("${AppRoutes.ADD_INVENTORY}?productId=$productId")
                 }
             )
         }
 
-        composable(AppRoutes.ADD_INVENTORY) {
+        composable(
+            route = "${AppRoutes.ADD_INVENTORY}?productId={productId}",
+            arguments = listOf(
+                navArgument("productId") {
+                    type = NavType.IntType
+                    defaultValue = -1
+                }
+            )
+        ) { backStackEntry ->
+            val productId = backStackEntry.arguments?.getInt("productId") ?: -1
             val viewModel: AddInventoryViewModel = hiltViewModel()
+
+            LaunchedEffect(productId) {
+                if (productId > 0) {
+                    viewModel.loadItemForEditing(productId)
+                } else {
+                    viewModel.resetState()
+                }
+            }
+
             AddInventoryScreen(
                 viewModel = viewModel,
                 onBackClick = {

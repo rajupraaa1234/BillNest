@@ -26,6 +26,7 @@ import androidx.compose.material.icons.filled.Analytics
 import androidx.compose.material.icons.filled.Category
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.DeleteOutline
+import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Inventory2
 import androidx.compose.material.icons.filled.Numbers
 import androidx.compose.material.icons.filled.QrCode
@@ -73,7 +74,8 @@ import java.util.Locale
 fun ProductListScreen(
     viewModel: ProductListViewModel,
     onBackClick: () -> Unit,
-    onAddProductClick: () -> Unit
+    onAddProductClick: () -> Unit,
+    onEditProductClick: (Int) -> Unit = {}
 ) {
     val uiState by viewModel.uiState.collectAsState()
 
@@ -332,6 +334,10 @@ fun ProductListScreen(
         ProductDetailsBottomSheet(
             product = product,
             onDismiss = viewModel::onDismissDetails,
+            onEditClick = {
+                viewModel.onDismissDetails()
+                onEditProductClick(product.id)
+            },
             onDeleteClick = { viewModel.deleteProduct(product) }
         )
     }
@@ -543,6 +549,7 @@ private fun ProductItemCard(
 private fun ProductDetailsBottomSheet(
     product: InventoryItem,
     onDismiss: () -> Unit,
+    onEditClick: () -> Unit,
     onDeleteClick: () -> Unit
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
@@ -706,13 +713,27 @@ private fun ProductDetailsBottomSheet(
                 )
             }
 
-            // Delete Action Button
+            // Action Buttons (Edit & Delete)
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(top = 8.dp),
-                horizontalArrangement = Arrangement.End
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
             ) {
+                androidx.compose.material3.OutlinedButton(
+                    onClick = onEditClick,
+                    shape = RoundedCornerShape(10.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Edit,
+                        contentDescription = "Edit Product",
+                        modifier = Modifier.size(16.dp)
+                    )
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text("Edit Product")
+                }
+
                 IconButton(
                     onClick = onDeleteClick,
                     modifier = Modifier.background(Color(0xFFFFEBEE), CircleShape)

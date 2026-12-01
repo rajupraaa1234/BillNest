@@ -59,6 +59,7 @@ import java.util.Locale
 fun BillHistoryScreen(
     viewModel: BillHistoryViewModel,
     shopName: String,
+    upiId: String = "pinkvity@upi",
     onBackClick: () -> Unit
 ) {
     val uiState by viewModel.uiState.collectAsState()
@@ -249,6 +250,7 @@ fun BillHistoryScreen(
         BillReceiptDialog(
             bill = bill,
             shopName = shopName,
+            upiId = upiId,
             onPrintClick = { viewModel.rePrintBill(bill) },
             onDismiss = viewModel::clearSelectedBill
         )

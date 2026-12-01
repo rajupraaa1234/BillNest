@@ -39,7 +39,8 @@ fun QuickActionGrid(
     onQuickActionClick: () -> Unit = {},
     onInventoryClick: () -> Unit = {},
     onProductsClick: () -> Unit = {},
-    onBillHistoryClick: () -> Unit = {}
+    onBillHistoryClick: () -> Unit = {},
+    onLowStockClick: () -> Unit = {}
 ) {
     Card(
         modifier = Modifier.fillMaxWidth(),
@@ -63,8 +64,8 @@ fun QuickActionGrid(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceAround
             ) {
+                ActionItem(title = "Low Stock", icon = androidx.compose.material.icons.Icons.Default.ShoppingCart, onClick = onLowStockClick)
                 ActionItem(title = "Customers", icon = Icons.Default.People)
-                ActionItem(title = "Purchases", icon = Icons.Default.ShoppingCart)
                 ActionItem(title = "Settings", icon = Icons.Default.Settings, onClick = onQuickActionClick)
             }
         }

@@ -89,7 +89,8 @@ class BillHistoryViewModel @Inject constructor(
                 bill = bill,
                 shopName = shopPreferences.shopName,
                 shopAddress = shopPreferences.shopAddress,
-                shopPhone = shopPreferences.shopPhone
+                shopPhone = shopPreferences.shopPhone,
+                upiId = shopPreferences.upiId
             )
         }
     }

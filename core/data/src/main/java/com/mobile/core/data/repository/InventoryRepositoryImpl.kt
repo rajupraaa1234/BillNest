@@ -19,6 +19,12 @@ class InventoryRepositoryImpl(
         }
     }
 
+    override fun getLowStockItems(): Flow<List<InventoryItem>> {
+        return inventoryDao.getLowStockItems().map { list ->
+            list.map { it.toDomain() }
+        }
+    }
+
     override suspend fun getItemById(id: Int): InventoryItem? = withContext(Dispatchers.IO) {
         inventoryDao.getItemById(id)?.toDomain()
     }

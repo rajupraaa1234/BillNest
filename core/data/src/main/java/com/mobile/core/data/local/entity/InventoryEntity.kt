@@ -16,6 +16,7 @@ data class InventoryEntity(
     val sellingPrice: Double,
     val quantity: Double,
     val unit: String,
+    val minStockThreshold: Double = 5.0,
     val barcode: String? = null,
     val description: String? = null,
     val createdAt: Long = System.currentTimeMillis()
@@ -35,6 +36,7 @@ fun InventoryEntity.toDomain(): InventoryItem {
         sellingPrice = sellingPrice,
         quantity = quantity,
         unit = unit,
+        minStockThreshold = minStockThreshold,
         barcode = barcode,
         description = description,
         createdAt = createdAt
@@ -51,6 +53,7 @@ fun InventoryItem.toEntity(): InventoryEntity {
         sellingPrice = sellingPrice,
         quantity = quantity,
         unit = unit,
+        minStockThreshold = minStockThreshold,
         barcode = barcode,
         description = description,
         createdAt = createdAt

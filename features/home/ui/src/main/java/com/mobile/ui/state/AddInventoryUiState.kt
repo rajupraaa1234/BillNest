@@ -14,8 +14,10 @@ data class AddInventoryUiState(
     val quantity: String = "",
     val quantityError: String? = null,
     val unit: String = "Pcs",
+    val minStockThreshold: String = "5",
     val barcode: String = "",
     val description: String = "",
+    val editingProductId: Int? = null,
     val isLoading: Boolean = false,
     val isSaved: Boolean = false,
     val errorMessage: String? = null

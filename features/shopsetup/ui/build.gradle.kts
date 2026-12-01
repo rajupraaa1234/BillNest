@@ -36,4 +36,5 @@ dependencies {
     implementation(libs.lifecycle.viewmodel.compose)
     implementation(project(":core:data"))
     implementation(project(":compose-sdk"))
+    implementation(libs.hilt.android)
 }

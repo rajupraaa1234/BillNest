@@ -18,7 +18,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Analytics
 import androidx.compose.material.icons.filled.DeleteOutline
 import androidx.compose.material.icons.filled.Print
 import androidx.compose.material.icons.filled.Receipt
@@ -43,12 +42,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.mobile.core.data.model.Bill
+import com.mobile.sdk.compose.R
+import com.mobile.ui.compose.AppNavigationBar
 import com.mobile.ui.compose.BillReceiptDialog
+import com.mobile.ui.compose.BottomNavTab
 import com.mobile.ui.viewmodel.BillHistoryViewModel
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -59,7 +61,11 @@ import java.util.Locale
 fun BillHistoryScreen(
     viewModel: BillHistoryViewModel,
     shopName: String,
-    onBackClick: () -> Unit
+    upiId: String = stringResource(R.string.upId),
+    onBackClick: () -> Unit,
+    onHomeClick: () -> Unit = {},
+    onProductsClick: () -> Unit = {},
+    onBillingClick: () -> Unit = {}
 ) {
     val uiState by viewModel.uiState.collectAsState()
 
@@ -91,6 +97,15 @@ fun BillHistoryScreen(
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.White)
+            )
+        },
+        bottomBar = {
+            AppNavigationBar(
+                currentTab = BottomNavTab.SALES,
+                onHomeClick = onHomeClick,
+                onProductsClick = onProductsClick,
+                onBillingClick = onBillingClick,
+                onSalesClick = {}
             )
         }
     ) { innerPadding ->
@@ -249,6 +264,7 @@ fun BillHistoryScreen(
         BillReceiptDialog(
             bill = bill,
             shopName = shopName,
+            upiId = upiId,
             onPrintClick = { viewModel.rePrintBill(bill) },
             onDismiss = viewModel::clearSelectedBill
         )

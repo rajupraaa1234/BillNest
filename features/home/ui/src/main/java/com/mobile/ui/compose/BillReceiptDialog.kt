@@ -21,7 +21,6 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Print
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedButton
@@ -33,6 +32,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -41,6 +41,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import com.mobile.core.data.model.Bill
 import com.mobile.core.data.model.CartItem
+import com.mobile.sdk.compose.R
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -70,6 +71,7 @@ private fun formatReceiptQuantity(cartItem: CartItem): String {
 fun BillReceiptDialog(
     bill: Bill,
     shopName: String,
+    upiId: String = stringResource(R.string.upId),
     onPrintClick: () -> Unit,
     onSaveWithoutPrint: () -> Unit = {},
     onDismiss: () -> Unit
@@ -140,10 +142,11 @@ fun BillReceiptDialog(
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
+                        .weight(1f, fill = false)
                         .clip(RoundedCornerShape(12.dp))
                         .background(Color(0xFFFFFDE7))
                         .border(1.dp, Color(0xFFFFE082), RoundedCornerShape(12.dp))
-                        .padding(16.dp)
+                        .padding(12.dp)
                 ) {
                     Column(
                         modifier = Modifier
@@ -352,6 +355,15 @@ fun BillReceiptDialog(
                             fontSize = 12.sp,
                             color = Color.Gray,
                             fontFamily = FontFamily.Monospace
+                        )
+
+                        // UPI Payment QR Code for Customer Scanning
+                        UpiQrCodeView(
+                            upiId = upiId,
+                            shopName = shopName,
+                            amount = bill.totalAmount,
+                            billNumber = bill.billNumber,
+                            modifier = Modifier.padding(vertical = 4.dp)
                         )
 
                         Text(

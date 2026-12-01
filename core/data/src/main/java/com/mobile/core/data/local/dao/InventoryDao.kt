@@ -15,6 +15,12 @@ interface InventoryDao {
     @Query("SELECT * FROM inventory ORDER BY createdAt DESC")
     fun getAllItems(): Flow<List<InventoryEntity>>
 
+    @Query("SELECT * FROM inventory ORDER BY createdAt DESC")
+    fun getAllItemsListSync(): List<InventoryEntity>
+
+    @Query("SELECT * FROM inventory WHERE quantity <= minStockThreshold ORDER BY quantity ASC")
+    fun getLowStockItems(): Flow<List<InventoryEntity>>
+
     @Query("SELECT * FROM inventory WHERE id = :id")
     fun getItemById(id: Int): InventoryEntity?
 

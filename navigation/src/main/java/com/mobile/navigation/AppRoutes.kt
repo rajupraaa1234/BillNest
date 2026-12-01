@@ -10,4 +10,5 @@ object AppRoutes {
     const val ADD_INVENTORY = "add_inventory"
     const val BILLING = "billing"
     const val BILL_HISTORY = "bill_history"
+    const val LOW_STOCK_ALERTS = "low_stock_alerts"
 }

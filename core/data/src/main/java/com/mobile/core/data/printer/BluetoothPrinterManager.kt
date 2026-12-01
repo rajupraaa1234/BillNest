@@ -8,6 +8,9 @@ import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Build
 import androidx.core.content.ContextCompat
+import com.google.zxing.BarcodeFormat
+import com.google.zxing.common.BitMatrix
+import com.google.zxing.qrcode.QRCodeWriter
 import com.mobile.core.data.model.Bill
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -170,18 +173,73 @@ class BluetoothPrinterManager @Inject constructor(
         }
     }
 
+    private fun generateQrBitmap(content: String, size: Int = 200): android.graphics.Bitmap? {
+        return try {
+            val writer = QRCodeWriter()
+            val bitMatrix: BitMatrix = writer.encode(content, BarcodeFormat.QR_CODE, size, size)
+            val width = bitMatrix.width
+            val height = bitMatrix.height
+            val bitmap = android.graphics.Bitmap.createBitmap(width, height, android.graphics.Bitmap.Config.RGB_565)
+            for (x in 0 until width) {
+                for (y in 0 until height) {
+                    val isBlack = bitMatrix.get(x, y)
+                    bitmap.setPixel(x, y, if (isBlack) android.graphics.Color.BLACK else android.graphics.Color.WHITE)
+                }
+            }
+            bitmap
+        } catch (_: Exception) {
+            null
+        }
+    }
+
+    private fun convertBitmapToESCPSRaster(bitmap: android.graphics.Bitmap): ByteArray {
+        val width = bitmap.width
+        val height = bitmap.height
+        val widthBytes = (width + 7) / 8
+        val xL = (widthBytes % 256).toByte()
+        val xH = (widthBytes / 256).toByte()
+        val yL = (height % 256).toByte()
+        val yH = (height / 256).toByte()
+
+        val result = mutableListOf<Byte>()
+        // GS v 0 0 raster graphics command header
+        result.addAll(listOf(0x1D.toByte(), 0x76.toByte(), 0x30.toByte(), 0x00.toByte(), xL, xH, yL, yH))
+
+        for (y in 0 until height) {
+            for (xByte in 0 until widthBytes) {
+                var byteVal = 0
+                for (bit in 0 until 8) {
+                    val px = xByte * 8 + bit
+                    if (px < width) {
+                        val color = bitmap.getPixel(px, y)
+                        val r = (color shr 16) and 0xFF
+                        val g = (color shr 8) and 0xFF
+                        val b = color and 0xFF
+                        val isBlack = (r * 0.299 + g * 0.587 + b * 0.114) < 128
+                        if (isBlack) {
+                            byteVal = byteVal or (1 shl (7 - bit))
+                        }
+                    }
+                }
+                result.add(byteVal.toByte())
+            }
+        }
+        return result.toByteArray()
+    }
+
     suspend fun printReceipt(
         bill: Bill,
         shopName: String,
         shopAddress: String = "",
-        shopPhone: String = ""
+        shopPhone: String = "",
+        upiId: String = ""
     ): Result<Unit> = withContext(Dispatchers.IO) {
         if (_connectionState.value != PrinterConnectionState.CONNECTED || outputStream == null) {
             return@withContext Result.failure(Exception("Printer is not connected"))
         }
 
         return@withContext try {
-            val bytes = generateESCPSBillData(bill, shopName, shopAddress, shopPhone)
+            val bytes = generateESCPSBillData(bill, shopName, shopAddress, shopPhone, upiId)
             outputStream?.write(bytes)
             outputStream?.flush()
             _statusMessage.tryEmit("Bill printed successfully!")
@@ -199,7 +257,8 @@ class BluetoothPrinterManager @Inject constructor(
         bill: Bill,
         shopName: String,
         shopAddress: String,
-        shopPhone: String
+        shopPhone: String,
+        upiId: String = ""
     ): ByteArray {
         val byteArray = mutableListOf<Byte>()
 
@@ -307,6 +366,43 @@ class BluetoothPrinterManager @Inject constructor(
 
         writeBytes(ESC, 'a'.code.toByte(), 0) // Align Left
         writeLine("Payment : ${bill.paymentMode}")
+
+        // --- UPI PAYMENT QR CODE SECTION ---
+        val upiToUse = upiId.ifBlank { "vikashkmr8987@okhdfcbank" }
+        val encodedShopName = try { java.net.URLEncoder.encode(shopName.ifBlank { "BillNest" }, "UTF-8") } catch (_: Exception) { "BillNest" }
+        val amountStr = String.format(Locale.US, "%.2f", bill.totalAmount)
+        val note = "Bill_${bill.billNumber}"
+        val upiUri = "upi://pay?pa=$upiToUse&pn=$encodedShopName&am=$amountStr&cu=INR&tn=$note"
+
+        writeLine("--------------------------------")
+        writeBytes(ESC, 'a'.code.toByte(), 1) // Align Center
+        writeBytes(ESC, 'E'.code.toByte(), 1) // Bold ON
+        writeLine("SCAN & PAY VIA UPI")
+        writeBytes(ESC, 'E'.code.toByte(), 0) // Bold OFF
+
+        val qrBitmap = generateQrBitmap(upiUri, 200)
+        if (qrBitmap != null) {
+            val rasterBytes = convertBitmapToESCPSRaster(qrBitmap)
+            writeBytes(*rasterBytes)
+            writeEmptyLine()
+        } else {
+            // Native ESC/POS QR Code fallback command
+            val dataBytes = upiUri.toByteArray(Charsets.UTF_8)
+            val len = dataBytes.size + 3
+            val pL = (len % 256).toByte()
+            val pH = (len / 256).toByte()
+
+            writeBytes(GS, '('.code.toByte(), 'k'.code.toByte(), 4, 0, 49, 65, 50, 0)
+            writeBytes(GS, '('.code.toByte(), 'k'.code.toByte(), 3, 0, 49, 67, 6)
+            writeBytes(GS, '('.code.toByte(), 'k'.code.toByte(), 3, 0, 49, 78, 49)
+            writeBytes(GS, '('.code.toByte(), 'k'.code.toByte(), pL, pH, 49, 80, 48)
+            writeBytes(*dataBytes)
+            writeBytes(GS, '('.code.toByte(), 'k'.code.toByte(), 3, 0, 49, 81, 48)
+            writeEmptyLine()
+        }
+
+        writeLine("UPI: $upiToUse")
+        writeLine("Amount: Rs. $amountStr")
         writeLine("--------------------------------")
 
         // --- FOOTER (CENTER ALIGNED) ---

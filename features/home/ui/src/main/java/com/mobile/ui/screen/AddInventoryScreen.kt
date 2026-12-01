@@ -76,7 +76,7 @@ fun AddInventoryScreen(
             TopAppBar(
                 title = {
                     Text(
-                        text = "Add New Inventory",
+                        text = if (uiState.editingProductId != null) "Edit Inventory Item" else "Add New Inventory",
                         fontSize = 18.sp,
                         fontWeight = FontWeight.Bold,
                         color = Color(0xFF1C1B1F)
@@ -388,6 +388,29 @@ fun AddInventoryScreen(
                 colors = OutlinedTextFieldDefaults.colors(
                     focusedBorderColor = Color(0xFF673AB7),
                     focusedLabelColor = Color(0xFF673AB7)
+                ),
+                modifier = Modifier.fillMaxWidth()
+            )
+
+            // 6b. Min Stock Alert Threshold
+            OutlinedTextField(
+                value = uiState.minStockThreshold,
+                onValueChange = viewModel::onMinStockThresholdChanged,
+                label = { Text("Low Stock Alert Threshold (${uiState.unit})") },
+                placeholder = { Text("e.g. 5") },
+                supportingText = { Text("Alert when stock falls below this value") },
+                leadingIcon = {
+                    Icon(
+                        imageVector = Icons.Default.Numbers,
+                        contentDescription = null,
+                        tint = Color(0xFFE65100)
+                    )
+                },
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                singleLine = true,
+                colors = OutlinedTextFieldDefaults.colors(
+                    focusedBorderColor = Color(0xFFE65100),
+                    focusedLabelColor = Color(0xFFE65100)
                 ),
                 modifier = Modifier.fillMaxWidth()
             )

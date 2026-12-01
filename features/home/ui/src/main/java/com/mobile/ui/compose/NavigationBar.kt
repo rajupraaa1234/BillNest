@@ -2,7 +2,6 @@ package com.mobile.ui.compose
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Category
-import androidx.compose.material.icons.filled.MoreHoriz
 import androidx.compose.material.icons.filled.PointOfSale
 import androidx.compose.material.icons.filled.ShoppingCart
 import androidx.compose.material.icons.filled.Storefront
@@ -12,51 +11,55 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
+enum class BottomNavTab {
+    HOME,
+    PRODUCTS,
+    BILLING,
+    SALES
+}
+
 @Composable
-internal fun NavigationBar(
-    onProductsClick: () -> Unit = {}
+fun AppNavigationBar(
+    currentTab: BottomNavTab = BottomNavTab.HOME,
+    onHomeClick: () -> Unit = {},
+    onProductsClick: () -> Unit = {},
+    onBillingClick: () -> Unit = {},
+    onSalesClick: () -> Unit = {}
 ) {
-    var selectedTab by remember { mutableIntStateOf(0) }
     NavigationBar(
         containerColor = Color.White,
         tonalElevation = 8.dp
     ) {
         val navItems = listOf(
-            Triple("Home", Icons.Default.Storefront, 0),
-            Triple("Products", Icons.Default.Category, 1),
-            Triple("Billing", Icons.Default.ShoppingCart, 2),
-            Triple("Sales", Icons.Default.PointOfSale, 3),
-            Triple("More", Icons.Default.MoreHoriz, 4)
+            NavTabItem(BottomNavTab.HOME, "Home", Icons.Default.Storefront, onHomeClick),
+            NavTabItem(BottomNavTab.PRODUCTS, "Product", Icons.Default.Category, onProductsClick),
+            NavTabItem(BottomNavTab.BILLING, "Billing", Icons.Default.ShoppingCart, onBillingClick),
+            NavTabItem(BottomNavTab.SALES, "Sales", Icons.Default.PointOfSale, onSalesClick)
         )
 
-        navItems.forEach { (label, icon, index) ->
-            val isSelected = selectedTab == index
+        navItems.forEach { item ->
+            val isSelected = currentTab == item.tab
             NavigationBarItem(
                 selected = isSelected,
                 onClick = {
-                    selectedTab = index
-                    if (index == 1) {
-                        onProductsClick()
+                    if (!isSelected) {
+                        item.onClick()
                     }
                 },
                 icon = {
                     Icon(
-                        imageVector = icon,
-                        contentDescription = label
+                        imageVector = item.icon,
+                        contentDescription = item.label
                     )
                 },
                 label = {
                     Text(
-                        text = label,
+                        text = item.label,
                         fontSize = 11.sp,
                         fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium
                     )
@@ -72,3 +75,10 @@ internal fun NavigationBar(
         }
     }
 }
+
+private data class NavTabItem(
+    val tab: BottomNavTab,
+    val label: String,
+    val icon: androidx.compose.ui.graphics.vector.ImageVector,
+    val onClick: () -> Unit
+)

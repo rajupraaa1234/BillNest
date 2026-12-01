@@ -16,10 +16,14 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.mobile.sdk.compose.components.CustomButton
+import com.mobile.ui.compose.BackupRestoreDialog
 import com.mobile.ui.compose.NavigationBar
 import com.mobile.ui.compose.QuickActionGrid
 import com.mobile.ui.compose.ShopMetricCard
@@ -43,6 +47,7 @@ fun HomeScreen(
     onLowStockClick: () -> Unit = {}
 ) {
     val uiState by viewModel.uiState.collectAsState()
+    var isBackupDialogVisible by remember { mutableStateOf(false) }
 
     Scaffold(
         topBar = {
@@ -68,7 +73,7 @@ fun HomeScreen(
             ShopMetricCard(uiState = uiState)
             CustomButton(onNewSaleClick, "New Sale / Billing")
             QuickActionGrid(
-                onQuickActionClick = {},
+                onQuickActionClick = { isBackupDialogVisible = true },
                 onInventoryClick = onInventoryClick,
                 onProductsClick = onProductsClick,
                 onBillHistoryClick = onBillHistoryClick,
@@ -76,5 +81,11 @@ fun HomeScreen(
             )
             Spacer(modifier = Modifier.height(16.dp))
         }
+    }
+
+    if (isBackupDialogVisible) {
+        BackupRestoreDialog(
+            onDismiss = { isBackupDialogVisible = false }
+        )
     }
 }

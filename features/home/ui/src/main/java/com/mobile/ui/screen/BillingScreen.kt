@@ -83,6 +83,7 @@ import com.mobile.core.data.model.CartItem
 import com.mobile.core.data.model.InventoryItem
 import com.mobile.core.data.printer.PrinterConnectionState
 import com.mobile.ui.compose.BillReceiptDialog
+import com.mobile.ui.compose.DeleteConfirmationDialog
 import com.mobile.ui.compose.PrinterSelectionDialog
 import com.mobile.ui.compose.WeightSelectionDialog
 import com.mobile.ui.viewmodel.BillingViewModel
@@ -126,6 +127,8 @@ fun BillingScreen(
     val paymentModes = listOf("CASH", "UPI", "CARD")
 
     var isCustomerSectionExpanded by remember { mutableStateOf(false) }
+    var cartItemToRemove by remember { mutableStateOf<CartItem?>(null) }
+    var isClearCartDialogVisible by remember { mutableStateOf(false) }
 
     LaunchedEffect(uiState.toastMessage) {
         uiState.toastMessage?.let { msg ->
@@ -379,7 +382,7 @@ fun BillingScreen(
                                 fontWeight = FontWeight.SemiBold,
                                 modifier = Modifier.clickable {
                                     hideKeyboard()
-                                    viewModel.clearCart()
+                                    isClearCartDialogVisible = true
                                 }
                             )
                         }
@@ -420,7 +423,7 @@ fun BillingScreen(
                                     },
                                     onRemove = {
                                         hideKeyboard()
-                                        viewModel.removeFromCart(cartItem.product)
+                                        cartItemToRemove = cartItem
                                     }
                                 )
                             }
@@ -605,6 +608,34 @@ fun BillingScreen(
             onPrintClick = { viewModel.printBill() },
             onSaveWithoutPrint = { viewModel.completeSaleWithoutPrint() },
             onDismiss = viewModel::dismissReceiptDialog
+        )
+    }
+
+    // Clear Cart Confirmation Dialog
+    if (isClearCartDialogVisible) {
+        DeleteConfirmationDialog(
+            title = "Clear Cart",
+            message = "Are you sure you want to clear all items from the current bill?",
+            confirmButtonText = "Clear All",
+            onConfirm = {
+                viewModel.clearCart()
+                isClearCartDialogVisible = false
+            },
+            onDismiss = { isClearCartDialogVisible = false }
+        )
+    }
+
+    // Remove Cart Item Confirmation Dialog
+    cartItemToRemove?.let { cartItem ->
+        DeleteConfirmationDialog(
+            title = "Remove Item",
+            message = "Are you sure you want to remove '${cartItem.product.name}' from the bill?",
+            confirmButtonText = "Remove",
+            onConfirm = {
+                viewModel.removeFromCart(cartItem.product)
+                cartItemToRemove = null
+            },
+            onDismiss = { cartItemToRemove = null }
         )
     }
 }

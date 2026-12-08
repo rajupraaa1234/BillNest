@@ -37,7 +37,9 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -51,6 +53,7 @@ import com.mobile.sdk.compose.R
 import com.mobile.ui.compose.AppNavigationBar
 import com.mobile.ui.compose.BillReceiptDialog
 import com.mobile.ui.compose.BottomNavTab
+import com.mobile.ui.compose.DeleteConfirmationDialog
 import com.mobile.ui.viewmodel.BillHistoryViewModel
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -68,6 +71,7 @@ fun BillHistoryScreen(
     onBillingClick: () -> Unit = {}
 ) {
     val uiState by viewModel.uiState.collectAsState()
+    var billToDelete by remember { mutableStateOf<Bill?>(null) }
 
     Scaffold(
         topBar = {
@@ -251,7 +255,7 @@ fun BillHistoryScreen(
                             bill = bill,
                             onClick = { viewModel.selectBill(bill) },
                             onPrintClick = { viewModel.rePrintBill(bill) },
-                            onDeleteClick = { viewModel.deleteBill(bill) }
+                            onDeleteClick = { billToDelete = bill }
                         )
                     }
                 }
@@ -267,6 +271,20 @@ fun BillHistoryScreen(
             upiId = upiId,
             onPrintClick = { viewModel.rePrintBill(bill) },
             onDismiss = viewModel::clearSelectedBill
+        )
+    }
+
+    // Delete Confirmation Dialog
+    billToDelete?.let { bill ->
+        DeleteConfirmationDialog(
+            title = "Delete Bill Record",
+            message = "Are you sure you want to delete Bill '${bill.billNumber}'? This action cannot be undone.",
+            confirmButtonText = "Delete",
+            onConfirm = {
+                viewModel.deleteBill(bill)
+                billToDelete = null
+            },
+            onDismiss = { billToDelete = null }
         )
     }
 }

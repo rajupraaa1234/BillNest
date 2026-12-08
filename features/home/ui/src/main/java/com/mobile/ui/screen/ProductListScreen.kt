@@ -62,10 +62,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import com.mobile.core.data.model.InventoryItem
 import com.mobile.core.data.model.PricingType
 import com.mobile.ui.compose.AppNavigationBar
 import com.mobile.ui.compose.BottomNavTab
+import com.mobile.ui.compose.DeleteConfirmationDialog
 import com.mobile.ui.viewmodel.ProductListViewModel
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -83,6 +86,7 @@ fun ProductListScreen(
     onEditProductClick: (Int) -> Unit = {}
 ) {
     val uiState by viewModel.uiState.collectAsState()
+    var productToDelete by remember { mutableStateOf<InventoryItem?>(null) }
 
     val categories = listOf("All", "Grocery", "General", "Medical", "Clothing", "Electronics", "Other")
 
@@ -352,7 +356,22 @@ fun ProductListScreen(
                 viewModel.onDismissDetails()
                 onEditProductClick(product.id)
             },
-            onDeleteClick = { viewModel.deleteProduct(product) }
+            onDeleteClick = { productToDelete = product }
+        )
+    }
+
+    // Delete Confirmation Dialog
+    productToDelete?.let { product ->
+        DeleteConfirmationDialog(
+            title = "Delete Product",
+            message = "Are you sure you want to delete '${product.name}'? This action cannot be undone.",
+            confirmButtonText = "Delete",
+            onConfirm = {
+                viewModel.deleteProduct(product)
+                viewModel.onDismissDetails()
+                productToDelete = null
+            },
+            onDismiss = { productToDelete = null }
         )
     }
 }

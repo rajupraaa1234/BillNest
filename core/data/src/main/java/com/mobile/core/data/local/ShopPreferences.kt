@@ -40,7 +40,7 @@ class ShopPreferences(context: Context) {
         set(value) = prefs.edit().putString(KEY_SHOP_PHONE, value).apply()
 
     var upiId: String
-        get() = prefs.getString(KEY_UPI_ID, "vikashkmr8987@okhdfcbank") ?: "vikashkmr8987@okhdfcbank"
+        get() = prefs.getString(KEY_UPI_ID, "7256064651@ptyes") ?: "7256064651@ptyes"
         set(value) = prefs.edit().putString(KEY_UPI_ID, value).apply()
 
     fun clear() {

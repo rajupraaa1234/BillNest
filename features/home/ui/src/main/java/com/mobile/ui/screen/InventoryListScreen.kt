@@ -44,6 +44,9 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -53,6 +56,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.mobile.core.data.model.InventoryItem
 import com.mobile.core.data.model.PricingType
+import com.mobile.ui.compose.DeleteConfirmationDialog
 import com.mobile.ui.viewmodel.InventoryListViewModel
 import java.util.Locale
 
@@ -65,6 +69,7 @@ fun InventoryListScreen(
     onEditItemClick: (Int) -> Unit = {}
 ) {
     val uiState by viewModel.uiState.collectAsState()
+    var itemToDelete by remember { mutableStateOf<InventoryItem?>(null) }
 
     val categories = listOf("All", "Grocery", "General", "Medical", "Clothing", "Electronics", "Other")
 
@@ -313,12 +318,26 @@ fun InventoryListScreen(
                         InventoryCard(
                             item = item,
                             onEditClick = { onEditItemClick(item.id) },
-                            onDeleteClick = { viewModel.deleteItem(item) }
+                            onDeleteClick = { itemToDelete = item }
                         )
                     }
                 }
             }
         }
+    }
+
+    // Delete Confirmation Dialog
+    itemToDelete?.let { item ->
+        DeleteConfirmationDialog(
+            title = "Delete Inventory Item",
+            message = "Are you sure you want to delete '${item.name}' from inventory? This action cannot be undone.",
+            confirmButtonText = "Delete",
+            onConfirm = {
+                viewModel.deleteItem(item)
+                itemToDelete = null
+            },
+            onDismiss = { itemToDelete = null }
+        )
     }
 }
 

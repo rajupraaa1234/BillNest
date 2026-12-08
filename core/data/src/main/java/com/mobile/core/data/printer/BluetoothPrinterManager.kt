@@ -368,7 +368,7 @@ class BluetoothPrinterManager @Inject constructor(
         writeLine("Payment : ${bill.paymentMode}")
 
         // --- UPI PAYMENT QR CODE SECTION ---
-        val upiToUse = upiId.ifBlank { "vikashkmr8987@okhdfcbank" }
+        val upiToUse = upiId.ifBlank { "7256064651@ptyes" }
         val encodedShopName = try { java.net.URLEncoder.encode(shopName.ifBlank { "BillNest" }, "UTF-8") } catch (_: Exception) { "BillNest" }
         val amountStr = String.format(Locale.US, "%.2f", bill.totalAmount)
         val note = "Bill_${bill.billNumber}"

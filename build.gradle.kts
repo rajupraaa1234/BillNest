@@ -5,4 +5,5 @@ plugins {
     alias(libs.plugins.android.library) apply false
     alias(libs.plugins.ksp) apply false
     alias(libs.plugins.hilt) apply false
+    id("org.jlleitschuh.gradle.ktlint") version "15.0.1" apply false
 }

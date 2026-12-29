@@ -32,7 +32,7 @@ jobs:
 
 
       - name: Set execute permission for Gradle
-        run: chmod + x gradlew
+        run: chmod +x gradlew
 
 
       - name: Run ktlintCheck

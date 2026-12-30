@@ -16,58 +16,61 @@ import java.util.Calendar
 import javax.inject.Inject
 
 @HiltViewModel
-class HomeViewModel @Inject constructor(
-    private val inventoryRepository: InventoryRepository,
-    private val billRepository: BillRepository
-) : ViewModel() {
+class HomeViewModel
+    @Inject
+    constructor(
+        private val inventoryRepository: InventoryRepository,
+        private val billRepository: BillRepository,
+    ) : ViewModel() {
+        private val _uiState = MutableStateFlow(HomeUiState())
+        val uiState: StateFlow<HomeUiState> = _uiState.asStateFlow()
 
-    private val _uiState = MutableStateFlow(HomeUiState())
-    val uiState: StateFlow<HomeUiState> = _uiState.asStateFlow()
+        init {
+            observeHomeData()
+        }
 
-    init {
-        observeHomeData()
-    }
+        private fun observeHomeData() {
+            viewModelScope.launch {
+                combine(
+                    billRepository.getAllBills(),
+                    inventoryRepository.getAllItems(),
+                ) { bills, items ->
+                    val calendar = Calendar.getInstance()
+                    calendar.set(Calendar.HOUR_OF_DAY, 0)
+                    calendar.set(Calendar.MINUTE, 0)
+                    calendar.set(Calendar.SECOND, 0)
+                    calendar.set(Calendar.MILLISECOND, 0)
+                    val startOfDay = calendar.timeInMillis
 
-    private fun observeHomeData() {
-        viewModelScope.launch {
-            combine(
-                billRepository.getAllBills(),
-                inventoryRepository.getAllItems()
-            ) { bills, items ->
-                val calendar = Calendar.getInstance()
-                calendar.set(Calendar.HOUR_OF_DAY, 0)
-                calendar.set(Calendar.MINUTE, 0)
-                calendar.set(Calendar.SECOND, 0)
-                calendar.set(Calendar.MILLISECOND, 0)
-                val startOfDay = calendar.timeInMillis
+                    val endOfDayCalendar = Calendar.getInstance()
+                    endOfDayCalendar.set(Calendar.HOUR_OF_DAY, 23)
+                    endOfDayCalendar.set(Calendar.MINUTE, 59)
+                    endOfDayCalendar.set(Calendar.SECOND, 59)
+                    endOfDayCalendar.set(Calendar.MILLISECOND, 999)
+                    val endOfDay = endOfDayCalendar.timeInMillis
 
-                val endOfDayCalendar = Calendar.getInstance()
-                endOfDayCalendar.set(Calendar.HOUR_OF_DAY, 23)
-                endOfDayCalendar.set(Calendar.MINUTE, 59)
-                endOfDayCalendar.set(Calendar.SECOND, 59)
-                endOfDayCalendar.set(Calendar.MILLISECOND, 999)
-                val endOfDay = endOfDayCalendar.timeInMillis
+                    val todaysBills = bills.filter { it.createdAt in startOfDay..endOfDay }
+                    val todaysSales = todaysBills.sumOf { it.totalAmount }
+                    val todaysBillsCount = todaysBills.size
 
-                val todaysBills = bills.filter { it.createdAt in startOfDay..endOfDay }
-                val todaysSales = todaysBills.sumOf { it.totalAmount }
-                val todaysBillsCount = todaysBills.size
+                    val totalItemsInStock =
+                        items
+                            .filter { it.quantity > 0 }
+                            .sumOf { it.quantity }
+                            .let { kotlin.math.round(it).toInt() }
 
-                val totalItemsInStock = items.filter { it.quantity > 0 }
-                    .sumOf { it.quantity }
-                    .let { kotlin.math.round(it).toInt() }
+                    val lowStockCount = items.count { it.quantity <= 5.0 }
 
-                val lowStockCount = items.count { it.quantity <= 5.0 }
-
-                HomeUiState(
-                    todaysSales = todaysSales,
-                    todaysBillsCount = todaysBillsCount,
-                    totalItemsInStock = totalItemsInStock,
-                    lowStockCount = lowStockCount,
-                    isLoading = false
-                )
-            }.collectLatest { state ->
-                _uiState.value = state
+                    HomeUiState(
+                        todaysSales = todaysSales,
+                        todaysBillsCount = todaysBillsCount,
+                        totalItemsInStock = totalItemsInStock,
+                        lowStockCount = lowStockCount,
+                        isLoading = false,
+                    )
+                }.collectLatest { state ->
+                    _uiState.value = state
+                }
             }
         }
     }
-}

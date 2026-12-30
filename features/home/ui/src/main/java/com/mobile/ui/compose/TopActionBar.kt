@@ -26,35 +26,37 @@ import kotlin.text.ifEmpty
 internal fun TopActionBar(
     onEditShopClick: () -> Unit,
     logoUri: String?,
-    shopName: String
+    shopName: String,
 ) {
     IconButton(onClick = { /* Notifications */ }) {
         Icon(
             imageVector = Icons.Default.Notifications,
             contentDescription = "Notifications",
-            tint = Color.Gray
+            tint = Color.Gray,
         )
     }
     Box(
-        modifier = Modifier
-            .padding(end = 12.dp)
-            .clickable(onClick = onEditShopClick)
+        modifier =
+            Modifier
+                .padding(end = 12.dp)
+                .clickable(onClick = onEditShopClick),
     ) {
         if (logoUri != null) {
             ShopLogoImage(logoUri = logoUri, size = 34.dp)
         } else {
             Box(
-                modifier = Modifier
-                    .size(34.dp)
-                    .clip(CircleShape)
-                    .background(Color(0xFFEDE7F6)),
-                contentAlignment = Alignment.Center
+                modifier =
+                    Modifier
+                        .size(34.dp)
+                        .clip(CircleShape)
+                        .background(Color(0xFFEDE7F6)),
+                contentAlignment = Alignment.Center,
             ) {
                 Text(
                     text = shopName.take(2).uppercase().ifEmpty { "PG" },
                     fontWeight = FontWeight.Bold,
                     fontSize = 12.sp,
-                    color = Color(0xFF673AB7)
+                    color = Color(0xFF673AB7),
                 )
             }
         }

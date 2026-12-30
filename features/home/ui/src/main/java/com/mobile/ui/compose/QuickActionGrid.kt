@@ -39,20 +39,20 @@ fun QuickActionGrid(
     onInventoryClick: () -> Unit = {},
     onProductsClick: () -> Unit = {},
     onBillHistoryClick: () -> Unit = {},
-    onLowStockClick: () -> Unit = {}
+    onLowStockClick: () -> Unit = {},
 ) {
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.White)
+        colors = CardDefaults.cardColors(containerColor = Color.White),
     ) {
         Column(
             modifier = Modifier.padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
+            verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceAround
+                horizontalArrangement = Arrangement.SpaceAround,
             ) {
                 ActionItem(title = "Products", icon = Icons.Default.Category, onClick = onProductsClick)
                 ActionItem(title = "Inventory", icon = Icons.Default.Inventory2, onClick = onInventoryClick)
@@ -61,10 +61,10 @@ fun QuickActionGrid(
 
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceAround
+                horizontalArrangement = Arrangement.SpaceAround,
             ) {
                 ActionItem(title = "Low Stock", icon = Icons.Default.ShoppingCart, onClick = onLowStockClick)
-                //ActionItem(title = "Customers", icon = Icons.Default.People)
+                // ActionItem(title = "Customers", icon = Icons.Default.People)
                 ActionItem(title = "Settings", icon = Icons.Default.Settings, onClick = onQuickActionClick)
             }
         }
@@ -75,26 +75,28 @@ fun QuickActionGrid(
 private fun ActionItem(
     title: String,
     icon: ImageVector,
-    onClick: () -> Unit = {}
+    onClick: () -> Unit = {},
 ) {
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
-        modifier = Modifier
-            .clickable(onClick = onClick)
-            .padding(8.dp)
+        modifier =
+            Modifier
+                .clickable(onClick = onClick)
+                .padding(8.dp),
     ) {
         Box(
-            modifier = Modifier
-                .size(46.dp)
-                .clip(CircleShape)
-                .background(Color(0xFFF8F9FE)),
-            contentAlignment = Alignment.Center
+            modifier =
+                Modifier
+                    .size(46.dp)
+                    .clip(CircleShape)
+                    .background(Color(0xFFF8F9FE)),
+            contentAlignment = Alignment.Center,
         ) {
             Icon(
                 imageVector = icon,
                 contentDescription = title,
                 tint = Color(0xFF673AB7),
-                modifier = Modifier.size(24.dp)
+                modifier = Modifier.size(24.dp),
             )
         }
         Spacer(modifier = Modifier.height(6.dp))
@@ -102,7 +104,7 @@ private fun ActionItem(
             text = title,
             fontSize = 12.sp,
             fontWeight = FontWeight.SemiBold,
-            color = Color(0xFF1C1B1F)
+            color = Color(0xFF1C1B1F),
         )
     }
 }

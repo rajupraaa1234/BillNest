@@ -31,21 +31,23 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 
+@Suppress("FunctionName")
 @Composable
 internal fun OnboardingPageTwo() {
     Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(horizontal = 24.dp),
+        modifier =
+            Modifier
+                .fillMaxSize()
+                .padding(horizontal = 24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
+        verticalArrangement = Arrangement.Center,
     ) {
         Text(
             text = "Everything You Need\nfor Your Business",
             style = MaterialTheme.typography.headlineMedium,
             fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center,
-            color = MaterialTheme.colorScheme.onSurface
+            color = MaterialTheme.colorScheme.onSurface,
         )
 
         Spacer(modifier = Modifier.height(32.dp))
@@ -53,55 +55,56 @@ internal fun OnboardingPageTwo() {
         FeatureRow(
             icon = Icons.Default.ReceiptLong,
             title = "Fast & Easy Billing",
-            subtitle = "Create bills in seconds"
+            subtitle = "Create bills in seconds",
         )
         Spacer(modifier = Modifier.height(16.dp))
 
         FeatureRow(
             icon = Icons.Default.Inventory,
             title = "Inventory Management",
-            subtitle = "Track stock and get low stock alerts"
+            subtitle = "Track stock and get low stock alerts",
         )
         Spacer(modifier = Modifier.height(16.dp))
 
         FeatureRow(
             icon = Icons.Default.Assessment,
             title = "Business Reports",
-            subtitle = "Know your sales and profit"
+            subtitle = "Know your sales and profit",
         )
         Spacer(modifier = Modifier.height(16.dp))
 
         FeatureRow(
             icon = Icons.Default.Print,
             title = "Print Receipts",
-            subtitle = "Connect and print with Bluetooth printers"
+            subtitle = "Connect and print with Bluetooth printers",
         )
     }
 }
 
-
+@Suppress("FunctionName")
 @Composable
 private fun FeatureRow(
     icon: ImageVector,
     title: String,
-    subtitle: String
+    subtitle: String,
 ) {
     Row(
         modifier = Modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(
-            modifier = Modifier
-                .size(48.dp)
-                .clip(RoundedCornerShape(12.dp))
-                .background(Color(0xFFEDE7F6)),
-            contentAlignment = Alignment.Center
+            modifier =
+                Modifier
+                    .size(48.dp)
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(Color(0xFFEDE7F6)),
+            contentAlignment = Alignment.Center,
         ) {
             Icon(
                 imageVector = icon,
                 contentDescription = title,
                 tint = Color(0xFF673AB7),
-                modifier = Modifier.size(24.dp)
+                modifier = Modifier.size(24.dp),
             )
         }
 
@@ -111,12 +114,12 @@ private fun FeatureRow(
             Text(
                 text = title,
                 style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold
+                fontWeight = FontWeight.Bold,
             )
             Text(
                 text = subtitle,
                 style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
     }

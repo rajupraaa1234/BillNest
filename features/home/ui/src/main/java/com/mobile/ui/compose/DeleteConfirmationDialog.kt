@@ -16,7 +16,7 @@ fun DeleteConfirmationDialog(
     message: String,
     confirmButtonText: String = "Delete",
     onConfirm: () -> Unit,
-    onDismiss: () -> Unit
+    onDismiss: () -> Unit,
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -25,25 +25,25 @@ fun DeleteConfirmationDialog(
                 text = title,
                 fontSize = 18.sp,
                 fontWeight = FontWeight.Bold,
-                color = Color(0xFF1C1B1F)
+                color = Color(0xFF1C1B1F),
             )
         },
         text = {
             Text(
                 text = message,
                 fontSize = 14.sp,
-                color = Color.DarkGray
+                color = Color.DarkGray,
             )
         },
         confirmButton = {
             Button(
                 onClick = onConfirm,
-                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFC62828))
+                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFC62828)),
             ) {
                 Text(
                     text = confirmButtonText,
                     fontWeight = FontWeight.Bold,
-                    color = Color.White
+                    color = Color.White,
                 )
             }
         },
@@ -51,6 +51,6 @@ fun DeleteConfirmationDialog(
             OutlinedButton(onClick = onDismiss) {
                 Text(text = "Cancel")
             }
-        }
+        },
     )
 }

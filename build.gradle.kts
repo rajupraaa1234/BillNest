@@ -7,3 +7,7 @@ plugins {
     alias(libs.plugins.hilt) apply false
     id("org.jlleitschuh.gradle.ktlint") version "15.0.1" apply false
 }
+
+subprojects {
+    apply(plugin = "org.jlleitschuh.gradle.ktlint")
+}

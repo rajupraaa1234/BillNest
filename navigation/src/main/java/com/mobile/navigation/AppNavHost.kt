@@ -1,19 +1,18 @@
 package com.mobile.navigation
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavHostController
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import com.mobile.core.data.local.ShopPreferences
 import com.mobile.core.data.repository.DataBackupEntryPoint
-import dagger.hilt.android.EntryPointAccessors
-import androidx.compose.runtime.LaunchedEffect
-import androidx.navigation.NavType
-import androidx.navigation.navArgument
 import com.mobile.ui.screen.AddInventoryScreen
 import com.mobile.ui.screen.BillHistoryScreen
 import com.mobile.ui.screen.BillingScreen
@@ -31,30 +30,31 @@ import com.mobile.ui.viewmodel.HomeViewModel
 import com.mobile.ui.viewmodel.InventoryListViewModel
 import com.mobile.ui.viewmodel.LowStockAlertViewModel
 import com.mobile.ui.viewmodel.ProductListViewModel
+import dagger.hilt.android.EntryPointAccessors
 
+@Suppress("FunctionName")
 @Composable
-fun AppNavHost(
-    navController: NavHostController = rememberNavController()
-) {
+fun AppNavHost(navController: NavHostController = rememberNavController()) {
     val context = LocalContext.current
     val prefs = remember(context) { ShopPreferences(context) }
 
     NavHost(
         navController = navController,
-        startDestination = AppRoutes.SPLASH
+        startDestination = AppRoutes.SPLASH,
     ) {
         composable(AppRoutes.SPLASH) {
             SplashScreen(
                 onSplashFinished = {
-                    val destination = if (prefs.isSetupComplete) {
-                        AppRoutes.HOME
-                    } else {
-                        AppRoutes.ONBOARDING
-                    }
+                    val destination =
+                        if (prefs.isSetupComplete) {
+                            AppRoutes.HOME
+                        } else {
+                            AppRoutes.ONBOARDING
+                        }
                     navController.navigate(destination) {
                         popUpTo(AppRoutes.SPLASH) { inclusive = true }
                     }
-                }
+                },
             )
         }
 
@@ -64,21 +64,23 @@ fun AppNavHost(
                     navController.navigate(AppRoutes.SETUP) {
                         popUpTo(AppRoutes.ONBOARDING) { inclusive = true }
                     }
-                }
+                },
             )
         }
 
         composable(AppRoutes.SETUP) {
-            val backupRepository = remember(context) {
-                try {
-                    EntryPointAccessors.fromApplication(
-                        context.applicationContext,
-                        DataBackupEntryPoint::class.java
-                    ).dataBackupRepository()
-                } catch (_: Exception) {
-                    null
+            val backupRepository =
+                remember(context) {
+                    try {
+                        EntryPointAccessors
+                            .fromApplication(
+                                context.applicationContext,
+                                DataBackupEntryPoint::class.java,
+                            ).dataBackupRepository()
+                    } catch (_: Exception) {
+                        null
+                    }
                 }
-            }
 
             ShopSetupScreen(
                 initialShopName = prefs.shopName,
@@ -94,7 +96,7 @@ fun AppNavHost(
                     navController.navigate(AppRoutes.HOME) {
                         popUpTo(AppRoutes.SETUP) { inclusive = true }
                     }
-                }
+                },
             )
         }
 
@@ -122,7 +124,7 @@ fun AppNavHost(
                 },
                 onLowStockClick = {
                     navController.navigate(AppRoutes.LOW_STOCK_ALERTS)
-                }
+                },
             )
         }
 
@@ -147,7 +149,7 @@ fun AppNavHost(
                 },
                 onSalesClick = {
                     navController.navigate(AppRoutes.BILL_HISTORY)
-                }
+                },
             )
         }
 
@@ -169,7 +171,7 @@ fun AppNavHost(
                 },
                 onBillingClick = {
                     navController.navigate(AppRoutes.BILLING)
-                }
+                },
             )
         }
 
@@ -182,7 +184,7 @@ fun AppNavHost(
                 },
                 onEditItemClick = { productId ->
                     navController.navigate("${AppRoutes.ADD_INVENTORY}?productId=$productId")
-                }
+                },
             )
         }
 
@@ -209,7 +211,7 @@ fun AppNavHost(
                 },
                 onEditProductClick = { productId ->
                     navController.navigate("${AppRoutes.ADD_INVENTORY}?productId=$productId")
-                }
+                },
             )
         }
 
@@ -225,18 +227,19 @@ fun AppNavHost(
                 },
                 onEditItemClick = { productId ->
                     navController.navigate("${AppRoutes.ADD_INVENTORY}?productId=$productId")
-                }
+                },
             )
         }
 
         composable(
             route = "${AppRoutes.ADD_INVENTORY}?productId={productId}",
-            arguments = listOf(
-                navArgument("productId") {
-                    type = NavType.IntType
-                    defaultValue = -1
-                }
-            )
+            arguments =
+                listOf(
+                    navArgument("productId") {
+                        type = NavType.IntType
+                        defaultValue = -1
+                    },
+                ),
         ) { backStackEntry ->
             val productId = backStackEntry.arguments?.getInt("productId") ?: -1
             val viewModel: AddInventoryViewModel = hiltViewModel()
@@ -256,7 +259,7 @@ fun AppNavHost(
                 },
                 onSaveSuccess = {
                     navController.popBackStack()
-                }
+                },
             )
         }
     }

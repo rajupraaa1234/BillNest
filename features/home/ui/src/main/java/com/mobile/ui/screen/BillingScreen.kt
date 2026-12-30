@@ -13,20 +13,19 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.layout.imePadding
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Add
@@ -82,24 +81,24 @@ import androidx.compose.ui.unit.sp
 import com.mobile.core.data.model.CartItem
 import com.mobile.core.data.model.InventoryItem
 import com.mobile.core.data.printer.PrinterConnectionState
+import com.mobile.sdk.compose.R
 import com.mobile.ui.compose.BillReceiptDialog
 import com.mobile.ui.compose.DeleteConfirmationDialog
 import com.mobile.ui.compose.PrinterSelectionDialog
 import com.mobile.ui.compose.WeightSelectionDialog
 import com.mobile.ui.viewmodel.BillingViewModel
 import java.util.Locale
-import com.mobile.sdk.compose.R
 import kotlin.math.roundToInt
 
-private fun formatQuantityString(quantity: Double): String {
-    return if (quantity % 1.0 == 0.0) {
+private fun formatQuantityString(quantity: Double): String =
+    if (quantity % 1.0 == 0.0) {
         quantity.toInt().toString()
     } else {
-        String.format(Locale.US, "%.3f", quantity)
+        String
+            .format(Locale.US, "%.3f", quantity)
             .replace(Regex("0+$"), "")
             .replace(Regex("\\.$"), "")
     }
-}
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -111,7 +110,7 @@ fun BillingScreen(
     onHistoryClick: () -> Unit,
     onHomeClick: () -> Unit = {},
     onProductsClick: () -> Unit = {},
-    onSalesClick: () -> Unit = {}
+    onSalesClick: () -> Unit = {},
 ) {
     val uiState by viewModel.uiState.collectAsState()
     val context = LocalContext.current
@@ -138,9 +137,10 @@ fun BillingScreen(
     }
 
     Scaffold(
-        modifier = Modifier
-            .fillMaxSize()
-            .imePadding(),
+        modifier =
+            Modifier
+                .fillMaxSize()
+                .imePadding(),
         topBar = {
             TopAppBar(
                 title = {
@@ -149,12 +149,12 @@ fun BillingScreen(
                             text = "New Billing & Sale",
                             fontSize = 18.sp,
                             fontWeight = FontWeight.Bold,
-                            color = Color(0xFF1C1B1F)
+                            color = Color(0xFF1C1B1F),
                         )
                         Text(
                             text = "Auto Price Calculation & BT Printer",
                             fontSize = 11.sp,
-                            color = Color.Gray
+                            color = Color.Gray,
                         )
                     }
                 },
@@ -163,7 +163,7 @@ fun BillingScreen(
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                             contentDescription = "Back",
-                            tint = Color(0xFF1C1B1F)
+                            tint = Color(0xFF1C1B1F),
                         )
                     }
                 },
@@ -174,14 +174,14 @@ fun BillingScreen(
                         BadgedBox(
                             badge = {
                                 Badge(
-                                    containerColor = if (isConnected) Color(0xFF4CAF50) else Color(0xFFF44336)
+                                    containerColor = if (isConnected) Color(0xFF4CAF50) else Color(0xFFF44336),
                                 )
-                            }
+                            },
                         ) {
                             Icon(
                                 imageVector = if (isConnected) Icons.Default.BluetoothConnected else Icons.Default.BluetoothDisabled,
                                 contentDescription = "Thermal Printer",
-                                tint = if (isConnected) Color(0xFF2E7D32) else Color.DarkGray
+                                tint = if (isConnected) Color(0xFF2E7D32) else Color.DarkGray,
                             )
                         }
                     }
@@ -191,11 +191,11 @@ fun BillingScreen(
                         Icon(
                             imageVector = Icons.Default.History,
                             contentDescription = "Bill History",
-                            tint = Color(0xFF673AB7)
+                            tint = Color(0xFF673AB7),
                         )
                     }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.White)
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.White),
             )
         },
         bottomBar = {
@@ -204,21 +204,23 @@ fun BillingScreen(
                 onHomeClick = onHomeClick,
                 onProductsClick = onProductsClick,
                 onBillingClick = {},
-                onSalesClick = onSalesClick
+                onSalesClick = onSalesClick,
             )
-        }
+        },
     ) { innerPadding ->
         Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(Color(0xFFF8F9FE))
-                .padding(innerPadding)
+            modifier =
+                Modifier
+                    .fillMaxSize()
+                    .background(Color(0xFFF8F9FE))
+                    .padding(innerPadding),
         ) {
             // Main Content: Products Column & Active Cart Sheet
             Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .weight(1f)
+                modifier =
+                    Modifier
+                        .fillMaxSize()
+                        .weight(1f),
             ) {
                 // Search Input
                 OutlinedTextField(
@@ -229,55 +231,59 @@ fun BillingScreen(
                         Icon(
                             imageVector = Icons.Default.Search,
                             contentDescription = null,
-                            tint = Color.Gray
+                            tint = Color.Gray,
                         )
                     },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-                    keyboardActions = KeyboardActions(
-                        onSearch = { hideKeyboard() },
-                        onDone = { hideKeyboard() }
-                    ),
-                    colors = OutlinedTextFieldDefaults.colors(
-                        focusedBorderColor = Color(0xFF673AB7),
-                        unfocusedBorderColor = Color.LightGray.copy(alpha = 0.5f),
-                        focusedContainerColor = Color.White,
-                        unfocusedContainerColor = Color.White
-                    ),
+                    keyboardActions =
+                        KeyboardActions(
+                            onSearch = { hideKeyboard() },
+                            onDone = { hideKeyboard() },
+                        ),
+                    colors =
+                        OutlinedTextFieldDefaults.colors(
+                            focusedBorderColor = Color(0xFF673AB7),
+                            unfocusedBorderColor = Color.LightGray.copy(alpha = 0.5f),
+                            focusedContainerColor = Color.White,
+                            unfocusedContainerColor = Color.White,
+                        ),
                     shape = RoundedCornerShape(12.dp),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 8.dp)
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 16.dp, vertical = 8.dp),
                 )
 
                 // Category Filters
                 LazyRow(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 16.dp)
+                    contentPadding =
+                        androidx.compose.foundation.layout
+                            .PaddingValues(horizontal = 16.dp),
                 ) {
                     items(categories) { category ->
                         val isSelected = uiState.selectedCategory.equals(category, ignoreCase = true)
                         Box(
-                            modifier = Modifier
-                                .clip(RoundedCornerShape(16.dp))
-                                .background(if (isSelected) Color(0xFF673AB7) else Color.White)
-                                .border(
-                                    1.dp,
-                                    if (isSelected) Color(0xFF673AB7) else Color.LightGray.copy(alpha = 0.5f),
-                                    RoundedCornerShape(16.dp)
-                                )
-                                .clickable {
-                                    hideKeyboard()
-                                    viewModel.onCategorySelected(category)
-                                }
-                                .padding(horizontal = 14.dp, vertical = 6.dp)
+                            modifier =
+                                Modifier
+                                    .clip(RoundedCornerShape(16.dp))
+                                    .background(if (isSelected) Color(0xFF673AB7) else Color.White)
+                                    .border(
+                                        1.dp,
+                                        if (isSelected) Color(0xFF673AB7) else Color.LightGray.copy(alpha = 0.5f),
+                                        RoundedCornerShape(16.dp),
+                                    ).clickable {
+                                        hideKeyboard()
+                                        viewModel.onCategorySelected(category)
+                                    }.padding(horizontal = 14.dp, vertical = 6.dp),
                         ) {
                             Text(
                                 text = category,
                                 fontSize = 12.sp,
                                 fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-                                color = if (isSelected) Color.White else Color.DarkGray
+                                color = if (isSelected) Color.White else Color.DarkGray,
                             )
                         }
                     }
@@ -288,35 +294,41 @@ fun BillingScreen(
                 // Product Selection List
                 if (uiState.filteredProducts.isEmpty()) {
                     Box(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .weight(1f),
-                        contentAlignment = Alignment.Center
+                        modifier =
+                            Modifier
+                                .fillMaxWidth()
+                                .weight(1f),
+                        contentAlignment = Alignment.Center,
                     ) {
                         Text(
-                            text = if (uiState.availableProducts.isEmpty())
-                                "No products in inventory yet.\nPlease add items in Products section."
-                            else "No items match search",
+                            text =
+                                if (uiState.availableProducts.isEmpty()) {
+                                    "No products in inventory yet.\nPlease add items in Products section."
+                                } else {
+                                    "No items match search"
+                                },
                             fontSize = 13.sp,
                             color = Color.Gray,
-                            textAlign = TextAlign.Center
+                            textAlign = TextAlign.Center,
                         )
                     }
                 } else {
                     LazyColumn(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .weight(1f),
-                        contentPadding = androidx.compose.foundation.layout.PaddingValues(
-                            start = 16.dp,
-                            end = 16.dp,
-                            bottom = 8.dp
-                        ),
-                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                        modifier =
+                            Modifier
+                                .fillMaxWidth()
+                                .weight(1f),
+                        contentPadding =
+                            androidx.compose.foundation.layout.PaddingValues(
+                                start = 16.dp,
+                                end = 16.dp,
+                                bottom = 8.dp,
+                            ),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
                         items(
                             items = uiState.filteredProducts,
-                            key = { it.id }
+                            key = { it.id },
                         ) { product ->
                             val remainingStock = viewModel.getRemainingStock(product)
                             val isWeighted = viewModel.isWeightedItem(product)
@@ -327,7 +339,7 @@ fun BillingScreen(
                                 onAddClick = {
                                     hideKeyboard()
                                     viewModel.onProductClick(product)
-                                }
+                                },
                             )
                         }
                     }
@@ -336,41 +348,43 @@ fun BillingScreen(
 
             // Bottom Section: Cart Items & Calculations Sheet
             Surface(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .imePadding(),
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .imePadding(),
                 color = Color.White,
                 shadowElevation = 12.dp,
-                shape = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp)
+                shape = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp),
             ) {
                 Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(16.dp)
-                        .verticalScroll(rememberScrollState()),
-                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .padding(16.dp)
+                            .verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
                     // Cart Header
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
+                        verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                            horizontalArrangement = Arrangement.spacedBy(6.dp),
                         ) {
                             Icon(
                                 imageVector = Icons.Default.ShoppingCart,
                                 contentDescription = null,
                                 tint = Color(0xFF673AB7),
-                                modifier = Modifier.size(20.dp)
+                                modifier = Modifier.size(20.dp),
                             )
                             Text(
                                 text = "Current Bill (${uiState.cartItems.size} items)",
                                 fontSize = 15.sp,
                                 fontWeight = FontWeight.Bold,
-                                color = Color(0xFF1C1B1F)
+                                color = Color(0xFF1C1B1F),
                             )
                         }
 
@@ -380,10 +394,11 @@ fun BillingScreen(
                                 fontSize = 12.sp,
                                 color = Color.Red,
                                 fontWeight = FontWeight.SemiBold,
-                                modifier = Modifier.clickable {
-                                    hideKeyboard()
-                                    isClearCartDialogVisible = true
-                                }
+                                modifier =
+                                    Modifier.clickable {
+                                        hideKeyboard()
+                                        isClearCartDialogVisible = true
+                                    },
                             )
                         }
                     }
@@ -396,18 +411,19 @@ fun BillingScreen(
                             text = "Tap '+ Add' on items above to add to cart.",
                             fontSize = 12.sp,
                             color = Color.Gray,
-                            modifier = Modifier.padding(vertical = 8.dp)
+                            modifier = Modifier.padding(vertical = 8.dp),
                         )
                     } else {
                         LazyColumn(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(130.dp),
-                            verticalArrangement = Arrangement.spacedBy(6.dp)
+                            modifier =
+                                Modifier
+                                    .fillMaxWidth()
+                                    .height(130.dp),
+                            verticalArrangement = Arrangement.spacedBy(6.dp),
                         ) {
                             items(
                                 items = uiState.cartItems,
-                                key = { it.product.id }
+                                key = { it.product.id },
                             ) { cartItem ->
                                 val isWeighted = viewModel.isWeightedItem(cartItem.product)
                                 CartItemRow(
@@ -424,7 +440,7 @@ fun BillingScreen(
                                     onRemove = {
                                         hideKeyboard()
                                         cartItemToRemove = cartItem
-                                    }
+                                    },
                                 )
                             }
                         }
@@ -434,25 +450,26 @@ fun BillingScreen(
 
                     // Expandable Customer & Payment Mode Section
                     Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable {
-                                hideKeyboard()
-                                isCustomerSectionExpanded = !isCustomerSectionExpanded
-                            },
+                        modifier =
+                            Modifier
+                                .fillMaxWidth()
+                                .clickable {
+                                    hideKeyboard()
+                                    isCustomerSectionExpanded = !isCustomerSectionExpanded
+                                },
                         horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
+                        verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Text(
                             text = if (uiState.customerName.isNotBlank()) "Customer: ${uiState.customerName} (${uiState.paymentMode})" else "Customer Details & Payment Mode",
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Medium,
-                            color = Color(0xFF673AB7)
+                            color = Color(0xFF673AB7),
                         )
                         Text(
                             text = if (isCustomerSectionExpanded) "▲ Hide" else "▼ Edit",
                             fontSize = 11.sp,
-                            color = Color.Gray
+                            color = Color.Gray,
                         )
                     }
 
@@ -460,7 +477,7 @@ fun BillingScreen(
                         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
                             ) {
                                 OutlinedTextField(
                                     value = uiState.customerName,
@@ -469,7 +486,7 @@ fun BillingScreen(
                                     modifier = Modifier.weight(1f),
                                     singleLine = true,
                                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
-                                    shape = RoundedCornerShape(8.dp)
+                                    shape = RoundedCornerShape(8.dp),
                                 )
                                 OutlinedTextField(
                                     value = uiState.customerPhone,
@@ -477,14 +494,16 @@ fun BillingScreen(
                                     placeholder = { Text("Phone Number") },
                                     modifier = Modifier.weight(1f),
                                     singleLine = true,
-                                    keyboardOptions = KeyboardOptions(
-                                        keyboardType = KeyboardType.Phone,
-                                        imeAction = ImeAction.Done
-                                    ),
-                                    keyboardActions = KeyboardActions(
-                                        onDone = { hideKeyboard() }
-                                    ),
-                                    shape = RoundedCornerShape(8.dp)
+                                    keyboardOptions =
+                                        KeyboardOptions(
+                                            keyboardType = KeyboardType.Phone,
+                                            imeAction = ImeAction.Done,
+                                        ),
+                                    keyboardActions =
+                                        KeyboardActions(
+                                            onDone = { hideKeyboard() },
+                                        ),
+                                    shape = RoundedCornerShape(8.dp),
                                 )
                             }
 
@@ -492,27 +511,30 @@ fun BillingScreen(
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.spacedBy(8.dp),
-                                verticalAlignment = Alignment.CenterVertically
+                                verticalAlignment = Alignment.CenterVertically,
                             ) {
                                 Text("Payment:", fontSize = 12.sp, color = Color.Gray)
                                 paymentModes.forEach { mode ->
                                     val isSelected = uiState.paymentMode == mode
                                     Box(
-                                        modifier = Modifier
-                                            .clip(RoundedCornerShape(8.dp))
-                                            .background(if (isSelected) Color(0xFF673AB7) else Color(0xFFF8F9FE))
-                                            .border(1.dp, if (isSelected) Color(0xFF673AB7) else Color.LightGray, RoundedCornerShape(8.dp))
-                                            .clickable {
-                                                hideKeyboard()
-                                                viewModel.updatePaymentMode(mode)
-                                            }
-                                            .padding(horizontal = 12.dp, vertical = 6.dp)
+                                        modifier =
+                                            Modifier
+                                                .clip(RoundedCornerShape(8.dp))
+                                                .background(if (isSelected) Color(0xFF673AB7) else Color(0xFFF8F9FE))
+                                                .border(
+                                                    1.dp,
+                                                    if (isSelected) Color(0xFF673AB7) else Color.LightGray,
+                                                    RoundedCornerShape(8.dp),
+                                                ).clickable {
+                                                    hideKeyboard()
+                                                    viewModel.updatePaymentMode(mode)
+                                                }.padding(horizontal = 12.dp, vertical = 6.dp),
                                     ) {
                                         Text(
                                             text = mode,
                                             fontSize = 12.sp,
                                             fontWeight = FontWeight.Bold,
-                                            color = if (isSelected) Color.White else Color.DarkGray
+                                            color = if (isSelected) Color.White else Color.DarkGray,
                                         )
                                     }
                                 }
@@ -524,7 +546,7 @@ fun BillingScreen(
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
+                        verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Column {
                             Text("Grand Total", fontSize = 11.sp, color = Color.Gray)
@@ -532,7 +554,7 @@ fun BillingScreen(
                                 text = "₹${String.format(Locale.getDefault(), "%.2f", uiState.grandTotal)}",
                                 fontSize = 22.sp,
                                 fontWeight = FontWeight.Bold,
-                                color = Color(0xFF2E7D32)
+                                color = Color(0xFF2E7D32),
                             )
                         }
 
@@ -544,25 +566,25 @@ fun BillingScreen(
                             enabled = uiState.cartItems.isNotEmpty() && !uiState.isLoading,
                             colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF673AB7)),
                             shape = RoundedCornerShape(12.dp),
-                            modifier = Modifier.height(48.dp)
+                            modifier = Modifier.height(48.dp),
                         ) {
                             if (uiState.isLoading) {
                                 CircularProgressIndicator(
                                     modifier = Modifier.size(20.dp),
                                     color = Color.White,
-                                    strokeWidth = 2.dp
+                                    strokeWidth = 2.dp,
                                 )
                             } else {
                                 Icon(
                                     imageVector = Icons.Default.Print,
                                     contentDescription = null,
-                                    modifier = Modifier.size(20.dp)
+                                    modifier = Modifier.size(20.dp),
                                 )
                                 Spacer(modifier = Modifier.width(6.dp))
                                 Text(
                                     text = "Generate & Print Bill",
                                     fontSize = 14.sp,
-                                    fontWeight = FontWeight.Bold
+                                    fontWeight = FontWeight.Bold,
                                 )
                             }
                         }
@@ -582,7 +604,7 @@ fun BillingScreen(
             onConfirm = { weightInKg ->
                 viewModel.confirmWeightedItem(product, weightInKg)
             },
-            onDismiss = viewModel::dismissWeightSelection
+            onDismiss = viewModel::dismissWeightSelection,
         )
     }
 
@@ -595,7 +617,7 @@ fun BillingScreen(
             onRefreshClick = viewModel::loadPairedPrinters,
             onConnectDevice = viewModel::connectToPrinterDevice,
             onDisconnectClick = viewModel::disconnectPrinter,
-            onDismiss = viewModel::hidePrinterDialog
+            onDismiss = viewModel::hidePrinterDialog,
         )
     }
 
@@ -607,7 +629,7 @@ fun BillingScreen(
             upiId = upiId,
             onPrintClick = { viewModel.printBill() },
             onSaveWithoutPrint = { viewModel.completeSaleWithoutPrint() },
-            onDismiss = viewModel::dismissReceiptDialog
+            onDismiss = viewModel::dismissReceiptDialog,
         )
     }
 
@@ -621,7 +643,7 @@ fun BillingScreen(
                 viewModel.clearCart()
                 isClearCartDialogVisible = false
             },
-            onDismiss = { isClearCartDialogVisible = false }
+            onDismiss = { isClearCartDialogVisible = false },
         )
     }
 
@@ -635,7 +657,7 @@ fun BillingScreen(
                 viewModel.removeFromCart(cartItem.product)
                 cartItemToRemove = null
             },
-            onDismiss = { cartItemToRemove = null }
+            onDismiss = { cartItemToRemove = null },
         )
     }
 }
@@ -645,50 +667,54 @@ private fun BillingProductCard(
     product: InventoryItem,
     remainingStock: Double,
     isWeighted: Boolean,
-    onAddClick: () -> Unit
+    onAddClick: () -> Unit,
 ) {
     val isOutOfStock = remainingStock <= 0.0
 
     Card(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable(enabled = !isOutOfStock, onClick = onAddClick),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .clickable(enabled = !isOutOfStock, onClick = onAddClick),
         shape = RoundedCornerShape(12.dp),
-        colors = CardDefaults.cardColors(
-            containerColor = if (isOutOfStock) Color(0xFFFAFAFA) else Color.White
-        ),
-        elevation = CardDefaults.cardElevation(defaultElevation = if (isOutOfStock) 0.dp else 1.dp)
+        colors =
+            CardDefaults.cardColors(
+                containerColor = if (isOutOfStock) Color(0xFFFAFAFA) else Color.White,
+            ),
+        elevation = CardDefaults.cardElevation(defaultElevation = if (isOutOfStock) 0.dp else 1.dp),
     ) {
         Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(12.dp),
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .padding(12.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
+            verticalAlignment = Alignment.CenterVertically,
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
                     Text(
                         text = product.name,
                         fontSize = 14.sp,
                         fontWeight = FontWeight.Bold,
-                        color = if (isOutOfStock) Color.Gray else Color(0xFF1C1B1F)
+                        color = if (isOutOfStock) Color.Gray else Color(0xFF1C1B1F),
                     )
                     if (isWeighted) {
                         Box(
-                            modifier = Modifier
-                                .clip(RoundedCornerShape(4.dp))
-                                .background(Color(0xFFE0F2F1))
-                                .padding(horizontal = 4.dp, vertical = 2.dp)
+                            modifier =
+                                Modifier
+                                    .clip(RoundedCornerShape(4.dp))
+                                    .background(Color(0xFFE0F2F1))
+                                    .padding(horizontal = 4.dp, vertical = 2.dp),
                         ) {
                             Text(
                                 text = "Weighted",
                                 fontSize = 9.sp,
                                 fontWeight = FontWeight.Bold,
-                                color = Color(0xFF00796B)
+                                color = Color(0xFF00796B),
                             )
                         }
                     }
@@ -698,20 +724,27 @@ private fun BillingProductCard(
 
                 Row(
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    verticalAlignment = Alignment.CenterVertically
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
                         text = "₹${String.format(Locale.getDefault(), "%.2f", product.sellingPrice)} / ${product.unit}",
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Bold,
-                        color = if (isOutOfStock) Color.Gray else Color(0xFF2E7D32)
+                        color = if (isOutOfStock) Color.Gray else Color(0xFF2E7D32),
                     )
                     Text("•", fontSize = 11.sp, color = Color.Gray)
                     Text(
-                        text = if (isOutOfStock) "Out of Stock (0 ${product.unit})" else "Stock: ${formatQuantityString(remainingStock)} ${product.unit}",
+                        text =
+                            if (isOutOfStock) {
+                                "Out of Stock (0 ${product.unit})"
+                            } else {
+                                "Stock: ${formatQuantityString(
+                                    remainingStock,
+                                )} ${product.unit}"
+                            },
                         fontSize = 11.sp,
                         fontWeight = if (isOutOfStock || remainingStock <= 5) FontWeight.Bold else FontWeight.Normal,
-                        color = if (isOutOfStock || remainingStock <= 5) Color(0xFFC62828) else Color.Gray
+                        color = if (isOutOfStock || remainingStock <= 5) Color(0xFFC62828) else Color.Gray,
                     )
                 }
             }
@@ -719,25 +752,35 @@ private fun BillingProductCard(
             Button(
                 onClick = onAddClick,
                 enabled = !isOutOfStock,
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = Color(0xFFEDE7F6),
-                    disabledContainerColor = Color(0xFFEEEEEE)
-                ),
-                contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp, vertical = 4.dp),
-                shape = RoundedCornerShape(8.dp)
+                colors =
+                    ButtonDefaults.buttonColors(
+                        containerColor = Color(0xFFEDE7F6),
+                        disabledContainerColor = Color(0xFFEEEEEE),
+                    ),
+                contentPadding =
+                    androidx.compose.foundation.layout
+                        .PaddingValues(horizontal = 12.dp, vertical = 4.dp),
+                shape = RoundedCornerShape(8.dp),
             ) {
                 Icon(
                     imageVector = if (isWeighted) Icons.Default.Scale else Icons.Default.Add,
                     contentDescription = "Add",
                     tint = if (isOutOfStock) Color.Gray else Color(0xFF673AB7),
-                    modifier = Modifier.size(16.dp)
+                    modifier = Modifier.size(16.dp),
                 )
                 Spacer(modifier = Modifier.width(4.dp))
                 Text(
-                    text = if (isOutOfStock) "Out of Stock" else if (isWeighted) "+ Weight" else "+ Add",
+                    text =
+                        if (isOutOfStock) {
+                            "Out of Stock"
+                        } else if (isWeighted) {
+                            "+ Weight"
+                        } else {
+                            "+ Add"
+                        },
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Bold,
-                    color = if (isOutOfStock) Color.Gray else Color(0xFF673AB7)
+                    color = if (isOutOfStock) Color.Gray else Color(0xFF673AB7),
                 )
             }
         }
@@ -750,76 +793,84 @@ private fun CartItemRow(
     isWeighted: Boolean,
     onQuantityChange: (Double) -> Unit,
     onEditWeight: () -> Unit,
-    onRemove: () -> Unit
+    onRemove: () -> Unit,
 ) {
     val unitLower = cartItem.product.unit.lowercase()
     val isVolume = unitLower.contains("ltr") || unitLower.contains("liter") || unitLower == "l"
     val smallUnit = if (isVolume) "ml" else "g"
 
-    val displayQtyStr = if (isWeighted && cartItem.quantity < 1.0) {
-        "${(cartItem.quantity * 1000).roundToInt()} $smallUnit"
-    } else {
-        "${formatQuantityString(cartItem.quantity)} ${cartItem.product.unit}"
-    }
+    val displayQtyStr =
+        if (isWeighted && cartItem.quantity < 1.0) {
+            "${(cartItem.quantity * 1000).roundToInt()} $smallUnit"
+        } else {
+            "${formatQuantityString(cartItem.quantity)} ${cartItem.product.unit}"
+        }
 
     Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(8.dp))
-            .background(Color(0xFFF8F9FE))
-            .padding(horizontal = 8.dp, vertical = 6.dp),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(8.dp))
+                .background(Color(0xFFF8F9FE))
+                .padding(horizontal = 8.dp, vertical = 6.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(
-            modifier = Modifier
-                .weight(1.2f)
-                .clickable(enabled = isWeighted, onClick = onEditWeight)
+            modifier =
+                Modifier
+                    .weight(1.2f)
+                    .clickable(enabled = isWeighted, onClick = onEditWeight),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(
                     text = cartItem.product.name,
                     fontSize = 13.sp,
                     fontWeight = FontWeight.SemiBold,
-                    color = Color(0xFF1C1B1F)
+                    color = Color(0xFF1C1B1F),
                 )
                 if (isWeighted) {
                     Icon(
                         imageVector = Icons.Default.Edit,
                         contentDescription = "Edit Weight",
                         tint = Color(0xFF00796B),
-                        modifier = Modifier.size(13.dp)
+                        modifier = Modifier.size(13.dp),
                     )
                 }
             }
             Text(
-                text = "₹${String.format(Locale.getDefault(), "%.2f", cartItem.product.sellingPrice)} / ${cartItem.product.unit}",
+                text = "₹${String.format(
+                    Locale.getDefault(),
+                    "%.2f",
+                    cartItem.product.sellingPrice,
+                )} / ${cartItem.product.unit}",
                 fontSize = 11.sp,
-                color = Color.Gray
+                color = Color.Gray,
             )
         }
 
         // Quantity +/- selector
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(4.dp)
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             Box(
-                modifier = Modifier
-                    .size(24.dp)
-                    .clip(CircleShape)
-                    .background(Color.White)
-                    .clickable {
-                        val step = if (isWeighted) 0.1 else 1.0
-                        onQuantityChange(cartItem.quantity - step)
-                    },
-                contentAlignment = Alignment.Center
+                modifier =
+                    Modifier
+                        .size(24.dp)
+                        .clip(CircleShape)
+                        .background(Color.White)
+                        .clickable {
+                            val step = if (isWeighted) 0.1 else 1.0
+                            onQuantityChange(cartItem.quantity - step)
+                        },
+                contentAlignment = Alignment.Center,
             ) {
                 Icon(
                     imageVector = Icons.Default.Remove,
                     contentDescription = "Decrease",
                     modifier = Modifier.size(14.dp),
-                    tint = Color.DarkGray
+                    tint = Color.DarkGray,
                 )
             }
 
@@ -828,29 +879,31 @@ private fun CartItemRow(
                 fontSize = 12.sp,
                 fontWeight = FontWeight.Bold,
                 color = Color(0xFF673AB7),
-                modifier = Modifier
-                    .clip(RoundedCornerShape(4.dp))
-                    .clickable(enabled = isWeighted, onClick = onEditWeight)
-                    .padding(horizontal = 4.dp, vertical = 2.dp)
+                modifier =
+                    Modifier
+                        .clip(RoundedCornerShape(4.dp))
+                        .clickable(enabled = isWeighted, onClick = onEditWeight)
+                        .padding(horizontal = 4.dp, vertical = 2.dp),
             )
 
             val canIncrease = cartItem.quantity < cartItem.product.quantity
             Box(
-                modifier = Modifier
-                    .size(24.dp)
-                    .clip(CircleShape)
-                    .background(if (canIncrease) Color(0xFFEDE7F6) else Color(0xFFEEEEEE))
-                    .clickable(enabled = canIncrease) {
-                        val step = if (isWeighted) 0.1 else 1.0
-                        onQuantityChange(cartItem.quantity + step)
-                    },
-                contentAlignment = Alignment.Center
+                modifier =
+                    Modifier
+                        .size(24.dp)
+                        .clip(CircleShape)
+                        .background(if (canIncrease) Color(0xFFEDE7F6) else Color(0xFFEEEEEE))
+                        .clickable(enabled = canIncrease) {
+                            val step = if (isWeighted) 0.1 else 1.0
+                            onQuantityChange(cartItem.quantity + step)
+                        },
+                contentAlignment = Alignment.Center,
             ) {
                 Icon(
                     imageVector = Icons.Default.Add,
                     contentDescription = "Increase",
                     modifier = Modifier.size(14.dp),
-                    tint = if (canIncrease) Color(0xFF673AB7) else Color.Gray
+                    tint = if (canIncrease) Color(0xFF673AB7) else Color.Gray,
                 )
             }
         }
@@ -860,24 +913,24 @@ private fun CartItemRow(
         // Item total & delete icon
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(6.dp)
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             Text(
                 text = "₹${String.format(Locale.getDefault(), "%.2f", cartItem.itemTotal)}",
                 fontSize = 13.sp,
                 fontWeight = FontWeight.Bold,
-                color = Color(0xFF2E7D32)
+                color = Color(0xFF2E7D32),
             )
 
             IconButton(
                 onClick = onRemove,
-                modifier = Modifier.size(24.dp)
+                modifier = Modifier.size(24.dp),
             ) {
                 Icon(
                     imageVector = Icons.Default.DeleteOutline,
                     contentDescription = "Remove",
                     tint = Color.Red,
-                    modifier = Modifier.size(16.dp)
+                    modifier = Modifier.size(16.dp),
                 )
             }
         }

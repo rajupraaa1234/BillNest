@@ -20,51 +20,40 @@ import javax.inject.Singleton
 @Module
 @InstallIn(SingletonComponent::class)
 object DatabaseModule {
+    @Provides
+    @Singleton
+    fun provideDatabase(
+        @ApplicationContext context: Context,
+    ): AppDatabase = AppDatabase.getDatabase(context)
 
     @Provides
     @Singleton
-    fun provideDatabase(@ApplicationContext context: Context): AppDatabase {
-        return AppDatabase.getDatabase(context)
-    }
+    fun provideInventoryDao(database: AppDatabase): InventoryDao = database.inventoryDao()
 
     @Provides
     @Singleton
-    fun provideInventoryDao(database: AppDatabase): InventoryDao {
-        return database.inventoryDao()
-    }
+    fun provideBillDao(database: AppDatabase): BillDao = database.billDao()
 
     @Provides
     @Singleton
-    fun provideBillDao(database: AppDatabase): BillDao {
-        return database.billDao()
-    }
-
-    @Provides
-    @Singleton
-    fun provideInventoryRepository(
-        inventoryDao: InventoryDao
-    ): InventoryRepository {
-        return InventoryRepositoryImpl(inventoryDao)
-    }
+    fun provideInventoryRepository(inventoryDao: InventoryDao): InventoryRepository = InventoryRepositoryImpl(inventoryDao)
 
     @Provides
     @Singleton
     fun provideBillRepository(
         billDao: BillDao,
-        inventoryDao: InventoryDao
-    ): BillRepository {
-        return BillRepositoryImpl(billDao, inventoryDao)
-    }
+        inventoryDao: InventoryDao,
+    ): BillRepository = BillRepositoryImpl(billDao, inventoryDao)
 
     @Provides
     @Singleton
-    fun provideShopPreferences(@ApplicationContext context: Context): ShopPreferences {
-        return ShopPreferences(context)
-    }
+    fun provideShopPreferences(
+        @ApplicationContext context: Context,
+    ): ShopPreferences = ShopPreferences(context)
 
     @Provides
     @Singleton
-    fun provideBluetoothPrinterManager(@ApplicationContext context: Context): BluetoothPrinterManager {
-        return BluetoothPrinterManager(context)
-    }
+    fun provideBluetoothPrinterManager(
+        @ApplicationContext context: Context,
+    ): BluetoothPrinterManager = BluetoothPrinterManager(context)
 }

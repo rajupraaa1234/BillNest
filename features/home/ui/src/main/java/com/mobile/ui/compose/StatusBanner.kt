@@ -24,7 +24,10 @@ import androidx.compose.ui.unit.sp
 import kotlin.text.ifEmpty
 
 private fun getGreeting(): String {
-    val hour = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY)
+    val hour =
+        java.util.Calendar
+            .getInstance()
+            .get(java.util.Calendar.HOUR_OF_DAY)
     return when (hour) {
         in 4..11 -> "Good Morning 👋"
         in 12..16 -> "Good Afternoon 👋"
@@ -36,56 +39,57 @@ private fun getGreeting(): String {
 @Composable
 internal fun StatusBanner(
     onEditShopClick: () -> Unit,
-    shopName: String
+    shopName: String,
 ) {
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         Column {
             Text(
                 text = getGreeting(),
                 fontSize = 14.sp,
                 color = Color.Gray,
-                fontWeight = FontWeight.Medium
+                fontWeight = FontWeight.Medium,
             )
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.clickable(onClick = onEditShopClick)
+                modifier = Modifier.clickable(onClick = onEditShopClick),
             ) {
                 Text(
                     text = shopName.ifEmpty { "Pinkvity General Store" },
                     fontSize = 18.sp,
                     fontWeight = FontWeight.Bold,
-                    color = Color(0xFF1C1B1F)
+                    color = Color(0xFF1C1B1F),
                 )
                 Icon(
                     imageVector = Icons.Default.ArrowDropDown,
                     contentDescription = "Edit Shop",
-                    tint = Color.Gray
+                    tint = Color.Gray,
                 )
             }
         }
 
         Box(
-            modifier = Modifier
-                .clip(RoundedCornerShape(20.dp))
-                .background(Color.White)
-                .clickable { /* Filter */ }
-                .padding(horizontal = 12.dp, vertical = 6.dp)
+            modifier =
+                Modifier
+                    .clip(RoundedCornerShape(20.dp))
+                    .background(Color.White)
+                    .clickable { /* Filter */ }
+                    .padding(horizontal = 12.dp, vertical = 6.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     text = "Today",
                     fontSize = 13.sp,
                     fontWeight = FontWeight.SemiBold,
-                    color = Color(0xFF673AB7)
+                    color = Color(0xFF673AB7),
                 )
                 Icon(
                     imageVector = Icons.Default.ArrowDropDown,
                     contentDescription = null,
-                    tint = Color(0xFF673AB7)
+                    tint = Color(0xFF673AB7),
                 )
             }
         }

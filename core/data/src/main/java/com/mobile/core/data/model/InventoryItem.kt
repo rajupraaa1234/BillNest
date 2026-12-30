@@ -1,8 +1,10 @@
 package com.mobile.core.data.model
 
-enum class PricingType(val displayName: String) {
+enum class PricingType(
+    val displayName: String,
+) {
     PIECE("Piece-wise"),
-    WEIGHT("Weight-wise")
+    WEIGHT("Weight-wise"),
 }
 
 data class InventoryItem(
@@ -17,5 +19,5 @@ data class InventoryItem(
     val minStockThreshold: Double = 5.0,
     val barcode: String? = null,
     val description: String? = null,
-    val createdAt: Long = System.currentTimeMillis()
+    val createdAt: Long = System.currentTimeMillis(),
 )

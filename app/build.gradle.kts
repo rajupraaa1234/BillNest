@@ -9,9 +9,10 @@ plugins {
 android {
     namespace = "com.mobile.billnest"
     compileSdk {
-        version = release(36) {
-            minorApiLevel = 1
-        }
+        version =
+            release(36) {
+                minorApiLevel = 1
+            }
     }
 
     defaultConfig {

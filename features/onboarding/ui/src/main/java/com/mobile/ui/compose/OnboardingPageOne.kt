@@ -24,27 +24,30 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 
+@Suppress("FunctionName")
 @Composable
 internal fun OnboardingPageOne() {
     Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(horizontal = 32.dp),
+        modifier =
+            Modifier
+                .fillMaxSize()
+                .padding(horizontal = 32.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
+        verticalArrangement = Arrangement.Center,
     ) {
         Box(
-            modifier = Modifier
-                .size(160.dp)
-                .clip(CircleShape)
-                .background(Color(0xFFEDE7F6)),
-            contentAlignment = Alignment.Center
+            modifier =
+                Modifier
+                    .size(160.dp)
+                    .clip(CircleShape)
+                    .background(Color(0xFFEDE7F6)),
+            contentAlignment = Alignment.Center,
         ) {
             Icon(
                 imageVector = Icons.Default.Storefront,
                 contentDescription = null,
                 tint = Color(0xFF673AB7),
-                modifier = Modifier.size(90.dp)
+                modifier = Modifier.size(90.dp),
             )
         }
 
@@ -55,7 +58,7 @@ internal fun OnboardingPageOne() {
             style = MaterialTheme.typography.headlineLarge,
             fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center,
-            color = MaterialTheme.colorScheme.onSurface
+            color = MaterialTheme.colorScheme.onSurface,
         )
 
         Spacer(modifier = Modifier.height(16.dp))
@@ -64,7 +67,7 @@ internal fun OnboardingPageOne() {
             text = "Manage billing, inventory, and sales — all in one place.",
             style = MaterialTheme.typography.bodyLarge,
             textAlign = TextAlign.Center,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }
 }

@@ -1,53 +1,8 @@
-
-# EditorConfig configuration
 root = true
 
-# General configuration
-[*]
-charset = utf-8
-end_of_line = lf
-insert_final_newline = true
-trim_trailing_whitespace = true
-indent_style = space
-indent_size = 4
-
-# Kotlin files
 [*.{kt,kts}]
 indent_size = 4
-ktlint_code_style = android_studio
-max_line_length = 120
-
-# Java files
-[*.java]
-indent_size = 4
-max_line_length = 120
-
-# XML files
-[*.xml]
-indent_size = 4
-
-# Gradle Kotlin DSL
-[*.gradle.kts]
-indent_size = 4
-
-# Gradle Groovy DSL
-[*.gradle]
-indent_size = 4
-
-# JSON files
-[*.json]
-indent_size = 2
-
-# YAML files
-[*.yml]
-indent_size = 2
-
-[*.yaml]
-indent_size = 2
-
-# Markdown files
-[*.md]
-trim_trailing_whitespace = false
-
-# Kotlin import and formatting rules
-ktlint_standard_no-wildcard-imports = enabled
+max_line_length = off
+ktlint_code_style = android
+ktlint_standard_function-naming = disabled
+ktlint_standard_property-naming = disabled

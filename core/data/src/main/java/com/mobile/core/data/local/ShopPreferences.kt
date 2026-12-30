@@ -3,7 +3,9 @@ package com.mobile.core.data.local
 import android.content.Context
 import android.content.SharedPreferences
 
-class ShopPreferences(context: Context) {
+class ShopPreferences(
+    context: Context,
+) {
     private val prefs: SharedPreferences =
         context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
 

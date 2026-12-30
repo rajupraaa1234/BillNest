@@ -8,20 +8,22 @@ data class InventoryListUiState(
     val isLoading: Boolean = true,
     val searchQuery: String = "",
     val selectedCategory: String = "All",
-    val selectedPricingType: PricingType? = null
+    val selectedPricingType: PricingType? = null,
 ) {
     val filteredItems: List<InventoryItem>
-        get() = items.filter { item ->
-            val matchesQuery = searchQuery.isBlank() ||
-                    item.name.contains(searchQuery, ignoreCase = true) ||
-                    item.category.contains(searchQuery, ignoreCase = true) ||
-                    (item.barcode?.contains(searchQuery, ignoreCase = true) == true)
+        get() =
+            items.filter { item ->
+                val matchesQuery =
+                    searchQuery.isBlank() ||
+                        item.name.contains(searchQuery, ignoreCase = true) ||
+                        item.category.contains(searchQuery, ignoreCase = true) ||
+                        (item.barcode?.contains(searchQuery, ignoreCase = true) == true)
 
-            val matchesCategory = selectedCategory == "All" || item.category.equals(selectedCategory, ignoreCase = true)
-            val matchesPricing = selectedPricingType == null || item.pricingType == selectedPricingType
+                val matchesCategory = selectedCategory == "All" || item.category.equals(selectedCategory, ignoreCase = true)
+                val matchesPricing = selectedPricingType == null || item.pricingType == selectedPricingType
 
-            matchesQuery && matchesCategory && matchesPricing
-        }
+                matchesQuery && matchesCategory && matchesPricing
+            }
 
     val totalStockValue: Double
         get() = filteredItems.sumOf { it.quantity * it.sellingPrice }

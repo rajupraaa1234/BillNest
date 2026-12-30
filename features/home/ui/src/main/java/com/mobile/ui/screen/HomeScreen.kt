@@ -45,7 +45,7 @@ fun HomeScreen(
     onProductsClick: () -> Unit = {},
     onNewSaleClick: () -> Unit = {},
     onBillHistoryClick: () -> Unit = {},
-    onLowStockClick: () -> Unit = {}
+    onLowStockClick: () -> Unit = {},
 ) {
     val uiState by viewModel.uiState.collectAsState()
     var isBackupDialogVisible by remember { mutableStateOf(false) }
@@ -55,7 +55,7 @@ fun HomeScreen(
             TopAppBar(
                 title = { TopAppBar() },
                 actions = { TopActionBar(onEditShopClick, logoUri, shopName) },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.White)
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.White),
             )
         },
         bottomBar = {
@@ -64,18 +64,19 @@ fun HomeScreen(
                 onHomeClick = {},
                 onProductsClick = onProductsClick,
                 onBillingClick = onNewSaleClick,
-                onSalesClick = onBillHistoryClick
+                onSalesClick = onBillHistoryClick,
             )
-        }
+        },
     ) { innerPadding ->
         Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(Color(0xFFF8F9FE))
-                .padding(paddingValues = innerPadding)
-                .padding(horizontal = 16.dp)
-                .verticalScroll(rememberScrollState()),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
+            modifier =
+                Modifier
+                    .fillMaxSize()
+                    .background(Color(0xFFF8F9FE))
+                    .padding(paddingValues = innerPadding)
+                    .padding(horizontal = 16.dp)
+                    .verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             Spacer(modifier = Modifier.height(4.dp))
             StatusBanner(onEditShopClick, shopName)
@@ -86,7 +87,7 @@ fun HomeScreen(
                 onInventoryClick = onInventoryClick,
                 onProductsClick = onProductsClick,
                 onBillHistoryClick = onBillHistoryClick,
-                onLowStockClick = onLowStockClick
+                onLowStockClick = onLowStockClick,
             )
             Spacer(modifier = Modifier.height(16.dp))
         }
@@ -94,7 +95,7 @@ fun HomeScreen(
 
     if (isBackupDialogVisible) {
         BackupRestoreDialog(
-            onDismiss = { isBackupDialogVisible = false }
+            onDismiss = { isBackupDialogVisible = false },
         )
     }
 }

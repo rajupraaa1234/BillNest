@@ -2,7 +2,6 @@ package com.mobile.ui.screen
 
 import android.widget.Toast
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -20,7 +19,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Button
@@ -40,8 +38,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -60,7 +56,7 @@ import java.util.Locale
 fun LowStockAlertScreen(
     viewModel: LowStockAlertViewModel,
     onBackClick: () -> Unit,
-    onEditItemClick: (Int) -> Unit
+    onEditItemClick: (Int) -> Unit,
 ) {
     val uiState by viewModel.uiState.collectAsState()
     val context = LocalContext.current
@@ -81,12 +77,12 @@ fun LowStockAlertScreen(
                             text = "Low Stock & Refill Alerts",
                             fontSize = 18.sp,
                             fontWeight = FontWeight.Bold,
-                            color = Color(0xFF1C1B1F)
+                            color = Color(0xFF1C1B1F),
                         )
                         Text(
                             text = "${uiState.lowStockItems.size} items below alert threshold",
                             fontSize = 11.sp,
-                            color = Color(0xFFC62828)
+                            color = Color(0xFFC62828),
                         )
                     }
                 },
@@ -95,19 +91,20 @@ fun LowStockAlertScreen(
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                             contentDescription = "Back",
-                            tint = Color(0xFF1C1B1F)
+                            tint = Color(0xFF1C1B1F),
                         )
                     }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.White)
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.White),
             )
-        }
+        },
     ) { innerPadding ->
         Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(Color(0xFFF8F9FE))
-                .padding(innerPadding)
+            modifier =
+                Modifier
+                    .fillMaxSize()
+                    .background(Color(0xFFF8F9FE))
+                    .padding(innerPadding),
         ) {
             if (uiState.isLoading) {
                 Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -115,27 +112,29 @@ fun LowStockAlertScreen(
                 }
             } else if (uiState.lowStockItems.isEmpty()) {
                 Box(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(32.dp),
-                    contentAlignment = Alignment.Center
+                    modifier =
+                        Modifier
+                            .fillMaxSize()
+                            .padding(32.dp),
+                    contentAlignment = Alignment.Center,
                 ) {
                     Column(
                         horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.Center
+                        verticalArrangement = Arrangement.Center,
                     ) {
                         Box(
-                            modifier = Modifier
-                                .size(64.dp)
-                                .clip(CircleShape)
-                                .background(Color(0xFFE8F5E9)),
-                            contentAlignment = Alignment.Center
+                            modifier =
+                                Modifier
+                                    .size(64.dp)
+                                    .clip(CircleShape)
+                                    .background(Color(0xFFE8F5E9)),
+                            contentAlignment = Alignment.Center,
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Warning,
                                 contentDescription = null,
                                 tint = Color(0xFF2E7D32),
-                                modifier = Modifier.size(32.dp)
+                                modifier = Modifier.size(32.dp),
                             )
                         }
                         Spacer(modifier = Modifier.height(12.dp))
@@ -143,30 +142,32 @@ fun LowStockAlertScreen(
                             text = "All Items Well Stocked!",
                             fontSize = 16.sp,
                             fontWeight = FontWeight.Bold,
-                            color = Color(0xFF2E7D32)
+                            color = Color(0xFF2E7D32),
                         )
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
                             text = "No inventory items are below minimum threshold.",
                             fontSize = 12.sp,
-                            color = Color.Gray
+                            color = Color.Gray,
                         )
                     }
                 }
             } else {
                 LazyColumn(
                     modifier = Modifier.fillMaxSize(),
-                    contentPadding = androidx.compose.foundation.layout.PaddingValues(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                    contentPadding =
+                        androidx.compose.foundation.layout
+                            .PaddingValues(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
                     items(
                         items = uiState.lowStockItems,
-                        key = { it.id }
+                        key = { it.id },
                     ) { item ->
                         LowStockItemCard(
                             item = item,
                             onRefillClick = { addQty -> viewModel.refillStock(item, addQty) },
-                            onEditClick = { onEditItemClick(item.id) }
+                            onEditClick = { onEditItemClick(item.id) },
                         )
                     }
                 }
@@ -179,64 +180,71 @@ fun LowStockAlertScreen(
 private fun LowStockItemCard(
     item: InventoryItem,
     onRefillClick: (Double) -> Unit,
-    onEditClick: () -> Unit
+    onEditClick: () -> Unit,
 ) {
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(14.dp),
         colors = CardDefaults.cardColors(containerColor = Color.White),
-        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
+        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
     ) {
         Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(14.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp)
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.Top
+                verticalAlignment = Alignment.Top,
             ) {
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = item.name,
                         fontSize = 15.sp,
                         fontWeight = FontWeight.Bold,
-                        color = Color(0xFF1C1B1F)
+                        color = Color(0xFF1C1B1F),
                     )
                     Text(
-                        text = "Category: ${item.category} • Price: ₹${String.format(Locale.getDefault(), "%.2f", item.sellingPrice)}",
+                        text = "Category: ${item.category} • Price: ₹${String.format(
+                            Locale.getDefault(),
+                            "%.2f",
+                            item.sellingPrice,
+                        )}",
                         fontSize = 11.sp,
-                        color = Color.Gray
+                        color = Color.Gray,
                     )
                 }
 
                 // Alert Badge
                 Box(
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(8.dp))
-                        .background(Color(0xFFFFEBEE))
-                        .padding(horizontal = 8.dp, vertical = 4.dp)
+                    modifier =
+                        Modifier
+                            .clip(RoundedCornerShape(8.dp))
+                            .background(Color(0xFFFFEBEE))
+                            .padding(horizontal = 8.dp, vertical = 4.dp),
                 ) {
                     Text(
                         text = "LOW STOCK",
                         fontSize = 10.sp,
                         fontWeight = FontWeight.Bold,
-                        color = Color(0xFFC62828)
+                        color = Color(0xFFC62828),
                     )
                 }
             }
 
             // Stock Breakdown Row
             Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(8.dp))
-                    .background(Color(0xFFFFF3E0))
-                    .padding(10.dp),
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(8.dp))
+                        .background(Color(0xFFFFF3E0))
+                        .padding(10.dp),
                 horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
+                verticalAlignment = Alignment.CenterVertically,
             ) {
                 Column {
                     Text("Current Stock", fontSize = 10.sp, color = Color.Gray)
@@ -244,7 +252,7 @@ private fun LowStockItemCard(
                         text = "${item.quantity} ${item.unit}",
                         fontSize = 14.sp,
                         fontWeight = FontWeight.Bold,
-                        color = Color(0xFFE65100)
+                        color = Color(0xFFE65100),
                     )
                 }
 
@@ -254,7 +262,7 @@ private fun LowStockItemCard(
                         text = "${item.minStockThreshold} ${item.unit}",
                         fontSize = 14.sp,
                         fontWeight = FontWeight.Bold,
-                        color = Color.DarkGray
+                        color = Color.DarkGray,
                     )
                 }
             }
@@ -263,32 +271,54 @@ private fun LowStockItemCard(
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
+                verticalAlignment = Alignment.CenterVertically,
             ) {
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     Button(
                         onClick = { onRefillClick(5.0) },
                         colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFE8F5E9)),
                         shape = RoundedCornerShape(8.dp),
-                        contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 10.dp, vertical = 2.dp)
+                        contentPadding =
+                            androidx.compose.foundation.layout.PaddingValues(
+                                horizontal = 10.dp,
+                                vertical = 2.dp,
+                            ),
                     ) {
-                        Text("+5 ${item.unit}", fontSize = 11.sp, color = Color(0xFF2E7D32), fontWeight = FontWeight.Bold)
+                        Text(
+                            "+5 ${item.unit}",
+                            fontSize = 11.sp,
+                            color = Color(0xFF2E7D32),
+                            fontWeight = FontWeight.Bold,
+                        )
                     }
 
                     Button(
                         onClick = { onRefillClick(10.0) },
                         colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFE8F5E9)),
                         shape = RoundedCornerShape(8.dp),
-                        contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 10.dp, vertical = 2.dp)
+                        contentPadding =
+                            androidx.compose.foundation.layout.PaddingValues(
+                                horizontal = 10.dp,
+                                vertical = 2.dp,
+                            ),
                     ) {
-                        Text("+10 ${item.unit}", fontSize = 11.sp, color = Color(0xFF2E7D32), fontWeight = FontWeight.Bold)
+                        Text(
+                            "+10 ${item.unit}",
+                            fontSize = 11.sp,
+                            color = Color(0xFF2E7D32),
+                            fontWeight = FontWeight.Bold,
+                        )
                     }
                 }
 
                 OutlinedButton(
                     onClick = onEditClick,
                     shape = RoundedCornerShape(8.dp),
-                    contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 10.dp, vertical = 2.dp)
+                    contentPadding =
+                        androidx.compose.foundation.layout.PaddingValues(
+                            horizontal = 10.dp,
+                            vertical = 2.dp,
+                        ),
                 ) {
                     Icon(imageVector = Icons.Default.Edit, contentDescription = "Edit", modifier = Modifier.size(14.dp))
                     Spacer(modifier = Modifier.width(4.dp))

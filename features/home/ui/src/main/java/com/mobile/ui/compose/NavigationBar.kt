@@ -20,7 +20,7 @@ enum class BottomNavTab {
     HOME,
     PRODUCTS,
     BILLING,
-    SALES
+    SALES,
 }
 
 @Composable
@@ -29,18 +29,19 @@ fun AppNavigationBar(
     onHomeClick: () -> Unit = {},
     onProductsClick: () -> Unit = {},
     onBillingClick: () -> Unit = {},
-    onSalesClick: () -> Unit = {}
+    onSalesClick: () -> Unit = {},
 ) {
     NavigationBar(
         containerColor = Color.White,
-        tonalElevation = 8.dp
+        tonalElevation = 8.dp,
     ) {
-        val navItems = listOf(
-            NavTabItem(BottomNavTab.HOME, "Home", Icons.Default.Storefront, onHomeClick),
-            NavTabItem(BottomNavTab.PRODUCTS, "Product", Icons.Default.Category, onProductsClick),
-            NavTabItem(BottomNavTab.BILLING, "Billing", Icons.Default.ShoppingCart, onBillingClick),
-            NavTabItem(BottomNavTab.SALES, "Sales", Icons.Default.PointOfSale, onSalesClick)
-        )
+        val navItems =
+            listOf(
+                NavTabItem(BottomNavTab.HOME, "Home", Icons.Default.Storefront, onHomeClick),
+                NavTabItem(BottomNavTab.PRODUCTS, "Product", Icons.Default.Category, onProductsClick),
+                NavTabItem(BottomNavTab.BILLING, "Billing", Icons.Default.ShoppingCart, onBillingClick),
+                NavTabItem(BottomNavTab.SALES, "Sales", Icons.Default.PointOfSale, onSalesClick),
+            )
 
         navItems.forEach { item ->
             val isSelected = currentTab == item.tab
@@ -54,23 +55,24 @@ fun AppNavigationBar(
                 icon = {
                     Icon(
                         imageVector = item.icon,
-                        contentDescription = item.label
+                        contentDescription = item.label,
                     )
                 },
                 label = {
                     Text(
                         text = item.label,
                         fontSize = 11.sp,
-                        fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium
+                        fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
                     )
                 },
-                colors = NavigationBarItemDefaults.colors(
-                    selectedIconColor = Color(0xFF673AB7),
-                    selectedTextColor = Color(0xFF673AB7),
-                    indicatorColor = Color(0xFFEDE7F6),
-                    unselectedIconColor = Color.Gray,
-                    unselectedTextColor = Color.Gray
-                )
+                colors =
+                    NavigationBarItemDefaults.colors(
+                        selectedIconColor = Color(0xFF673AB7),
+                        selectedTextColor = Color(0xFF673AB7),
+                        indicatorColor = Color(0xFFEDE7F6),
+                        unselectedIconColor = Color.Gray,
+                        unselectedTextColor = Color.Gray,
+                    ),
             )
         }
     }
@@ -80,5 +82,5 @@ private data class NavTabItem(
     val tab: BottomNavTab,
     val label: String,
     val icon: androidx.compose.ui.graphics.vector.ImageVector,
-    val onClick: () -> Unit
+    val onClick: () -> Unit,
 )

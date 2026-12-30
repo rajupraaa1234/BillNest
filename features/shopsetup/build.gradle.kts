@@ -5,9 +5,10 @@ plugins {
 android {
     namespace = "com.mobile.features.onboarding"
     compileSdk {
-        version = release(36) {
-            minorApiLevel = 1
-        }
+        version =
+            release(36) {
+                minorApiLevel = 1
+            }
     }
 }
 

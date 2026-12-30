@@ -13,29 +13,30 @@ import com.mobile.core.data.local.entity.InventoryEntity
 @Database(
     entities = [InventoryEntity::class, BillEntity::class, BillItemEntity::class],
     version = 3,
-    exportSchema = false
+    exportSchema = false,
 )
 abstract class AppDatabase : RoomDatabase() {
-
     abstract fun inventoryDao(): InventoryDao
+
     abstract fun billDao(): BillDao
 
     companion object {
         @Volatile
+        @Suppress("PropertyName")
         private var INSTANCE: AppDatabase? = null
 
-        fun getDatabase(context: Context): AppDatabase {
-            return INSTANCE ?: synchronized(this) {
-                val instance = Room.databaseBuilder(
-                    context.applicationContext,
-                    AppDatabase::class.java,
-                    "billnest_database"
-                )
-                .fallbackToDestructiveMigration()
-                .build()
+        fun getDatabase(context: Context): AppDatabase =
+            INSTANCE ?: synchronized(this) {
+                val instance =
+                    Room
+                        .databaseBuilder(
+                            context.applicationContext,
+                            AppDatabase::class.java,
+                            "billnest_database",
+                        ).fallbackToDestructiveMigration()
+                        .build()
                 INSTANCE = instance
                 instance
             }
-        }
     }
 }

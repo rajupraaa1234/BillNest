@@ -50,7 +50,7 @@ jobs:
         run: ./gradlew lintDebug
 
   build:
-    name: Gradle build
+    name: Gradle-build
     needs: android-quality
     runs-on: ubuntu-latest
     steps:
@@ -73,7 +73,7 @@ jobs:
         run: ./gradlew assembleDebug
 
   unit-test:
-    name: Unit Tests
+    name: Unit-Tests
     needs: android-quality
     runs-on: ubuntu-latest
     timeout-minutes: 30

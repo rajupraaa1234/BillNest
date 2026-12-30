@@ -9,14 +9,20 @@ on:
     branches:
       - main
 
-  workflow_dispatch:
+  workflow_dispatch:        # It will enable the workflow manually by clicking on the button on gitHub (Run Workflow)
 
+
+permissions:          #The permissions block controls what the workflow is allowed to do using its automatically generated GITHUB_TOKEN.
+ contents: read
 
 # just decide what all the things needs to be trigger or consider a job
 jobs:
-  lint:
-    name: ktlint-check
+  android-quality:
+    name: android-quality
     runs-on: ubuntu-latest
+    timeout-minutes: 30   #GitHub Actions will automatically cancel the job if it runs for more than 30 minutes.
+
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v5
@@ -39,3 +45,7 @@ jobs:
 
       - name: Run ktlintCheck
         run: ./gradlew ktlintCheck
+
+
+      - name: Run Android lint
+        run: ./gradlew lintDebug  

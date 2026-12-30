@@ -104,7 +104,7 @@ fun AppNavHost(navController: NavHostController = rememberNavController()) {
             navController.navigate(route) {
                 popUpTo(AppRoutes.HOME) {
                     saveState = true
-                    inclusive = (route == AppRoutes.HOME)
+                    inclusive = false
                 }
                 launchSingleTop = true
                 restoreState = true

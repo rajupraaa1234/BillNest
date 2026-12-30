@@ -18,20 +18,20 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
 import com.mobile.sdk.compose.R
+import com.mobile.sdk.compose.theme.Dimens
 
 @Composable
 internal fun TopAppBar() {
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(Dimens.paddingSmall),
     ) {
         Box(
             modifier =
                 Modifier
-                    .size(32.dp)
-                    .clip(RoundedCornerShape(8.dp))
+                    .size(Dimens.iconSizeHuge / 2)
+                    .clip(RoundedCornerShape(Dimens.cornerSmall))
                     .background(Color(0xFF673AB7)),
             contentAlignment = Alignment.Center,
         ) {
@@ -39,7 +39,7 @@ internal fun TopAppBar() {
                 imageVector = Icons.Default.Storefront,
                 contentDescription = null,
                 tint = Color.White,
-                modifier = Modifier.size(20.dp),
+                modifier = Modifier.size(Dimens.iconSizeMedium),
             )
         }
         Text(

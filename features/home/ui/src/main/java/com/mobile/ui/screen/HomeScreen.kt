@@ -21,8 +21,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.unit.dp
+import androidx.compose.ui.res.stringResource
+import com.mobile.sdk.compose.R
 import com.mobile.sdk.compose.components.CustomButton
+import com.mobile.sdk.compose.theme.Dimens
 import com.mobile.ui.compose.AppNavigationBar
 import com.mobile.ui.compose.BackupRestoreDialog
 import com.mobile.ui.compose.BottomNavTab
@@ -74,14 +76,14 @@ fun HomeScreen(
                     .fillMaxSize()
                     .background(Color(0xFFF8F9FE))
                     .padding(paddingValues = innerPadding)
-                    .padding(horizontal = 16.dp)
+                    .padding(horizontal = Dimens.paddingLarge)
                     .verticalScroll(rememberScrollState()),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
+            verticalArrangement = Arrangement.spacedBy(Dimens.paddingLarge),
         ) {
-            Spacer(modifier = Modifier.height(4.dp))
+            Spacer(modifier = Modifier.height(Dimens.paddingExtraSmall))
             StatusBanner(onEditShopClick, shopName)
             ShopMetricCard(uiState = uiState)
-            CustomButton(onNewSaleClick, "New Sale / Billing")
+            CustomButton(onNewSaleClick, stringResource(R.string.btn_new_sale))
             QuickActionGrid(
                 onQuickActionClick = { isBackupDialogVisible = true },
                 onInventoryClick = onInventoryClick,
@@ -89,7 +91,7 @@ fun HomeScreen(
                 onBillHistoryClick = onBillHistoryClick,
                 onLowStockClick = onLowStockClick,
             )
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(Dimens.paddingLarge))
         }
     }
 

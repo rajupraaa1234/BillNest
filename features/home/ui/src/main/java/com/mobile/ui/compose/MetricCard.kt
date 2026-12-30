@@ -21,7 +21,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import com.mobile.sdk.compose.theme.Dimens
 
 @Composable
 internal fun MetricCard(
@@ -34,14 +34,14 @@ internal fun MetricCard(
 ) {
     Card(
         modifier = modifier,
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(Dimens.cornerLarge),
         colors = CardDefaults.cardColors(containerColor = Color.White),
     ) {
         Row(
             modifier =
                 Modifier
                     .fillMaxWidth()
-                    .padding(14.dp),
+                    .padding(Dimens.paddingLarge),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
@@ -49,7 +49,7 @@ internal fun MetricCard(
                 modifier =
                     Modifier
                         .size(42.dp)
-                        .clip(RoundedCornerShape(10.dp))
+                        .clip(RoundedCornerShape(Dimens.cornerMedium))
                         .background(iconBg),
                 contentAlignment = Alignment.Center,
             ) {
@@ -57,20 +57,20 @@ internal fun MetricCard(
                     imageVector = icon,
                     contentDescription = title,
                     tint = iconTint,
-                    modifier = Modifier.size(22.dp),
+                    modifier = Modifier.size(Dimens.iconSizeMedium),
                 )
             }
 
             Column(horizontalAlignment = Alignment.End) {
                 Text(
                     text = value,
-                    fontSize = 20.sp,
+                    fontSize = Dimens.fontSizeDisplay,
                     fontWeight = FontWeight.Bold,
                     color = Color(0xFF1C1B1F),
                 )
                 Text(
                     text = title,
-                    fontSize = 11.sp,
+                    fontSize = Dimens.fontSizeSmall,
                     color = Color.Gray,
                     fontWeight = FontWeight.Medium,
                 )

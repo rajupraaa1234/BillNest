@@ -18,8 +18,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.mobile.sdk.compose.components.ShopLogoImage
+import com.mobile.sdk.compose.theme.Dimens
 import kotlin.text.ifEmpty
 
 @Composable
@@ -38,7 +38,7 @@ internal fun TopActionBar(
     Box(
         modifier =
             Modifier
-                .padding(end = 12.dp)
+                .padding(end = Dimens.paddingMedium)
                 .clickable(onClick = onEditShopClick),
     ) {
         if (logoUri != null) {
@@ -55,7 +55,7 @@ internal fun TopActionBar(
                 Text(
                     text = shopName.take(2).uppercase().ifEmpty { "PG" },
                     fontWeight = FontWeight.Bold,
-                    fontSize = 12.sp,
+                    fontSize = Dimens.fontSizeBody,
                     color = Color(0xFF673AB7),
                 )
             }

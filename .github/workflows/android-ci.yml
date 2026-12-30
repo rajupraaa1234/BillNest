@@ -9,6 +9,8 @@ on:
     branches:
       - main
 
+  workflow_dispatch:
+
 
 # just decide what all the things needs to be trigger or consider a job
 jobs:

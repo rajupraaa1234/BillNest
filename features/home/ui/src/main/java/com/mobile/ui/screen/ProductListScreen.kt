@@ -143,19 +143,13 @@ fun ProductListScreen(
                 containerColor = Color(0xFF673AB7),
                 contentColor = Color.White,
                 shape = CircleShape,
+                modifier = Modifier.padding(bottom = 8.dp)
             ) {
-                Row(
-                    modifier = Modifier.padding(horizontal = 16.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Icon(imageVector = Icons.Default.Add, contentDescription = null)
-                    Spacer(modifier = Modifier.width(6.dp))
-                    Text(
-                        text = "Add Product",
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 14.sp,
-                    )
-                }
+                Icon(
+                    imageVector = Icons.Default.Add,
+                    contentDescription = "Add Product",
+                    modifier = Modifier.size(24.dp)
+                )
             }
         },
     ) { innerPadding ->

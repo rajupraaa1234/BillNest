@@ -29,10 +29,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import com.mobile.sdk.compose.R
+import com.mobile.sdk.compose.theme.Dimens
 
+@Suppress("FunctionName")
 @Composable
 fun QuickActionGrid(
     onQuickActionClick: () -> Unit = {},
@@ -43,34 +46,34 @@ fun QuickActionGrid(
 ) {
     Card(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(Dimens.cornerLarge),
         colors = CardDefaults.cardColors(containerColor = Color.White),
     ) {
         Column(
-            modifier = Modifier.padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
+            modifier = Modifier.padding(Dimens.paddingLarge),
+            verticalArrangement = Arrangement.spacedBy(Dimens.paddingLarge),
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceAround,
             ) {
-                ActionItem(title = "Products", icon = Icons.Default.Category, onClick = onProductsClick)
-                ActionItem(title = "Inventory", icon = Icons.Default.Inventory2, onClick = onInventoryClick)
-                ActionItem(title = "Bill History", icon = Icons.Default.Analytics, onClick = onBillHistoryClick)
+                ActionItem(title = stringResource(R.string.action_products), icon = Icons.Default.Category, onClick = onProductsClick)
+                ActionItem(title = stringResource(R.string.action_inventory), icon = Icons.Default.Inventory2, onClick = onInventoryClick)
+                ActionItem(title = stringResource(R.string.action_sales_history), icon = Icons.Default.Analytics, onClick = onBillHistoryClick)
             }
 
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceAround,
             ) {
-                ActionItem(title = "Low Stock", icon = Icons.Default.ShoppingCart, onClick = onLowStockClick)
-                // ActionItem(title = "Customers", icon = Icons.Default.People)
-                ActionItem(title = "Settings", icon = Icons.Default.Settings, onClick = onQuickActionClick)
+                ActionItem(title = stringResource(R.string.action_low_stock), icon = Icons.Default.ShoppingCart, onClick = onLowStockClick)
+                ActionItem(title = stringResource(R.string.action_backup_data), icon = Icons.Default.Settings, onClick = onQuickActionClick)
             }
         }
     }
 }
 
+@Suppress("FunctionName")
 @Composable
 private fun ActionItem(
     title: String,
@@ -82,7 +85,7 @@ private fun ActionItem(
         modifier =
             Modifier
                 .clickable(onClick = onClick)
-                .padding(8.dp),
+                .padding(Dimens.paddingSmall),
     ) {
         Box(
             modifier =
@@ -96,13 +99,13 @@ private fun ActionItem(
                 imageVector = icon,
                 contentDescription = title,
                 tint = Color(0xFF673AB7),
-                modifier = Modifier.size(24.dp),
+                modifier = Modifier.size(Dimens.iconSizeLarge),
             )
         }
-        Spacer(modifier = Modifier.height(6.dp))
+        Spacer(modifier = Modifier.height(Dimens.cornerSmall))
         Text(
             text = title,
-            fontSize = 12.sp,
+            fontSize = Dimens.fontSizeBody,
             fontWeight = FontWeight.SemiBold,
             color = Color(0xFF1C1B1F),
         )

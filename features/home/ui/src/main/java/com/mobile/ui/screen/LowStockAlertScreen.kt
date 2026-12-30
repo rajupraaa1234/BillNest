@@ -38,20 +38,22 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.mobile.core.data.model.InventoryItem
+import com.mobile.sdk.compose.R
+import com.mobile.sdk.compose.theme.Dimens
 import com.mobile.ui.viewmodel.LowStockAlertViewModel
 import java.util.Locale
 
 @OptIn(ExperimentalMaterial3Api::class)
+@Suppress("FunctionName")
 @Composable
 fun LowStockAlertScreen(
     viewModel: LowStockAlertViewModel,
@@ -74,14 +76,14 @@ fun LowStockAlertScreen(
                 title = {
                     Column {
                         Text(
-                            text = "Low Stock & Refill Alerts",
-                            fontSize = 18.sp,
+                            text = stringResource(R.string.title_low_stock),
+                            fontSize = Dimens.fontSizeHeadline,
                             fontWeight = FontWeight.Bold,
                             color = Color(0xFF1C1B1F),
                         )
                         Text(
-                            text = "${uiState.lowStockItems.size} items below alert threshold",
-                            fontSize = 11.sp,
+                            text = stringResource(R.string.subtitle_low_stock_threshold, uiState.lowStockItems.size),
+                            fontSize = Dimens.fontSizeSmall,
                             color = Color(0xFFC62828),
                         )
                     }
@@ -115,7 +117,7 @@ fun LowStockAlertScreen(
                     modifier =
                         Modifier
                             .fillMaxSize()
-                            .padding(32.dp),
+                            .padding(Dimens.paddingHuge),
                     contentAlignment = Alignment.Center,
                 ) {
                     Column(
@@ -125,7 +127,7 @@ fun LowStockAlertScreen(
                         Box(
                             modifier =
                                 Modifier
-                                    .size(64.dp)
+                                    .size(Dimens.iconSizeHuge)
                                     .clip(CircleShape)
                                     .background(Color(0xFFE8F5E9)),
                             contentAlignment = Alignment.Center,
@@ -134,20 +136,20 @@ fun LowStockAlertScreen(
                                 imageVector = Icons.Default.Warning,
                                 contentDescription = null,
                                 tint = Color(0xFF2E7D32),
-                                modifier = Modifier.size(32.dp),
+                                modifier = Modifier.size(Dimens.iconSizeExtraLarge),
                             )
                         }
-                        Spacer(modifier = Modifier.height(12.dp))
+                        Spacer(modifier = Modifier.height(Dimens.paddingMedium))
                         Text(
-                            text = "All Items Well Stocked!",
-                            fontSize = 16.sp,
+                            text = stringResource(R.string.empty_low_stock_title),
+                            fontSize = Dimens.fontSizeHeader,
                             fontWeight = FontWeight.Bold,
                             color = Color(0xFF2E7D32),
                         )
-                        Spacer(modifier = Modifier.height(4.dp))
+                        Spacer(modifier = Modifier.height(Dimens.paddingExtraSmall))
                         Text(
-                            text = "No inventory items are below minimum threshold.",
-                            fontSize = 12.sp,
+                            text = stringResource(R.string.empty_low_stock_subtitle),
+                            fontSize = Dimens.fontSizeBody,
                             color = Color.Gray,
                         )
                     }
@@ -157,8 +159,8 @@ fun LowStockAlertScreen(
                     modifier = Modifier.fillMaxSize(),
                     contentPadding =
                         androidx.compose.foundation.layout
-                            .PaddingValues(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                            .PaddingValues(Dimens.paddingLarge),
+                    verticalArrangement = Arrangement.spacedBy(Dimens.cornerMedium),
                 ) {
                     items(
                         items = uiState.lowStockItems,
@@ -176,6 +178,7 @@ fun LowStockAlertScreen(
     }
 }
 
+@Suppress("FunctionName")
 @Composable
 private fun LowStockItemCard(
     item: InventoryItem,
@@ -184,7 +187,7 @@ private fun LowStockItemCard(
 ) {
     Card(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(14.dp),
+        shape = RoundedCornerShape(Dimens.cornerLarge),
         colors = CardDefaults.cardColors(containerColor = Color.White),
         elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
     ) {
@@ -192,8 +195,8 @@ private fun LowStockItemCard(
             modifier =
                 Modifier
                     .fillMaxWidth()
-                    .padding(14.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
+                    .padding(Dimens.cornerLarge),
+            verticalArrangement = Arrangement.spacedBy(Dimens.cornerMedium),
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -203,17 +206,13 @@ private fun LowStockItemCard(
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = item.name,
-                        fontSize = 15.sp,
+                        fontSize = Dimens.fontSizeTitle,
                         fontWeight = FontWeight.Bold,
                         color = Color(0xFF1C1B1F),
                     )
                     Text(
-                        text = "Category: ${item.category} • Price: ₹${String.format(
-                            Locale.getDefault(),
-                            "%.2f",
-                            item.sellingPrice,
-                        )}",
-                        fontSize = 11.sp,
+                        text = "${stringResource(R.string.label_category, item.category)} • ${stringResource(R.string.label_price_unit, String.format(Locale.getDefault(), "%.2f", item.sellingPrice))}",
+                        fontSize = Dimens.fontSizeSmall,
                         color = Color.Gray,
                     )
                 }
@@ -222,13 +221,13 @@ private fun LowStockItemCard(
                 Box(
                     modifier =
                         Modifier
-                            .clip(RoundedCornerShape(8.dp))
+                            .clip(RoundedCornerShape(Dimens.cornerSmall))
                             .background(Color(0xFFFFEBEE))
-                            .padding(horizontal = 8.dp, vertical = 4.dp),
+                            .padding(horizontal = Dimens.paddingSmall, vertical = Dimens.paddingExtraSmall),
                 ) {
                     Text(
-                        text = "LOW STOCK",
-                        fontSize = 10.sp,
+                        text = stringResource(R.string.badge_low_stock),
+                        fontSize = Dimens.fontSizeCaption,
                         fontWeight = FontWeight.Bold,
                         color = Color(0xFFC62828),
                     )
@@ -240,27 +239,27 @@ private fun LowStockItemCard(
                 modifier =
                     Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(8.dp))
+                        .clip(RoundedCornerShape(Dimens.cornerSmall))
                         .background(Color(0xFFFFF3E0))
-                        .padding(10.dp),
+                        .padding(Dimens.cornerMedium),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Column {
-                    Text("Current Stock", fontSize = 10.sp, color = Color.Gray)
+                    Text(stringResource(R.string.label_current_stock), fontSize = Dimens.fontSizeCaption, color = Color.Gray)
                     Text(
                         text = "${item.quantity} ${item.unit}",
-                        fontSize = 14.sp,
+                        fontSize = Dimens.fontSizeTitle,
                         fontWeight = FontWeight.Bold,
                         color = Color(0xFFE65100),
                     )
                 }
 
                 Column(horizontalAlignment = Alignment.End) {
-                    Text("Min Alert Threshold", fontSize = 10.sp, color = Color.Gray)
+                    Text(stringResource(R.string.label_min_alert_threshold), fontSize = Dimens.fontSizeCaption, color = Color.Gray)
                     Text(
                         text = "${item.minStockThreshold} ${item.unit}",
-                        fontSize = 14.sp,
+                        fontSize = Dimens.fontSizeTitle,
                         fontWeight = FontWeight.Bold,
                         color = Color.DarkGray,
                     )
@@ -273,20 +272,18 @@ private fun LowStockItemCard(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(Dimens.cornerSmall)) {
                     Button(
                         onClick = { onRefillClick(5.0) },
                         colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFE8F5E9)),
-                        shape = RoundedCornerShape(8.dp),
+                        shape = RoundedCornerShape(Dimens.cornerSmall),
                         contentPadding =
-                            androidx.compose.foundation.layout.PaddingValues(
-                                horizontal = 10.dp,
-                                vertical = 2.dp,
-                            ),
+                            androidx.compose.foundation.layout
+                                .PaddingValues(horizontal = Dimens.cornerMedium, vertical = Dimens.paddingTiny),
                     ) {
                         Text(
                             "+5 ${item.unit}",
-                            fontSize = 11.sp,
+                            fontSize = Dimens.fontSizeSmall,
                             color = Color(0xFF2E7D32),
                             fontWeight = FontWeight.Bold,
                         )
@@ -295,16 +292,14 @@ private fun LowStockItemCard(
                     Button(
                         onClick = { onRefillClick(10.0) },
                         colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFE8F5E9)),
-                        shape = RoundedCornerShape(8.dp),
+                        shape = RoundedCornerShape(Dimens.cornerSmall),
                         contentPadding =
-                            androidx.compose.foundation.layout.PaddingValues(
-                                horizontal = 10.dp,
-                                vertical = 2.dp,
-                            ),
+                            androidx.compose.foundation.layout
+                                .PaddingValues(horizontal = Dimens.cornerMedium, vertical = Dimens.paddingTiny),
                     ) {
                         Text(
                             "+10 ${item.unit}",
-                            fontSize = 11.sp,
+                            fontSize = Dimens.fontSizeSmall,
                             color = Color(0xFF2E7D32),
                             fontWeight = FontWeight.Bold,
                         )
@@ -313,16 +308,14 @@ private fun LowStockItemCard(
 
                 OutlinedButton(
                     onClick = onEditClick,
-                    shape = RoundedCornerShape(8.dp),
+                    shape = RoundedCornerShape(Dimens.cornerSmall),
                     contentPadding =
-                        androidx.compose.foundation.layout.PaddingValues(
-                            horizontal = 10.dp,
-                            vertical = 2.dp,
-                        ),
+                        androidx.compose.foundation.layout
+                            .PaddingValues(horizontal = Dimens.cornerMedium, vertical = Dimens.paddingTiny),
                 ) {
-                    Icon(imageVector = Icons.Default.Edit, contentDescription = "Edit", modifier = Modifier.size(14.dp))
-                    Spacer(modifier = Modifier.width(4.dp))
-                    Text("Edit Item", fontSize = 11.sp)
+                    Icon(imageVector = Icons.Default.Edit, contentDescription = "Edit", modifier = Modifier.size(Dimens.iconSizeSmall))
+                    Spacer(modifier = Modifier.width(Dimens.paddingExtraSmall))
+                    Text(stringResource(R.string.btn_edit_item), fontSize = Dimens.fontSizeSmall)
                 }
             }
         }

@@ -38,12 +38,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import com.mobile.core.data.printer.BluetoothPrinterDevice
 import com.mobile.core.data.printer.PrinterConnectionState
+import com.mobile.ui.R
 
 @Composable
 fun PrinterSelectionDialog(
@@ -98,13 +100,13 @@ fun PrinterSelectionDialog(
 
                         Column {
                             Text(
-                                text = "Bluetooth Thermal Printer",
+                                text = stringResource(R.string.printer_dialog_title),
                                 fontSize = 16.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = Color(0xFF1C1B1F),
                             )
                             Text(
-                                text = "58 mm (2 inch) ESC/POS",
+                                text = stringResource(R.string.printer_dialog_subtitle),
                                 fontSize = 12.sp,
                                 color = Color.Gray,
                             )
@@ -112,7 +114,7 @@ fun PrinterSelectionDialog(
                     }
 
                     IconButton(onClick = onDismiss) {
-                        Icon(imageVector = Icons.Default.Close, contentDescription = "Close")
+                        Icon(imageVector = Icons.Default.Close, contentDescription = stringResource(R.string.btn_close))
                     }
                 }
 
@@ -127,10 +129,10 @@ fun PrinterSelectionDialog(
 
                 val bannerText =
                     when (connectionState) {
-                        PrinterConnectionState.CONNECTED -> "Connected: ${connectedDevice?.name ?: "Niyama BT-58"}"
-                        PrinterConnectionState.CONNECTING -> "Connecting to printer..."
-                        PrinterConnectionState.ERROR -> "Connection Failed / Printer Off"
-                        PrinterConnectionState.DISCONNECTED -> "No Printer Connected"
+                        PrinterConnectionState.CONNECTED -> stringResource(R.string.printer_connected, connectedDevice?.name ?: "Niyama BT-58")
+                        PrinterConnectionState.CONNECTING -> stringResource(R.string.printer_connecting)
+                        PrinterConnectionState.ERROR -> stringResource(R.string.printer_failed)
+                        PrinterConnectionState.DISCONNECTED -> stringResource(R.string.printer_disconnected)
                     }
 
                 val bannerIcon =
@@ -197,7 +199,7 @@ fun PrinterSelectionDialog(
                                     androidx.compose.foundation.layout
                                         .PaddingValues(horizontal = 8.dp),
                             ) {
-                                Text("Disconnect", fontSize = 11.sp, color = Color.Red)
+                                Text(stringResource(R.string.btn_disconnect), fontSize = 11.sp, color = Color.Red)
                             }
                         }
                     }
@@ -210,7 +212,7 @@ fun PrinterSelectionDialog(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
-                        text = "Paired Bluetooth Devices",
+                        text = stringResource(R.string.printer_paired_devices),
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Bold,
                         color = Color.DarkGray,
@@ -236,7 +238,7 @@ fun PrinterSelectionDialog(
                         contentAlignment = Alignment.Center,
                     ) {
                         Text(
-                            text = "No paired Bluetooth devices found.\nPlease pair Niyama BT-58 printer in phone's Bluetooth settings first.",
+                            text = stringResource(R.string.printer_no_devices),
                             fontSize = 12.sp,
                             color = Color.Gray,
                             textAlign = androidx.compose.ui.text.style.TextAlign.Center,
@@ -306,7 +308,7 @@ fun PrinterSelectionDialog(
                                                     horizontal = 12.dp,
                                                 ),
                                         ) {
-                                            Text("Connect", fontSize = 11.sp, color = Color.White)
+                                            Text(stringResource(R.string.btn_connect), fontSize = 11.sp, color = Color.White)
                                         }
                                     }
                                 }

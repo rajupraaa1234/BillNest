@@ -18,24 +18,24 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import kotlin.text.ifEmpty
+import com.mobile.sdk.compose.R
+import com.mobile.sdk.compose.theme.Dimens
+import java.util.Calendar
 
+@Composable
 private fun getGreeting(): String {
-    val hour =
-        java.util.Calendar
-            .getInstance()
-            .get(java.util.Calendar.HOUR_OF_DAY)
+    val hour = Calendar.getInstance().get(Calendar.HOUR_OF_DAY)
     return when (hour) {
-        in 4..11 -> "Good Morning 👋"
-        in 12..16 -> "Good Afternoon 👋"
-        in 17..21 -> "Good Evening 👋"
-        else -> "Good Night 👋"
+        in 4..11 -> stringResource(R.string.greeting_morning)
+        in 12..16 -> stringResource(R.string.greeting_afternoon)
+        in 17..21 -> stringResource(R.string.greeting_evening)
+        else -> stringResource(R.string.greeting_night)
     }
 }
 
+@Suppress("FunctionName")
 @Composable
 internal fun StatusBanner(
     onEditShopClick: () -> Unit,
@@ -49,7 +49,7 @@ internal fun StatusBanner(
         Column {
             Text(
                 text = getGreeting(),
-                fontSize = 14.sp,
+                fontSize = Dimens.fontSizeTitle,
                 color = Color.Gray,
                 fontWeight = FontWeight.Medium,
             )
@@ -58,8 +58,8 @@ internal fun StatusBanner(
                 modifier = Modifier.clickable(onClick = onEditShopClick),
             ) {
                 Text(
-                    text = shopName.ifEmpty { "Pinkvity General Store" },
-                    fontSize = 18.sp,
+                    text = shopName.ifEmpty { stringResource(R.string.default_shop_name) },
+                    fontSize = Dimens.fontSizeHeadline,
                     fontWeight = FontWeight.Bold,
                     color = Color(0xFF1C1B1F),
                 )
@@ -74,15 +74,15 @@ internal fun StatusBanner(
         Box(
             modifier =
                 Modifier
-                    .clip(RoundedCornerShape(20.dp))
+                    .clip(RoundedCornerShape(Dimens.cornerExtraLarge))
                     .background(Color.White)
                     .clickable { /* Filter */ }
-                    .padding(horizontal = 12.dp, vertical = 6.dp),
+                    .padding(horizontal = Dimens.paddingMedium, vertical = Dimens.cornerSmall),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    text = "Today",
-                    fontSize = 13.sp,
+                    text = stringResource(R.string.filter_today),
+                    fontSize = Dimens.fontSizeSubhead,
                     fontWeight = FontWeight.SemiBold,
                     color = Color(0xFF673AB7),
                 )

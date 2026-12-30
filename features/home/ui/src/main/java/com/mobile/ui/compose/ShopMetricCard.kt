@@ -11,10 +11,13 @@ import androidx.compose.material.icons.filled.Warning
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.unit.dp
+import androidx.compose.ui.res.stringResource
+import com.mobile.sdk.compose.R
+import com.mobile.sdk.compose.theme.Dimens
 import com.mobile.ui.state.HomeUiState
 import java.util.Locale
 
+@Suppress("FunctionName")
 @Composable
 fun ShopMetricCard(uiState: HomeUiState = HomeUiState()) {
     val salesFormatted =
@@ -27,10 +30,10 @@ fun ShopMetricCard(uiState: HomeUiState = HomeUiState()) {
     val stockFormatted = String.format(Locale.getDefault(), "%,d", uiState.totalItemsInStock)
     val lowStockFormatted = String.format(Locale.getDefault(), "%,d", uiState.lowStockCount)
 
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(Dimens.paddingMedium)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(Dimens.paddingMedium)) {
             MetricCard(
-                title = "Today's Sales",
+                title = stringResource(R.string.metric_todays_sales),
                 value = salesFormatted,
                 icon = Icons.Default.ShoppingBag,
                 iconBg = Color(0xFFE8F5E9),
@@ -38,7 +41,7 @@ fun ShopMetricCard(uiState: HomeUiState = HomeUiState()) {
                 modifier = Modifier.weight(1f),
             )
             MetricCard(
-                title = "Today's Bills",
+                title = stringResource(R.string.metric_bills),
                 value = billsFormatted,
                 icon = Icons.Default.Receipt,
                 iconBg = Color(0xFFE3F2FD),
@@ -47,9 +50,9 @@ fun ShopMetricCard(uiState: HomeUiState = HomeUiState()) {
             )
         }
 
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(Dimens.paddingMedium)) {
             MetricCard(
-                title = "Items in Stock",
+                title = stringResource(R.string.metric_items_in_stock),
                 value = stockFormatted,
                 icon = Icons.Default.Inventory2,
                 iconBg = Color(0xFFFFF3E0),
@@ -57,7 +60,7 @@ fun ShopMetricCard(uiState: HomeUiState = HomeUiState()) {
                 modifier = Modifier.weight(1f),
             )
             MetricCard(
-                title = "Low Stock",
+                title = stringResource(R.string.metric_low_stock),
                 value = lowStockFormatted,
                 icon = Icons.Default.Warning,
                 iconBg = Color(0xFFFFEBEE),

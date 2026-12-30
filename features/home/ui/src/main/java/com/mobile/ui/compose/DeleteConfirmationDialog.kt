@@ -7,14 +7,17 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.sp
+import com.mobile.sdk.compose.R
+import com.mobile.sdk.compose.theme.Dimens
 
+@Suppress("FunctionName")
 @Composable
 fun DeleteConfirmationDialog(
-    title: String = "Delete Confirmation",
+    title: String = stringResource(R.string.dialog_delete_title),
     message: String,
-    confirmButtonText: String = "Delete",
+    confirmButtonText: String = stringResource(R.string.btn_delete),
     onConfirm: () -> Unit,
     onDismiss: () -> Unit,
 ) {
@@ -23,7 +26,7 @@ fun DeleteConfirmationDialog(
         title = {
             Text(
                 text = title,
-                fontSize = 18.sp,
+                fontSize = Dimens.fontSizeHeadline,
                 fontWeight = FontWeight.Bold,
                 color = Color(0xFF1C1B1F),
             )
@@ -31,7 +34,7 @@ fun DeleteConfirmationDialog(
         text = {
             Text(
                 text = message,
-                fontSize = 14.sp,
+                fontSize = Dimens.fontSizeTitle,
                 color = Color.DarkGray,
             )
         },
@@ -49,7 +52,7 @@ fun DeleteConfirmationDialog(
         },
         dismissButton = {
             OutlinedButton(onClick = onDismiss) {
-                Text(text = "Cancel")
+                Text(text = stringResource(R.string.btn_cancel))
             }
         },
     )

@@ -100,6 +100,17 @@ fun AppNavHost(navController: NavHostController = rememberNavController()) {
             )
         }
 
+        fun navigateToTab(route: String) {
+            navController.navigate(route) {
+                popUpTo(AppRoutes.HOME) {
+                    saveState = true
+                    inclusive = (route == AppRoutes.HOME)
+                }
+                launchSingleTop = true
+                restoreState = true
+            }
+        }
+
         composable(AppRoutes.HOME) {
             val viewModel: HomeViewModel = hiltViewModel()
             HomeScreen(
@@ -114,13 +125,13 @@ fun AppNavHost(navController: NavHostController = rememberNavController()) {
                     navController.navigate(AppRoutes.INVENTORY)
                 },
                 onProductsClick = {
-                    navController.navigate(AppRoutes.PRODUCTS)
+                    navigateToTab(AppRoutes.PRODUCTS)
                 },
                 onNewSaleClick = {
-                    navController.navigate(AppRoutes.BILLING)
+                    navigateToTab(AppRoutes.BILLING)
                 },
                 onBillHistoryClick = {
-                    navController.navigate(AppRoutes.BILL_HISTORY)
+                    navigateToTab(AppRoutes.BILL_HISTORY)
                 },
                 onLowStockClick = {
                     navController.navigate(AppRoutes.LOW_STOCK_ALERTS)
@@ -137,18 +148,16 @@ fun AppNavHost(navController: NavHostController = rememberNavController()) {
                     navController.popBackStack()
                 },
                 onHistoryClick = {
-                    navController.navigate(AppRoutes.BILL_HISTORY)
+                    navigateToTab(AppRoutes.BILL_HISTORY)
                 },
                 onHomeClick = {
-                    navController.navigate(AppRoutes.HOME) {
-                        popUpTo(AppRoutes.HOME) { inclusive = true }
-                    }
+                    navigateToTab(AppRoutes.HOME)
                 },
                 onProductsClick = {
-                    navController.navigate(AppRoutes.PRODUCTS)
+                    navigateToTab(AppRoutes.PRODUCTS)
                 },
                 onSalesClick = {
-                    navController.navigate(AppRoutes.BILL_HISTORY)
+                    navigateToTab(AppRoutes.BILL_HISTORY)
                 },
             )
         }
@@ -162,15 +171,13 @@ fun AppNavHost(navController: NavHostController = rememberNavController()) {
                     navController.popBackStack()
                 },
                 onHomeClick = {
-                    navController.navigate(AppRoutes.HOME) {
-                        popUpTo(AppRoutes.HOME) { inclusive = true }
-                    }
+                    navigateToTab(AppRoutes.HOME)
                 },
                 onProductsClick = {
-                    navController.navigate(AppRoutes.PRODUCTS)
+                    navigateToTab(AppRoutes.PRODUCTS)
                 },
                 onBillingClick = {
-                    navController.navigate(AppRoutes.BILLING)
+                    navigateToTab(AppRoutes.BILLING)
                 },
             )
         }
@@ -196,15 +203,13 @@ fun AppNavHost(navController: NavHostController = rememberNavController()) {
                     navController.popBackStack()
                 },
                 onHomeClick = {
-                    navController.navigate(AppRoutes.HOME) {
-                        popUpTo(AppRoutes.HOME) { inclusive = true }
-                    }
+                    navigateToTab(AppRoutes.HOME)
                 },
                 onBillingClick = {
-                    navController.navigate(AppRoutes.BILLING)
+                    navigateToTab(AppRoutes.BILLING)
                 },
                 onSalesClick = {
-                    navController.navigate(AppRoutes.BILL_HISTORY)
+                    navigateToTab(AppRoutes.BILL_HISTORY)
                 },
                 onAddProductClick = {
                     navController.navigate(AppRoutes.ADD_INVENTORY)
@@ -221,6 +226,18 @@ fun AppNavHost(navController: NavHostController = rememberNavController()) {
                 viewModel = viewModel,
                 onBackClick = {
                     navController.popBackStack()
+                },
+                onHomeClick = {
+                    navigateToTab(AppRoutes.HOME)
+                },
+                onProductsClick = {
+                    navigateToTab(AppRoutes.PRODUCTS)
+                },
+                onBillingClick = {
+                    navigateToTab(AppRoutes.BILLING)
+                },
+                onSalesClick = {
+                    navigateToTab(AppRoutes.BILL_HISTORY)
                 },
                 onAddItemClick = {
                     navController.navigate(AppRoutes.ADD_INVENTORY)

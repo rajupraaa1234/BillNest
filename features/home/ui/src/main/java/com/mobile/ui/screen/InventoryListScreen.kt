@@ -56,6 +56,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.mobile.core.data.model.InventoryItem
 import com.mobile.core.data.model.PricingType
+import com.mobile.ui.compose.AppNavigationBar
+import com.mobile.ui.compose.BottomNavTab
 import com.mobile.ui.compose.DeleteConfirmationDialog
 import com.mobile.ui.viewmodel.InventoryListViewModel
 import java.util.Locale
@@ -65,6 +67,10 @@ import java.util.Locale
 fun InventoryListScreen(
     viewModel: InventoryListViewModel,
     onBackClick: () -> Unit,
+    onHomeClick: () -> Unit = {},
+    onProductsClick: () -> Unit = {},
+    onBillingClick: () -> Unit = {},
+    onSalesClick: () -> Unit = {},
     onAddItemClick: () -> Unit,
     onEditItemClick: (Int) -> Unit = {},
 ) {
@@ -105,25 +111,28 @@ fun InventoryListScreen(
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.White),
             )
         },
+        bottomBar = {
+            AppNavigationBar(
+                currentTab = BottomNavTab.PRODUCTS,
+                onHomeClick = onHomeClick,
+                onProductsClick = onProductsClick,
+                onBillingClick = onBillingClick,
+                onSalesClick = onSalesClick,
+            )
+        },
         floatingActionButton = {
             FloatingActionButton(
                 onClick = onAddItemClick,
                 containerColor = Color(0xFF673AB7),
                 contentColor = Color.White,
                 shape = CircleShape,
+                modifier = Modifier.padding(bottom = 8.dp)
             ) {
-                Row(
-                    modifier = Modifier.padding(horizontal = 16.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Icon(imageVector = Icons.Default.Add, contentDescription = null)
-                    Spacer(modifier = Modifier.width(6.dp))
-                    Text(
-                        text = "Add Item",
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 14.sp,
-                    )
-                }
+                Icon(
+                    imageVector = Icons.Default.Add,
+                    contentDescription = "Add Item",
+                    modifier = Modifier.size(24.dp)
+                )
             }
         },
     ) { innerPadding ->

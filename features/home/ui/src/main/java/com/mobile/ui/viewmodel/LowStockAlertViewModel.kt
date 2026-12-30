@@ -5,20 +5,12 @@ import androidx.lifecycle.viewModelScope
 import com.mobile.core.data.model.InventoryItem
 import com.mobile.core.data.repository.InventoryRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
-import kotlinx.coroutines.flow.update
-
 import kotlinx.coroutines.flow.MutableStateFlow
-
-
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-
-
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-
-
-
 import javax.inject.Inject
 
 data class LowStockUiState(

@@ -9,12 +9,14 @@ import com.mobile.core.data.repository.BillRepository
 import com.mobile.ui.state.BillHistoryUiState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
+
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
+
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 
 @HiltViewModel
 class BillHistoryViewModel @Inject constructor(
@@ -27,10 +29,10 @@ class BillHistoryViewModel @Inject constructor(
     val uiState: StateFlow<BillHistoryUiState> = _uiState.asStateFlow()
 
     init {
-        loadBills()
+        LoadBills()
     }
 
-    private fun loadBills() {
+    private fun LoadBills() {
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true) }
             billRepository.getAllBills().collectLatest { billsList ->

@@ -15,8 +15,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import com.mobile.sdk.compose.theme.Dimens
 
 @Suppress("FunctionName")
 @Composable
@@ -29,8 +28,8 @@ fun CustomButton(
         modifier =
             Modifier
                 .fillMaxWidth()
-                .height(52.dp),
-        shape = RoundedCornerShape(26.dp),
+                .height(Dimens.buttonHeightLarge),
+        shape = RoundedCornerShape(Dimens.cornerPill),
         colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF673AB7)),
     ) {
         Icon(
@@ -38,10 +37,10 @@ fun CustomButton(
             contentDescription = null,
             tint = Color.White,
         )
-        Spacer(modifier = Modifier.width(8.dp))
+        Spacer(modifier = Modifier.width(Dimens.paddingSmall))
         Text(
             text = buttonText,
-            fontSize = 17.sp,
+            fontSize = Dimens.fontSizeHeader,
             fontWeight = FontWeight.Bold,
         )
     }

@@ -12,9 +12,11 @@ import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import com.mobile.sdk.compose.R
+import com.mobile.sdk.compose.theme.Dimens
 
 enum class BottomNavTab {
     HOME,
@@ -23,6 +25,7 @@ enum class BottomNavTab {
     SALES,
 }
 
+@Suppress("FunctionName")
 @Composable
 fun AppNavigationBar(
     currentTab: BottomNavTab = BottomNavTab.HOME,
@@ -37,10 +40,10 @@ fun AppNavigationBar(
     ) {
         val navItems =
             listOf(
-                NavTabItem(BottomNavTab.HOME, "Home", Icons.Default.Storefront, onHomeClick),
-                NavTabItem(BottomNavTab.PRODUCTS, "Product", Icons.Default.Category, onProductsClick),
-                NavTabItem(BottomNavTab.BILLING, "Billing", Icons.Default.ShoppingCart, onBillingClick),
-                NavTabItem(BottomNavTab.SALES, "Sales", Icons.Default.PointOfSale, onSalesClick),
+                NavTabItem(BottomNavTab.HOME, stringResource(R.string.tab_home), Icons.Default.Storefront, onHomeClick),
+                NavTabItem(BottomNavTab.PRODUCTS, stringResource(R.string.tab_products), Icons.Default.Category, onProductsClick),
+                NavTabItem(BottomNavTab.BILLING, stringResource(R.string.tab_billing), Icons.Default.ShoppingCart, onBillingClick),
+                NavTabItem(BottomNavTab.SALES, stringResource(R.string.tab_sales), Icons.Default.PointOfSale, onSalesClick),
             )
 
         navItems.forEach { item ->
@@ -61,7 +64,7 @@ fun AppNavigationBar(
                 label = {
                     Text(
                         text = item.label,
-                        fontSize = 11.sp,
+                        fontSize = Dimens.fontSizeSmall,
                         fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
                     )
                 },

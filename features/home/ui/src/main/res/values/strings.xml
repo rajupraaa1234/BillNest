@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Greetings & Status -->
+    <string name="greeting_morning">Good Morning</string>
+    <string name="greeting_afternoon">Good Afternoon</string>
+    <string name="greeting_evening">Good Evening</string>
+    <string name="greeting_night">Good Night</string>
+    <string name="default_shop_name">Pinkvity General Store</string>
+    <string name="filter_today">Today</string>
+
+    <!-- Navigation Tabs -->
+    <string name="tab_home">Home</string>
+    <string name="tab_products">Products</string>
+    <string name="tab_billing">Billing</string>
+    <string name="tab_sales">Sales</string>
+
+    <!-- Quick Actions & Home Metrics -->
+    <string name="action_products">Products</string>
+    <string name="action_inventory">Inventory</string>
+    <string name="action_sales_history">Bill History</string>
+    <string name="action_low_stock">Low Stock</string>
+    <string name="action_backup_data">Backup &amp; Restore</string>
+    <string name="metric_todays_sales">Today\'s Sales</string>
+    <string name="metric_bills">Bills</string>
+    <string name="metric_items_in_stock">Items in Stock</string>
+    <string name="metric_low_stock">Low Stock</string>
+    <string name="btn_new_sale_billing">New Sale / Billing</string>
+
+    <!-- Billing Screen -->
+    <string name="billing_title">New Billing &amp; Sale</string>
+    <string name="billing_subtitle">Auto Price Calculation &amp; BT Printer</string>
+    <string name="billing_search_placeholder">Search product name or scan barcode…</string>
+    <string name="billing_no_products">No products in inventory yet.\nPlease add items in Products section.</string>
+    <string name="billing_no_match">No items match search</string>
+    <string name="billing_current_bill">Current Bill (%1$d items)</string>
+    <string name="billing_clear_cart">Clear Cart</string>
+    <string name="billing_cart_empty_hint">Tap \'+ Add\' on items above to add to cart.</string>
+    <string name="billing_customer_details_title">Customer Details &amp; Payment Mode</string>
+    <string name="billing_customer_name_placeholder">Customer Name</string>
+    <string name="billing_customer_phone_placeholder">Phone Number</string>
+    <string name="billing_payment_mode_label">Payment:</string>
+    <string name="billing_grand_total">Grand Total</string>
+    <string name="billing_btn_generate_print">Generate &amp; Print Bill</string>
+    <string name="billing_out_of_stock">Out of Stock</string>
+    <string name="billing_btn_add">+ Add</string>
+    <string name="billing_btn_weight">+ Weight</string>
+    <string name="billing_weighted_badge">Weighted</string>
+    <string name="billing_edit_details">▼ Edit</string>
+    <string name="billing_hide_details">▲ Hide</string>
+
+    <!-- Bill Receipt Dialog -->
+    <string name="receipt_dialog_title">Bill Generated</string>
+    <string name="receipt_store_default">BILLNEST STORE</string>
+    <string name="receipt_invoice_type">RECEIPT / TAX INVOICE</string>
+    <string name="receipt_bill_no">Bill No : %1$s</string>
+    <string name="receipt_date">Date    : %1$s</string>
+    <string name="receipt_customer">Cust    : %1$s</string>
+    <string name="receipt_header_item">ITEM</string>
+    <string name="receipt_header_qty">QTY</string>
+    <string name="receipt_header_rate">RATE</string>
+    <string name="receipt_header_amt">AMT</string>
+    <string name="receipt_subtotal">Subtotal: Rs.%1$.2f</string>
+    <string name="receipt_discount">Discount: -Rs.%1$.2f</string>
+    <string name="receipt_tax">Tax: +Rs.%1$.2f</string>
+    <string name="receipt_total">TOTAL: Rs.%1$.2f</string>
+    <string name="receipt_paid_via">Paid via: %1$s</string>
+    <string name="receipt_thank_you">Thank You! Visit Again</string>
+    <string name="btn_close">Close</string>
+    <string name="btn_save_only">Save Only</string>
+    <string name="btn_print_save">Print &amp; Save</string>
+
+    <!-- Bluetooth Printer Dialog -->
+    <string name="printer_dialog_title">Bluetooth Thermal Printer</string>
+    <string name="printer_dialog_subtitle">58 mm (2 inch) ESC/POS</string>
+    <string name="printer_connected">Connected: %1$s</string>
+    <string name="printer_connecting">Connecting to printer…</string>
+    <string name="printer_failed">Connection Failed / Printer Off</string>
+    <string name="printer_disconnected">No Printer Connected</string>
+    <string name="printer_paired_devices">Paired Bluetooth Devices</string>
+    <string name="printer_no_devices">No paired Bluetooth devices found.\nPlease pair Niyama BT-58 printer in phone\'s Bluetooth settings first.</string>
+    <string name="btn_disconnect">Disconnect</string>
+    <string name="btn_connect">Connect</string>
+
+    <!-- Weight Selection Dialog -->
+    <string name="weight_dialog_rate">Rate: ₹%1$.2f / %2$s</string>
+    <string name="weight_available_stock">Available Stock:</string>
+    <string name="weight_quick_selection">Quick Weight Selection:</string>
+    <string name="weight_custom_input">Custom Weight Input:</string>
+    <string name="weight_grams_unit">Grams (g)</string>
+    <string name="weight_kg_unit">Kg</string>
+    <string name="weight_input_grams_label">Weight in Grams (e.g. 200, 350)</string>
+    <string name="weight_input_kg_label">Weight in Kilograms (e.g. 0.5, 1.25)</string>
+    <string name="weight_calculated_weight">Calculated Weight:</string>
+    <string name="weight_total_price">Total Price:</string>
+    <string name="weight_exceeds_stock">Exceeds available stock (%1$s %2$s)!</string>
+    <string name="weight_btn_add_to_bill">Add %1$s to Bill (₹%2$.2f)</string>
+
+    <!-- UPI QR Code -->
+    <string name="upi_scan_pay">SCAN &amp; PAY VIA UPI</string>
+    <string name="upi_id_label">UPI: %1$s</string>
+    <string name="upi_amount_label">Amount: ₹%1$.2f</string>
+    <string name="upi_qr_error">QR Code Error</string>
+
+    <!-- Product List Screen -->
+    <string name="products_title">Products &amp; Catalog</string>
+    <string name="products_subtitle">Analyze pricing, margin &amp; stock details</string>
+    <string name="products_total_products">Total Products</string>
+    <string name="products_items_in_catalog">Items in catalog</string>
+    <string name="products_stock_value">Stock Value</string>
+    <string name="products_selling_value">Selling value</string>
+    <string name="products_expected_profit">Expected Profit</string>
+    <string name="products_avg_margin">Avg Margin: %1$.1f%%</string>
+    <string name="products_search_placeholder">Search by name, category, or barcode…</string>
+    <string name="products_empty_title">No Products Found</string>
+    <string name="products_empty_desc_add">Add products to view selling price, cost price, and profitability breakdown.</string>
+    <string name="products_empty_desc_filter">No products match your search or filter criteria.</string>
+    <string name="products_cost_price">Cost Price</string>
+    <string name="products_selling_price">Selling Price</string>
+    <string name="products_profit_unit">Profit/Unit</string>
+    <string name="products_quantity">Quantity</string>
+    <string name="products_btn_add">Add Product</string>
+    <string name="products_btn_edit">Edit Product</string>
+    <string name="products_btn_delete">Delete Product</string>
+    <string name="products_details_financial_analysis">Product Financial Analysis</string>
+
+    <!-- Inventory List Screen -->
+    <string name="inventory_title">Inventory Stock</string>
+    <string name="inventory_total_stock_value">Total Stock Value</string>
+    <string name="inventory_items_count">%1$d Items</string>
+    <string name="inventory_empty_title">No Inventory Items Found</string>
+    <string name="inventory_empty_desc_add">Start by adding your first inventory item with piece-wise or weight-wise pricing.</string>
+    <string name="inventory_btn_add_item">Add Item</string>
+
+    <!-- Add/Edit Inventory Screen -->
+    <string name="add_inventory_title_new">Add New Inventory</string>
+    <string name="add_inventory_title_edit">Edit Inventory Item</string>
+    <string name="add_inventory_subtitle">Enter stock details to track your items and prices accurately.</string>
+    <string name="add_inventory_name_label">Item / Product Name *</string>
+    <string name="add_inventory_name_placeholder">e.g. Basmati Rice 5kg / Milk 1L</string>
+    <string name="add_inventory_category_label">Category</string>
+    <string name="add_inventory_pricing_type_label">Pricing &amp; Stock Type *</string>
+    <string name="add_inventory_piece_wise">Piece-wise</string>
+    <string name="add_inventory_piece_wise_sub">Cost &amp; price per piece/box</string>
+    <string name="add_inventory_weight_wise">Weight-wise</string>
+    <string name="add_inventory_weight_wise_sub">Cost &amp; price per kg/litre</string>
+    <string name="add_inventory_unit_piece">Unit Type (Piece)</string>
+    <string name="add_inventory_unit_weight">Unit Type (Weight / Vol)</string>
+    <string name="add_inventory_cost_price_label">Cost Price (₹) *</string>
+    <string name="add_inventory_selling_price_label">Selling Price (₹) *</string>
+    <string name="add_inventory_stock_qty_label">Stock Quantity (%1$s) *</string>
+    <string name="add_inventory_low_stock_threshold_label">Low Stock Alert Threshold (%1$s)</string>
+    <string name="add_inventory_low_stock_threshold_sub">Alert when stock falls below this value</string>
+    <string name="add_inventory_barcode_label">Barcode / Item Code (Optional)</string>
+    <string name="add_inventory_barcode_placeholder">Scan or enter barcode</string>
+    <string name="add_inventory_btn_save">Save Inventory Item</string>
+    <string name="add_inventory_btn_update">Update Inventory Item</string>
+
+    <!-- Low Stock Alerts Screen -->
+    <string name="low_stock_title">Low Stock &amp; Refill Alerts</string>
+    <string name="low_stock_subtitle">%1$d items below alert threshold</string>
+    <string name="low_stock_empty_title">All Items Well Stocked!</string>
+    <string name="low_stock_empty_desc">No inventory items are below minimum threshold.</string>
+    <string name="low_stock_current_stock">Current Stock</string>
+    <string name="low_stock_min_threshold">Min Alert Threshold</string>
+    <string name="low_stock_badge">LOW STOCK</string>
+    <string name="low_stock_btn_edit">Edit Item</string>
+
+    <!-- Bill History Screen -->
+    <string name="history_title">Bill History &amp; Sales</string>
+    <string name="history_subtitle">View and re-print receipts</string>
+    <string name="history_total_revenue">Total Revenue</string>
+    <string name="history_total_bills">Total Bills</string>
+    <string name="history_orders_count">%1$d Orders</string>
+    <string name="history_search_placeholder">Search by Bill # or Customer Name…</string>
+    <string name="history_empty_title">No Bills Found</string>
+    <string name="history_empty_desc">Generated bills will appear here.</string>
+
+    <!-- Dialogs -->
+    <string name="backup_title">Backup &amp; Restore Data</string>
+    <string name="backup_subtitle">Export your inventory &amp; sales database for safety.</string>
+    <string name="backup_export_btn">Export Backup File</string>
+    <string name="backup_restore_btn">Restore Backup File</string>
+    <string name="delete_dialog_title">Confirm Deletion</string>
+    <string name="delete_dialog_message">Are you sure you want to delete \'%1$s\'? This action cannot be undone.</string>
+    <string name="btn_delete">Delete</string>
+    <string name="btn_cancel">Cancel</string>
+</resources>

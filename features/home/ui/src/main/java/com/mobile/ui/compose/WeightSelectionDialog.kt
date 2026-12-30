@@ -44,6 +44,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
@@ -51,6 +52,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import com.mobile.core.data.model.InventoryItem
+import com.mobile.ui.R
 import java.util.Locale
 import kotlin.math.roundToInt
 
@@ -194,11 +196,7 @@ fun WeightSelectionDialog(
                                 color = Color(0xFF1C1B1F),
                             )
                             Text(
-                                text = "Rate: ₹${String.format(
-                                    Locale.getDefault(),
-                                    "%.2f",
-                                    product.sellingPrice,
-                                )} / ${product.unit}",
+                                text = stringResource(R.string.weight_dialog_rate, product.sellingPrice, product.unit),
                                 fontSize = 12.sp,
                                 color = Color(0xFF00796B),
                                 fontWeight = FontWeight.SemiBold,
@@ -207,7 +205,7 @@ fun WeightSelectionDialog(
                     }
 
                     IconButton(onClick = onDismiss) {
-                        Icon(imageVector = Icons.Default.Close, contentDescription = "Close")
+                        Icon(imageVector = Icons.Default.Close, contentDescription = stringResource(R.string.btn_close))
                     }
                 }
 
@@ -221,7 +219,7 @@ fun WeightSelectionDialog(
                             .padding(horizontal = 12.dp, vertical = 6.dp),
                     horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
-                    Text("Available Stock:", fontSize = 12.sp, color = Color.Gray)
+                    Text(stringResource(R.string.weight_available_stock), fontSize = 12.sp, color = Color.Gray)
                     Text(
                         text = "${String.format(
                             Locale.getDefault(),
@@ -237,7 +235,7 @@ fun WeightSelectionDialog(
                 // Quick Preset Chips
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(
-                        text = "Quick Weight Selection:",
+                        text = stringResource(R.string.weight_quick_selection),
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Bold,
                         color = Color.DarkGray,

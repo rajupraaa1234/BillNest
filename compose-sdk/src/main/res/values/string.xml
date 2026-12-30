@@ -1,5 +1,156 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- App & General -->
     <string name="app_name">BillNest</string>
     <string name="upId">7256064651@ptyes</string>
+    <string name="app_subtitle">Smart POS &amp; Retail Billing</string>
+    <string name="default_shop_name">Pinkvity General Store</string>
+    <string name="walk_in_customer">Walk-in Customer</string>
+
+    <!-- Navigation Tabs -->
+    <string name="tab_home">Home</string>
+    <string name="tab_products">Product</string>
+    <string name="tab_billing">Billing</string>
+    <string name="tab_sales">Sales</string>
+
+    <!-- Home Dashboard -->
+    <string name="greeting_morning">Good Morning 👋</string>
+    <string name="greeting_afternoon">Good Afternoon 👋</string>
+    <string name="greeting_evening">Good Evening 👋</string>
+    <string name="greeting_night">Good Night 👋</string>
+    <string name="metric_todays_sales">Today\'s Sales</string>
+    <string name="metric_bills">Bills</string>
+    <string name="metric_items_in_stock">Items in Stock</string>
+    <string name="metric_low_stock">Low Stock</string>
+    <string name="btn_new_sale">New Sale / Billing</string>
+    <string name="filter_today">Today</string>
+
+    <!-- Quick Actions -->
+    <string name="action_quick_billing">Quick Billing</string>
+    <string name="action_products">Products</string>
+    <string name="action_inventory">Inventory</string>
+    <string name="action_sales_history">Sales History</string>
+    <string name="action_low_stock">Low Stock Alerts</string>
+    <string name="action_backup_data">Backup Data</string>
+
+    <!-- Billing Screen -->
+    <string name="title_billing">New Billing &amp; Sale</string>
+    <string name="subtitle_billing">Auto Price Calculation &amp; BT Printer</string>
+    <string name="placeholder_search_product">Search product name or scan barcode&#8230;</string>
+    <string name="current_bill">Current Bill</string>
+    <string name="clear_cart">Clear Cart</string>
+    <string name="grand_total">Grand Total</string>
+    <string name="btn_generate_print_bill">Generate &amp; Print Bill</string>
+    <string name="customer_details_payment">Customer Details &amp; Payment Mode</string>
+    <string name="customer_name">Customer Name</string>
+    <string name="customer_phone">Phone Number</string>
+    <string name="payment_label">Payment:</string>
+    <string name="out_of_stock">Out of Stock</string>
+    <string name="btn_add">+ Add</string>
+    <string name="btn_weight">+ Weight</string>
+    <string name="btn_remove">Remove</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="btn_delete">Delete</string>
+    <string name="btn_close">Close</string>
+    <string name="btn_save">Save</string>
+
+    <!-- Weight Selection Dialog -->
+    <string name="weight_dialog_title">Select Weight / Quantity</string>
+    <string name="rate_label">Rate:</string>
+    <string name="available_stock_label">Available Stock:</string>
+    <string name="quick_weight_selection">Quick Weight Selection:</string>
+    <string name="custom_quantity_input">Custom Quantity Input:</string>
+    <string name="calculated_weight_qty">Calculated Weight/Qty:</string>
+    <string name="total_price_label">Total Price:</string>
+    <string name="exceeds_available_stock">Exceeds available stock</string>
+    <string name="btn_add_to_bill">Add to Bill</string>
+
+    <!-- Product & Inventory Screens -->
+    <string name="title_products">Products &amp; Catalog</string>
+    <string name="subtitle_products">Analyze pricing, margin &amp; stock details</string>
+
+    <!-- Low Stock Alerts -->
+    <string name="title_low_stock">Low Stock &amp; Refill Alerts</string>
+    <string name="subtitle_low_stock_threshold">%1$d items below alert threshold</string>
+    <string name="empty_low_stock_title">All Items Well Stocked!</string>
+    <string name="empty_low_stock_subtitle">No inventory items are below minimum threshold.</string>
+    <string name="label_category">Category: %1$s</string>
+    <string name="label_price_unit">Price: ₹%1$s</string>
+    <string name="badge_low_stock">LOW STOCK</string>
+    <string name="label_current_stock">Current Stock</string>
+    <string name="label_min_alert_threshold">Min Alert Threshold</string>
+    <string name="btn_edit_item">Edit Item</string>
+
+    <!-- Inventory & Products List -->
+    <string name="title_inventory_stock">Inventory Stock</string>
+    <string name="total_stock_value">Total Stock Value</string>
+    <string name="label_items">Items</string>
+    <string name="placeholder_search_inventory">Search by name, category, or barcode&#8230;</string>
+    <string name="empty_inventory_title">No Inventory Items Found</string>
+    <string name="empty_inventory_subtitle">Start by adding your first inventory item with piece-wise or weight-wise pricing.</string>
+    <string name="empty_inventory_filter">No items match your search or filter criteria.</string>
+    <string name="btn_add_item">Add Item</string>
+    <string name="btn_add_product">Add Product</string>
+
+    <!-- Add/Edit Inventory Screen -->
+    <string name="title_add_inventory">Add Inventory Item</string>
+    <string name="title_edit_inventory">Edit Inventory Item</string>
+    <string name="subtitle_inventory_item">Enter product pricing and stock details</string>
+    <string name="label_item_name">Item / Product Name *</string>
+    <string name="label_pricing_type">Pricing Strategy *</string>
+    <string name="pricing_piece">Piece-wise (Per Unit)</string>
+    <string name="pricing_weight">Weight-wise (Per Kg/Liter)</string>
+    <string name="label_unit">Unit of Measure (Pcs, Kg, Ltr)</string>
+    <string name="label_cost_price">Cost Price (Buying Rate) *</string>
+    <string name="label_selling_price">Selling Price (MRP / Sale Rate) *</string>
+    <string name="label_initial_stock">Initial Stock Quantity *</string>
+    <string name="label_min_stock_alert">Min Stock Alert Threshold</string>
+    <string name="label_barcode">Barcode / SKU (Optional)</string>
+    <string name="btn_save_item">Save Item</string>
+    <string name="btn_update_item">Update Item</string>
+
+    <!-- Bill History Screen -->
+    <string name="title_bill_history">Bill History &amp; Sales</string>
+    <string name="subtitle_bill_history">View and re-print receipts</string>
+    <string name="metric_total_revenue">Total Revenue</string>
+    <string name="metric_avg_bill">Avg Bill Value</string>
+    <string name="placeholder_search_bills">Search by bill no, customer name or phone&#8230;</string>
+    <string name="empty_bills_title">No Sales Bills Found</string>
+    <string name="empty_bills_subtitle">Completed bills will appear here with instant reprint and detailed breakdown.</string>
+
+    <!-- Backup & Restore -->
+    <string name="title_backup_restore">Data Backup &amp; Restore</string>
+    <string name="subtitle_backup_restore">Export your database or restore from JSON file</string>
+    <string name="btn_export_backup">Export Backup</string>
+    <string name="btn_import_backup">Import Backup</string>
+
+    <!-- Delete Confirmation Dialogs -->
+    <string name="dialog_delete_title">Delete Confirmation</string>
+    <string name="dialog_delete_product_msg">Are you sure you want to delete \'%1$s\'? This action cannot be undone.</string>
+    <string name="dialog_delete_inventory_msg">Are you sure you want to delete \'%1$s\' from inventory? This action cannot be undone.</string>
+    <string name="dialog_delete_bill_msg">Are you sure you want to delete Bill \'%1$s\'? This action cannot be undone.</string>
+    <string name="dialog_clear_cart_title">Clear Cart</string>
+    <string name="dialog_clear_cart_msg">Are you sure you want to clear all items from the current bill?</string>
+    <string name="dialog_remove_item_title">Remove Item</string>
+    <string name="dialog_remove_item_msg">Are you sure you want to remove \'%1$s\' from the bill?</string>
+
+    <!-- Thermal Printer -->
+    <string name="printer_dialog_title">Thermal Printer Connection</string>
+    <string name="printer_connected">Connected Printer</string>
+    <string name="printer_paired_devices">Paired Printers</string>
+    <string name="btn_connect">Connect</string>
+    <string name="btn_disconnect">Disconnect</string>
+    <string name="btn_refresh">Refresh</string>
+    <string name="btn_print_receipt">Print Receipt</string>
+
+    <!-- Receipt -->
+    <string name="receipt_title">Bill Generated</string>
+    <string name="receipt_header_tax">RECEIPT / TAX INVOICE</string>
+    <string name="receipt_subtotal">Subtotal:</string>
+    <string name="receipt_discount">Discount:</string>
+    <string name="receipt_tax">Tax:</string>
+    <string name="receipt_total">TOTAL:</string>
+    <string name="receipt_paid_via">Paid via:</string>
+    <string name="receipt_footer_thankyou">Thank You! Visit Again</string>
+    <string name="receipt_powered_by">Powered by BillNest POS</string>
 </resources>

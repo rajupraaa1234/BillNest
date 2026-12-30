@@ -27,8 +27,9 @@ android {
 
     signingConfigs {
         create("release") {
-            val keystorePath = System.getenv("KEYSTORE_FILE")
-                ?: "release.jks"
+            val keystorePath =
+                System.getenv("KEYSTORE_FILE")
+                    ?: "release.jks"
 
             storeFile = file(keystorePath)
             storePassword = System.getenv("KEYSTORE_PASSWORD")

@@ -5,5 +5,5 @@ data class HomeUiState(
     val todaysBillsCount: Int = 0,
     val totalItemsInStock: Int = 0,
     val lowStockCount: Int = 0,
-    val isLoading: Boolean = false
+    val isLoading: Boolean = false,
 )

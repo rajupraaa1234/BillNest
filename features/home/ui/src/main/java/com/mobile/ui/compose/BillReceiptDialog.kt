@@ -60,9 +60,11 @@ private fun formatReceiptQuantity(cartItem: CartItem): String {
     } else if (qty % 1.0 == 0.0) {
         "${qty.toInt()} $unitStr"
     } else {
-        val formattedNumber = String.format(Locale.US, "%.3f", qty)
-            .replace(Regex("0+$"), "")
-            .replace(Regex("\\.$"), "")
+        val formattedNumber =
+            String
+                .format(Locale.US, "%.3f", qty)
+                .replace(Regex("0+$"), "")
+                .replace(Regex("\\.$"), "")
         "$formattedNumber $unitStr"
     }
 }
@@ -74,7 +76,7 @@ fun BillReceiptDialog(
     upiId: String = stringResource(R.string.upId),
     onPrintClick: () -> Unit,
     onSaveWithoutPrint: () -> Unit = {},
-    onDismiss: () -> Unit
+    onDismiss: () -> Unit,
 ) {
     val dateFormat = remember { SimpleDateFormat("dd MMM yyyy, hh:mm a", Locale.getDefault()) }
     val formattedDate = remember(bill.createdAt) { dateFormat.format(Date(bill.createdAt)) }
@@ -83,38 +85,41 @@ fun BillReceiptDialog(
         Surface(
             shape = RoundedCornerShape(20.dp),
             color = Color.White,
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(vertical = 16.dp)
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .padding(vertical = 16.dp),
         ) {
             Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(20.dp),
-                verticalArrangement = Arrangement.spacedBy(14.dp)
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .padding(20.dp),
+                verticalArrangement = Arrangement.spacedBy(14.dp),
             ) {
                 // Header Banner
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
                     ) {
                         Box(
-                            modifier = Modifier
-                                .size(40.dp)
-                                .clip(CircleShape)
-                                .background(Color(0xFFE8F5E9)),
-                            contentAlignment = Alignment.Center
+                            modifier =
+                                Modifier
+                                    .size(40.dp)
+                                    .clip(CircleShape)
+                                    .background(Color(0xFFE8F5E9)),
+                            contentAlignment = Alignment.Center,
                         ) {
                             Icon(
                                 imageVector = Icons.Default.CheckCircle,
                                 contentDescription = null,
                                 tint = Color(0xFF2E7D32),
-                                modifier = Modifier.size(24.dp)
+                                modifier = Modifier.size(24.dp),
                             )
                         }
 
@@ -123,12 +128,12 @@ fun BillReceiptDialog(
                                 text = "Bill Generated",
                                 fontSize = 16.sp,
                                 fontWeight = FontWeight.Bold,
-                                color = Color(0xFF1C1B1F)
+                                color = Color(0xFF1C1B1F),
                             )
                             Text(
                                 text = bill.billNumber,
                                 fontSize = 12.sp,
-                                color = Color.Gray
+                                color = Color.Gray,
                             )
                         }
                     }
@@ -140,20 +145,22 @@ fun BillReceiptDialog(
 
                 // Thermal Paper Receipt Simulation Box
                 Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .weight(1f, fill = false)
-                        .clip(RoundedCornerShape(12.dp))
-                        .background(Color(0xFFFFFDE7))
-                        .border(1.dp, Color(0xFFFFE082), RoundedCornerShape(12.dp))
-                        .padding(12.dp)
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .weight(1f, fill = false)
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(Color(0xFFFFFDE7))
+                            .border(1.dp, Color(0xFFFFE082), RoundedCornerShape(12.dp))
+                            .padding(12.dp),
                 ) {
                     Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .verticalScroll(rememberScrollState()),
+                        modifier =
+                            Modifier
+                                .fillMaxWidth()
+                                .verticalScroll(rememberScrollState()),
                         horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                        verticalArrangement = Arrangement.spacedBy(6.dp),
                     ) {
                         // Shop Name
                         Text(
@@ -162,7 +169,7 @@ fun BillReceiptDialog(
                             fontWeight = FontWeight.Bold,
                             color = Color.Black,
                             fontFamily = FontFamily.Monospace,
-                            textAlign = TextAlign.Center
+                            textAlign = TextAlign.Center,
                         )
 
                         Text(
@@ -170,39 +177,39 @@ fun BillReceiptDialog(
                             fontSize = 10.sp,
                             fontWeight = FontWeight.Bold,
                             color = Color.DarkGray,
-                            fontFamily = FontFamily.Monospace
+                            fontFamily = FontFamily.Monospace,
                         )
 
                         Text(
                             text = "--------------------------------",
                             fontSize = 12.sp,
                             color = Color.Gray,
-                            fontFamily = FontFamily.Monospace
+                            fontFamily = FontFamily.Monospace,
                         )
 
                         // Meta details
                         Column(
                             modifier = Modifier.fillMaxWidth(),
-                            verticalArrangement = Arrangement.spacedBy(2.dp)
+                            verticalArrangement = Arrangement.spacedBy(2.dp),
                         ) {
                             Text(
                                 text = "Bill No : ${bill.billNumber}",
                                 fontSize = 11.sp,
                                 fontFamily = FontFamily.Monospace,
-                                color = Color.Black
+                                color = Color.Black,
                             )
                             Text(
                                 text = "Date    : $formattedDate",
                                 fontSize = 11.sp,
                                 fontFamily = FontFamily.Monospace,
-                                color = Color.Black
+                                color = Color.Black,
                             )
                             if (bill.customerName.isNotBlank() && bill.customerName != "Walk-in Customer") {
                                 Text(
                                     text = "Cust    : ${bill.customerName}",
                                     fontSize = 11.sp,
                                     fontFamily = FontFamily.Monospace,
-                                    color = Color.Black
+                                    color = Color.Black,
                                 )
                             }
                         }
@@ -211,20 +218,20 @@ fun BillReceiptDialog(
                             text = "--------------------------------",
                             fontSize = 12.sp,
                             color = Color.Gray,
-                            fontFamily = FontFamily.Monospace
+                            fontFamily = FontFamily.Monospace,
                         )
 
                         // Items Table Header
                         Row(
                             modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween
+                            horizontalArrangement = Arrangement.SpaceBetween,
                         ) {
                             Text(
                                 text = "ITEM",
                                 fontSize = 11.sp,
                                 fontWeight = FontWeight.Bold,
                                 fontFamily = FontFamily.Monospace,
-                                modifier = Modifier.weight(1.3f)
+                                modifier = Modifier.weight(1.3f),
                             )
                             Text(
                                 text = "QTY",
@@ -232,7 +239,7 @@ fun BillReceiptDialog(
                                 fontWeight = FontWeight.Bold,
                                 fontFamily = FontFamily.Monospace,
                                 modifier = Modifier.weight(0.9f),
-                                textAlign = TextAlign.Center
+                                textAlign = TextAlign.Center,
                             )
                             Text(
                                 text = "RATE",
@@ -240,7 +247,7 @@ fun BillReceiptDialog(
                                 fontWeight = FontWeight.Bold,
                                 fontFamily = FontFamily.Monospace,
                                 modifier = Modifier.weight(0.8f),
-                                textAlign = TextAlign.End
+                                textAlign = TextAlign.End,
                             )
                             Text(
                                 text = "AMT",
@@ -248,7 +255,7 @@ fun BillReceiptDialog(
                                 fontWeight = FontWeight.Bold,
                                 fontFamily = FontFamily.Monospace,
                                 modifier = Modifier.weight(0.9f),
-                                textAlign = TextAlign.End
+                                textAlign = TextAlign.End,
                             )
                         }
 
@@ -256,7 +263,7 @@ fun BillReceiptDialog(
                             text = "--------------------------------",
                             fontSize = 12.sp,
                             color = Color.Gray,
-                            fontFamily = FontFamily.Monospace
+                            fontFamily = FontFamily.Monospace,
                         )
 
                         // Item Rows
@@ -264,14 +271,14 @@ fun BillReceiptDialog(
                             val qtyDisplay = formatReceiptQuantity(cartItem)
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.SpaceBetween
+                                horizontalArrangement = Arrangement.SpaceBetween,
                             ) {
                                 Text(
                                     text = cartItem.product.name,
                                     fontSize = 11.sp,
                                     fontFamily = FontFamily.Monospace,
                                     modifier = Modifier.weight(1.3f),
-                                    color = Color.Black
+                                    color = Color.Black,
                                 )
                                 Text(
                                     text = qtyDisplay,
@@ -279,7 +286,7 @@ fun BillReceiptDialog(
                                     fontFamily = FontFamily.Monospace,
                                     modifier = Modifier.weight(0.9f),
                                     textAlign = TextAlign.Center,
-                                    color = Color.Black
+                                    color = Color.Black,
                                 )
                                 Text(
                                     text = String.format(Locale.getDefault(), "%.1f", cartItem.product.sellingPrice),
@@ -287,7 +294,7 @@ fun BillReceiptDialog(
                                     fontFamily = FontFamily.Monospace,
                                     modifier = Modifier.weight(0.8f),
                                     textAlign = TextAlign.End,
-                                    color = Color.Black
+                                    color = Color.Black,
                                 )
                                 Text(
                                     text = String.format(Locale.getDefault(), "%.1f", cartItem.itemTotal),
@@ -295,7 +302,7 @@ fun BillReceiptDialog(
                                     fontFamily = FontFamily.Monospace,
                                     modifier = Modifier.weight(0.9f),
                                     textAlign = TextAlign.End,
-                                    color = Color.Black
+                                    color = Color.Black,
                                 )
                             }
                         }
@@ -304,27 +311,27 @@ fun BillReceiptDialog(
                             text = "--------------------------------",
                             fontSize = 12.sp,
                             color = Color.Gray,
-                            fontFamily = FontFamily.Monospace
+                            fontFamily = FontFamily.Monospace,
                         )
 
                         // Totals
                         Column(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalAlignment = Alignment.End,
-                            verticalArrangement = Arrangement.spacedBy(2.dp)
+                            verticalArrangement = Arrangement.spacedBy(2.dp),
                         ) {
                             Text(
                                 text = "Subtotal: Rs.${String.format(Locale.getDefault(), "%.2f", bill.subtotal)}",
                                 fontSize = 11.sp,
                                 fontFamily = FontFamily.Monospace,
-                                color = Color.DarkGray
+                                color = Color.DarkGray,
                             )
                             if (bill.discount > 0) {
                                 Text(
                                     text = "Discount: -Rs.${String.format(Locale.getDefault(), "%.2f", bill.discount)}",
                                     fontSize = 11.sp,
                                     fontFamily = FontFamily.Monospace,
-                                    color = Color(0xFFC62828)
+                                    color = Color(0xFFC62828),
                                 )
                             }
                             if (bill.tax > 0) {
@@ -332,7 +339,7 @@ fun BillReceiptDialog(
                                     text = "Tax: +Rs.${String.format(Locale.getDefault(), "%.2f", bill.tax)}",
                                     fontSize = 11.sp,
                                     fontFamily = FontFamily.Monospace,
-                                    color = Color.DarkGray
+                                    color = Color.DarkGray,
                                 )
                             }
                             Text(
@@ -340,13 +347,13 @@ fun BillReceiptDialog(
                                 fontSize = 14.sp,
                                 fontWeight = FontWeight.Bold,
                                 fontFamily = FontFamily.Monospace,
-                                color = Color.Black
+                                color = Color.Black,
                             )
                             Text(
                                 text = "Paid via: ${bill.paymentMode}",
                                 fontSize = 10.sp,
                                 fontFamily = FontFamily.Monospace,
-                                color = Color.Gray
+                                color = Color.Gray,
                             )
                         }
 
@@ -354,7 +361,7 @@ fun BillReceiptDialog(
                             text = "--------------------------------",
                             fontSize = 12.sp,
                             color = Color.Gray,
-                            fontFamily = FontFamily.Monospace
+                            fontFamily = FontFamily.Monospace,
                         )
 
                         // UPI Payment QR Code for Customer Scanning
@@ -363,7 +370,7 @@ fun BillReceiptDialog(
                             shopName = shopName,
                             amount = bill.totalAmount,
                             billNumber = bill.billNumber,
-                            modifier = Modifier.padding(vertical = 4.dp)
+                            modifier = Modifier.padding(vertical = 4.dp),
                         )
 
                         Text(
@@ -371,7 +378,7 @@ fun BillReceiptDialog(
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold,
                             fontFamily = FontFamily.Monospace,
-                            color = Color.Black
+                            color = Color.Black,
                         )
                     }
                 }
@@ -379,13 +386,17 @@ fun BillReceiptDialog(
                 // Action Buttons
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     OutlinedButton(
                         onClick = onDismiss,
                         modifier = Modifier.weight(1f),
                         shape = RoundedCornerShape(10.dp),
-                        contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 4.dp, vertical = 8.dp)
+                        contentPadding =
+                            androidx.compose.foundation.layout.PaddingValues(
+                                horizontal = 4.dp,
+                                vertical = 8.dp,
+                            ),
                     ) {
                         Text("Close", fontSize = 12.sp)
                     }
@@ -394,7 +405,11 @@ fun BillReceiptDialog(
                         onClick = onSaveWithoutPrint,
                         modifier = Modifier.weight(1.2f),
                         shape = RoundedCornerShape(10.dp),
-                        contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 4.dp, vertical = 8.dp)
+                        contentPadding =
+                            androidx.compose.foundation.layout.PaddingValues(
+                                horizontal = 4.dp,
+                                vertical = 8.dp,
+                            ),
                     ) {
                         Text("Save Only", fontSize = 12.sp, fontWeight = FontWeight.Bold)
                     }
@@ -404,12 +419,16 @@ fun BillReceiptDialog(
                         modifier = Modifier.weight(1.4f),
                         shape = RoundedCornerShape(10.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF673AB7)),
-                        contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 4.dp, vertical = 8.dp)
+                        contentPadding =
+                            androidx.compose.foundation.layout.PaddingValues(
+                                horizontal = 4.dp,
+                                vertical = 8.dp,
+                            ),
                     ) {
                         Icon(
                             imageVector = Icons.Default.Print,
                             contentDescription = null,
-                            modifier = Modifier.size(16.dp)
+                            modifier = Modifier.size(16.dp),
                         )
                         Spacer(modifier = Modifier.width(4.dp))
                         Text("Print & Save", fontSize = 12.sp, fontWeight = FontWeight.Bold)

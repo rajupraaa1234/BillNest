@@ -7,7 +7,7 @@ data class BillWithItems(
     @Embedded val bill: BillEntity,
     @Relation(
         parentColumn = "id",
-        entityColumn = "billId"
+        entityColumn = "billId",
     )
-    val items: List<BillItemEntity>
+    val items: List<BillItemEntity>,
 )

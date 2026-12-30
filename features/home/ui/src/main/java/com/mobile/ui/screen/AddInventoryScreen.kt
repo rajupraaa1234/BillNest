@@ -63,7 +63,7 @@ import com.mobile.ui.viewmodel.AddInventoryViewModel
 fun AddInventoryScreen(
     viewModel: AddInventoryViewModel,
     onBackClick: () -> Unit,
-    onSaveSuccess: () -> Unit
+    onSaveSuccess: () -> Unit,
 ) {
     val uiState by viewModel.uiState.collectAsState()
 
@@ -79,7 +79,7 @@ fun AddInventoryScreen(
                         text = if (uiState.editingProductId != null) "Edit Inventory Item" else "Add New Inventory",
                         fontSize = 18.sp,
                         fontWeight = FontWeight.Bold,
-                        color = Color(0xFF1C1B1F)
+                        color = Color(0xFF1C1B1F),
                     )
                 },
                 navigationIcon = {
@@ -87,22 +87,23 @@ fun AddInventoryScreen(
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                             contentDescription = "Back",
-                            tint = Color(0xFF1C1B1F)
+                            tint = Color(0xFF1C1B1F),
                         )
                     }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.White)
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.White),
             )
-        }
+        },
     ) { innerPadding ->
         Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(Color(0xFFF8F9FE))
-                .padding(innerPadding)
-                .padding(horizontal = 20.dp)
-                .verticalScroll(rememberScrollState()),
-            verticalArrangement = Arrangement.spacedBy(20.dp)
+            modifier =
+                Modifier
+                    .fillMaxSize()
+                    .background(Color(0xFFF8F9FE))
+                    .padding(innerPadding)
+                    .padding(horizontal = 20.dp)
+                    .verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.spacedBy(20.dp),
         ) {
             Spacer(modifier = Modifier.height(4.dp))
 
@@ -110,7 +111,7 @@ fun AddInventoryScreen(
             Text(
                 text = "Enter stock details to track your items and prices accurately.",
                 fontSize = 13.sp,
-                color = Color.Gray
+                color = Color.Gray,
             )
 
             // 1. Item Name
@@ -123,7 +124,7 @@ fun AddInventoryScreen(
                     Icon(
                         imageVector = Icons.Default.Inventory2,
                         contentDescription = null,
-                        tint = Color(0xFF673AB7)
+                        tint = Color(0xFF673AB7),
                     )
                 },
                 isError = uiState.nameError != null,
@@ -133,11 +134,12 @@ fun AddInventoryScreen(
                     }
                 },
                 singleLine = true,
-                colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = Color(0xFF673AB7),
-                    focusedLabelColor = Color(0xFF673AB7)
-                ),
-                modifier = Modifier.fillMaxWidth()
+                colors =
+                    OutlinedTextFieldDefaults.colors(
+                        focusedBorderColor = Color(0xFF673AB7),
+                        focusedLabelColor = Color(0xFF673AB7),
+                    ),
+                modifier = Modifier.fillMaxWidth(),
             )
 
             // 2. Category Selection
@@ -146,32 +148,32 @@ fun AddInventoryScreen(
                     text = "Category",
                     fontSize = 14.sp,
                     fontWeight = FontWeight.SemiBold,
-                    color = Color(0xFF1C1B1F)
+                    color = Color(0xFF1C1B1F),
                 )
 
                 FlowRow(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     categories.forEach { cat ->
                         val isSelected = uiState.category.equals(cat, ignoreCase = true)
                         Box(
-                            modifier = Modifier
-                                .clip(RoundedCornerShape(20.dp))
-                                .background(if (isSelected) Color(0xFF673AB7) else Color.White)
-                                .border(
-                                    1.dp,
-                                    if (isSelected) Color(0xFF673AB7) else Color.LightGray.copy(alpha = 0.5f),
-                                    RoundedCornerShape(20.dp)
-                                )
-                                .clickable { viewModel.onCategoryChanged(cat) }
-                                .padding(horizontal = 14.dp, vertical = 8.dp)
+                            modifier =
+                                Modifier
+                                    .clip(RoundedCornerShape(20.dp))
+                                    .background(if (isSelected) Color(0xFF673AB7) else Color.White)
+                                    .border(
+                                        1.dp,
+                                        if (isSelected) Color(0xFF673AB7) else Color.LightGray.copy(alpha = 0.5f),
+                                        RoundedCornerShape(20.dp),
+                                    ).clickable { viewModel.onCategoryChanged(cat) }
+                                    .padding(horizontal = 14.dp, vertical = 8.dp),
                         ) {
                             Text(
                                 text = cat,
                                 fontSize = 12.sp,
                                 fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
-                                color = if (isSelected) Color.White else Color.DarkGray
+                                color = if (isSelected) Color.White else Color.DarkGray,
                             )
                         }
                     }
@@ -184,12 +186,12 @@ fun AddInventoryScreen(
                     text = "Pricing & Stock Type *",
                     fontSize = 14.sp,
                     fontWeight = FontWeight.SemiBold,
-                    color = Color(0xFF1C1B1F)
+                    color = Color(0xFF1C1B1F),
                 )
 
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
                     PricingOptionCard(
                         title = "Piece-wise",
@@ -197,7 +199,7 @@ fun AddInventoryScreen(
                         icon = Icons.Default.Widgets,
                         isSelected = uiState.pricingType == PricingType.PIECE,
                         modifier = Modifier.weight(1f),
-                        onClick = { viewModel.onPricingTypeChanged(PricingType.PIECE) }
+                        onClick = { viewModel.onPricingTypeChanged(PricingType.PIECE) },
                     )
 
                     PricingOptionCard(
@@ -206,7 +208,7 @@ fun AddInventoryScreen(
                         icon = Icons.Default.Scale,
                         isSelected = uiState.pricingType == PricingType.WEIGHT,
                         modifier = Modifier.weight(1f),
-                        onClick = { viewModel.onPricingTypeChanged(PricingType.WEIGHT) }
+                        onClick = { viewModel.onPricingTypeChanged(PricingType.WEIGHT) },
                     )
                 }
             }
@@ -214,39 +216,46 @@ fun AddInventoryScreen(
             // 4. Unit Selection
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(
-                    text = if (uiState.pricingType == PricingType.PIECE) "Unit Type (Piece)" else "Unit Type (Weight / Vol)",
+                    text =
+                        if (uiState.pricingType ==
+                            PricingType.PIECE
+                        ) {
+                            "Unit Type (Piece)"
+                        } else {
+                            "Unit Type (Weight / Vol)"
+                        },
                     fontSize = 14.sp,
                     fontWeight = FontWeight.SemiBold,
-                    color = Color(0xFF1C1B1F)
+                    color = Color(0xFF1C1B1F),
                 )
 
                 val availableUnits = if (uiState.pricingType == PricingType.PIECE) pieceUnits else weightUnits
 
                 Row(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth(),
                 ) {
                     availableUnits.forEach { unit ->
                         val isSelected = uiState.unit.equals(unit, ignoreCase = true)
                         Box(
-                            modifier = Modifier
-                                .weight(1f)
-                                .clip(RoundedCornerShape(10.dp))
-                                .background(if (isSelected) Color(0xFFEDE7F6) else Color.White)
-                                .border(
-                                    1.5.dp,
-                                    if (isSelected) Color(0xFF673AB7) else Color.LightGray.copy(alpha = 0.4f),
-                                    RoundedCornerShape(10.dp)
-                                )
-                                .clickable { viewModel.onUnitChanged(unit) }
-                                .padding(vertical = 10.dp),
-                            contentAlignment = Alignment.Center
+                            modifier =
+                                Modifier
+                                    .weight(1f)
+                                    .clip(RoundedCornerShape(10.dp))
+                                    .background(if (isSelected) Color(0xFFEDE7F6) else Color.White)
+                                    .border(
+                                        1.5.dp,
+                                        if (isSelected) Color(0xFF673AB7) else Color.LightGray.copy(alpha = 0.4f),
+                                        RoundedCornerShape(10.dp),
+                                    ).clickable { viewModel.onUnitChanged(unit) }
+                                    .padding(vertical = 10.dp),
+                            contentAlignment = Alignment.Center,
                         ) {
                             Text(
                                 text = unit,
                                 fontSize = 13.sp,
                                 fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-                                color = if (isSelected) Color(0xFF673AB7) else Color.DarkGray
+                                color = if (isSelected) Color(0xFF673AB7) else Color.DarkGray,
                             )
                         }
                     }
@@ -256,7 +265,7 @@ fun AddInventoryScreen(
             // 5. Cost Price & Selling Price Row
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 // Cost Price
                 OutlinedTextField(
@@ -269,7 +278,7 @@ fun AddInventoryScreen(
                             text = "₹",
                             fontWeight = FontWeight.Bold,
                             color = Color(0xFF673AB7),
-                            fontSize = 16.sp
+                            fontSize = 16.sp,
                         )
                     },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
@@ -280,11 +289,12 @@ fun AddInventoryScreen(
                         }
                     },
                     singleLine = true,
-                    colors = OutlinedTextFieldDefaults.colors(
-                        focusedBorderColor = Color(0xFF673AB7),
-                        focusedLabelColor = Color(0xFF673AB7)
-                    ),
-                    modifier = Modifier.weight(1f)
+                    colors =
+                        OutlinedTextFieldDefaults.colors(
+                            focusedBorderColor = Color(0xFF673AB7),
+                            focusedLabelColor = Color(0xFF673AB7),
+                        ),
+                    modifier = Modifier.weight(1f),
                 )
 
                 // Selling Price
@@ -297,7 +307,7 @@ fun AddInventoryScreen(
                         Icon(
                             imageVector = Icons.Default.Sell,
                             contentDescription = null,
-                            tint = Color(0xFF673AB7)
+                            tint = Color(0xFF673AB7),
                         )
                     },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
@@ -308,11 +318,12 @@ fun AddInventoryScreen(
                         }
                     },
                     singleLine = true,
-                    colors = OutlinedTextFieldDefaults.colors(
-                        focusedBorderColor = Color(0xFF673AB7),
-                        focusedLabelColor = Color(0xFF673AB7)
-                    ),
-                    modifier = Modifier.weight(1f)
+                    colors =
+                        OutlinedTextFieldDefaults.colors(
+                            focusedBorderColor = Color(0xFF673AB7),
+                            focusedLabelColor = Color(0xFF673AB7),
+                        ),
+                    modifier = Modifier.weight(1f),
                 )
             }
 
@@ -326,27 +337,32 @@ fun AddInventoryScreen(
                 Card(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(12.dp),
-                    colors = CardDefaults.cardColors(containerColor = bgColor)
+                    colors = CardDefaults.cardColors(containerColor = bgColor),
                 ) {
                     Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(14.dp),
+                        modifier =
+                            Modifier
+                                .fillMaxWidth()
+                                .padding(14.dp),
                         horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
+                        verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Column {
                             Text(
                                 text = if (isProfit) "Estimated Profit Margin" else "Loss Warning",
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.SemiBold,
-                                color = accentColor
+                                color = accentColor,
                             )
                             Text(
-                                text = "₹${String.format(java.util.Locale.getDefault(), "%.2f", profit)} per ${uiState.unit}",
+                                text = "₹${String.format(
+                                    java.util.Locale.getDefault(),
+                                    "%.2f",
+                                    profit,
+                                )} per ${uiState.unit}",
                                 fontSize = 15.sp,
                                 fontWeight = FontWeight.Bold,
-                                color = accentColor
+                                color = accentColor,
                             )
                         }
                         margin?.let {
@@ -355,9 +371,10 @@ fun AddInventoryScreen(
                                 fontSize = 14.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = accentColor,
-                                modifier = Modifier
-                                    .background(Color.White, RoundedCornerShape(8.dp))
-                                    .padding(horizontal = 10.dp, vertical = 4.dp)
+                                modifier =
+                                    Modifier
+                                        .background(Color.White, RoundedCornerShape(8.dp))
+                                        .padding(horizontal = 10.dp, vertical = 4.dp),
                             )
                         }
                     }
@@ -374,7 +391,7 @@ fun AddInventoryScreen(
                     Icon(
                         imageVector = Icons.Default.Numbers,
                         contentDescription = null,
-                        tint = Color(0xFF673AB7)
+                        tint = Color(0xFF673AB7),
                     )
                 },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
@@ -385,11 +402,12 @@ fun AddInventoryScreen(
                     }
                 },
                 singleLine = true,
-                colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = Color(0xFF673AB7),
-                    focusedLabelColor = Color(0xFF673AB7)
-                ),
-                modifier = Modifier.fillMaxWidth()
+                colors =
+                    OutlinedTextFieldDefaults.colors(
+                        focusedBorderColor = Color(0xFF673AB7),
+                        focusedLabelColor = Color(0xFF673AB7),
+                    ),
+                modifier = Modifier.fillMaxWidth(),
             )
 
             // 6b. Min Stock Alert Threshold
@@ -403,16 +421,17 @@ fun AddInventoryScreen(
                     Icon(
                         imageVector = Icons.Default.Numbers,
                         contentDescription = null,
-                        tint = Color(0xFFE65100)
+                        tint = Color(0xFFE65100),
                     )
                 },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                 singleLine = true,
-                colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = Color(0xFFE65100),
-                    focusedLabelColor = Color(0xFFE65100)
-                ),
-                modifier = Modifier.fillMaxWidth()
+                colors =
+                    OutlinedTextFieldDefaults.colors(
+                        focusedBorderColor = Color(0xFFE65100),
+                        focusedLabelColor = Color(0xFFE65100),
+                    ),
+                modifier = Modifier.fillMaxWidth(),
             )
 
             // 7. Barcode / SKU (Optional)
@@ -425,15 +444,16 @@ fun AddInventoryScreen(
                     Icon(
                         imageVector = Icons.Default.QrCode,
                         contentDescription = null,
-                        tint = Color.Gray
+                        tint = Color.Gray,
                     )
                 },
                 singleLine = true,
-                colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = Color(0xFF673AB7),
-                    focusedLabelColor = Color(0xFF673AB7)
-                ),
-                modifier = Modifier.fillMaxWidth()
+                colors =
+                    OutlinedTextFieldDefaults.colors(
+                        focusedBorderColor = Color(0xFF673AB7),
+                        focusedLabelColor = Color(0xFF673AB7),
+                    ),
+                modifier = Modifier.fillMaxWidth(),
             )
 
             // Error message banner if any
@@ -443,7 +463,7 @@ fun AddInventoryScreen(
                     color = MaterialTheme.colorScheme.error,
                     fontSize = 13.sp,
                     fontWeight = FontWeight.SemiBold,
-                    modifier = Modifier.padding(vertical = 4.dp)
+                    modifier = Modifier.padding(vertical = 4.dp),
                 )
             }
 
@@ -453,30 +473,31 @@ fun AddInventoryScreen(
                     viewModel.saveInventoryItem(onSuccess = onSaveSuccess)
                 },
                 enabled = !uiState.isLoading,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(52.dp),
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .height(52.dp),
                 shape = RoundedCornerShape(26.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF673AB7))
+                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF673AB7)),
             ) {
                 if (uiState.isLoading) {
                     CircularProgressIndicator(
                         modifier = Modifier.size(24.dp),
                         color = Color.White,
-                        strokeWidth = 2.dp
+                        strokeWidth = 2.dp,
                     )
                 } else {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(
                             imageVector = Icons.Default.Check,
                             contentDescription = null,
-                            modifier = Modifier.size(20.dp)
+                            modifier = Modifier.size(20.dp),
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
                             text = "Save Inventory Item",
                             fontSize = 16.sp,
-                            fontWeight = FontWeight.Bold
+                            fontWeight = FontWeight.Bold,
                         )
                     }
                 }
@@ -494,44 +515,46 @@ private fun PricingOptionCard(
     icon: androidx.compose.ui.graphics.vector.ImageVector,
     isSelected: Boolean,
     modifier: Modifier = Modifier,
-    onClick: () -> Unit
+    onClick: () -> Unit,
 ) {
     val borderColor = if (isSelected) Color(0xFF673AB7) else Color.LightGray.copy(alpha = 0.4f)
     val backgroundColor = if (isSelected) Color(0xFFEDE7F6) else Color.White
 
     Box(
-        modifier = modifier
-            .clip(RoundedCornerShape(12.dp))
-            .background(backgroundColor)
-            .border(1.5.dp, borderColor, RoundedCornerShape(12.dp))
-            .clickable(onClick = onClick)
-            .padding(12.dp)
+        modifier =
+            modifier
+                .clip(RoundedCornerShape(12.dp))
+                .background(backgroundColor)
+                .border(1.5.dp, borderColor, RoundedCornerShape(12.dp))
+                .clickable(onClick = onClick)
+                .padding(12.dp),
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Row(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
             ) {
                 Icon(
                     imageVector = icon,
                     contentDescription = title,
                     tint = if (isSelected) Color(0xFF673AB7) else Color.Gray,
-                    modifier = Modifier.size(22.dp)
+                    modifier = Modifier.size(22.dp),
                 )
                 if (isSelected) {
                     Box(
-                        modifier = Modifier
-                            .size(16.dp)
-                            .clip(RoundedCornerShape(8.dp))
-                            .background(Color(0xFF673AB7)),
-                        contentAlignment = Alignment.Center
+                        modifier =
+                            Modifier
+                                .size(16.dp)
+                                .clip(RoundedCornerShape(8.dp))
+                                .background(Color(0xFF673AB7)),
+                        contentAlignment = Alignment.Center,
                     ) {
                         Icon(
                             imageVector = Icons.Default.Check,
                             contentDescription = null,
                             tint = Color.White,
-                            modifier = Modifier.size(12.dp)
+                            modifier = Modifier.size(12.dp),
                         )
                     }
                 }
@@ -540,13 +563,13 @@ private fun PricingOptionCard(
                 text = title,
                 fontSize = 13.sp,
                 fontWeight = FontWeight.Bold,
-                color = if (isSelected) Color(0xFF673AB7) else Color(0xFF1C1B1F)
+                color = if (isSelected) Color(0xFF673AB7) else Color(0xFF1C1B1F),
             )
             Text(
                 text = subtitle,
                 fontSize = 10.sp,
                 color = Color.Gray,
-                lineHeight = 12.sp
+                lineHeight = 12.sp,
             )
         }
     }

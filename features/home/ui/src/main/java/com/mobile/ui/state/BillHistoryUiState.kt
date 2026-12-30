@@ -9,5 +9,5 @@ data class BillHistoryUiState(
     val selectedBill: Bill? = null,
     val isLoading: Boolean = false,
     val totalRevenue: Double = 0.0,
-    val totalBillsCount: Int = 0
+    val totalBillsCount: Int = 0,
 )

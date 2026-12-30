@@ -11,5 +11,5 @@ data class Bill(
     val tax: Double,
     val totalAmount: Double,
     val createdAt: Long = System.currentTimeMillis(),
-    val items: List<CartItem>
+    val items: List<CartItem>,
 )

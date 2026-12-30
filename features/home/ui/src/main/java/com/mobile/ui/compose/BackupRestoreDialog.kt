@@ -52,94 +52,113 @@ import java.util.Locale
 @Composable
 fun BackupRestoreDialog(
     onDismiss: () -> Unit,
-    onImportSuccess: () -> Unit = {}
+    onImportSuccess: () -> Unit = {},
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
 
-    val backupRepository = remember(context) {
-        try {
-            dagger.hilt.android.EntryPointAccessors.fromApplication(
-                context.applicationContext,
-                DataBackupEntryPoint::class.java
-            ).dataBackupRepository()
-        } catch (_: Exception) {
-            null
+    val backupRepository =
+        remember(context) {
+            try {
+                dagger.hilt.android.EntryPointAccessors
+                    .fromApplication(
+                        context.applicationContext,
+                        DataBackupEntryPoint::class.java,
+                    ).dataBackupRepository()
+            } catch (_: Exception) {
+                null
+            }
         }
-    }
 
-    val exportLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.CreateDocument("application/json")
-    ) { uri: Uri? ->
-        uri?.let { destUri ->
-            if (backupRepository != null) {
-                scope.launch {
-                    val res = backupRepository.exportDataToJson(context, destUri)
-                    res.onSuccess { summary ->
-                        Toast.makeText(context, "Backup exported! ${summary.productsCount} products & ${summary.billsCount} bills saved.", Toast.LENGTH_LONG).show()
-                        onDismiss()
-                    }.onFailure { err ->
-                        Toast.makeText(context, "Export failed: ${err.localizedMessage}", Toast.LENGTH_LONG).show()
+    val exportLauncher =
+        rememberLauncherForActivityResult(
+            contract = ActivityResultContracts.CreateDocument("application/json"),
+        ) { uri: Uri? ->
+            uri?.let { destUri ->
+                if (backupRepository != null) {
+                    scope.launch {
+                        val res = backupRepository.exportDataToJson(context, destUri)
+                        res
+                            .onSuccess { summary ->
+                                Toast
+                                    .makeText(
+                                        context,
+                                        "Backup exported! ${summary.productsCount} products & ${summary.billsCount} bills saved.",
+                                        Toast.LENGTH_LONG,
+                                    ).show()
+                                onDismiss()
+                            }.onFailure { err ->
+                                Toast.makeText(context, "Export failed: ${err.localizedMessage}", Toast.LENGTH_LONG).show()
+                            }
                     }
                 }
             }
         }
-    }
 
-    val importLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.OpenDocument()
-    ) { uri: Uri? ->
-        uri?.let { srcUri ->
-            if (backupRepository != null) {
-                scope.launch {
-                    val res = backupRepository.importDataFromJson(context, srcUri)
-                    res.onSuccess { summary ->
-                        Toast.makeText(context, "Data imported! Restored ${summary.productsCount} products & ${summary.billsCount} bills for ${summary.shopName}.", Toast.LENGTH_LONG).show()
-                        onImportSuccess()
-                        onDismiss()
-                    }.onFailure { err ->
-                        Toast.makeText(context, "Import failed: ${err.localizedMessage}", Toast.LENGTH_LONG).show()
+    val importLauncher =
+        rememberLauncherForActivityResult(
+            contract = ActivityResultContracts.OpenDocument(),
+        ) { uri: Uri? ->
+            uri?.let { srcUri ->
+                if (backupRepository != null) {
+                    scope.launch {
+                        val res = backupRepository.importDataFromJson(context, srcUri)
+                        res
+                            .onSuccess { summary ->
+                                Toast
+                                    .makeText(
+                                        context,
+                                        "Data imported! Restored ${summary.productsCount} products & ${summary.billsCount} bills for ${summary.shopName}.",
+                                        Toast.LENGTH_LONG,
+                                    ).show()
+                                onImportSuccess()
+                                onDismiss()
+                            }.onFailure { err ->
+                                Toast.makeText(context, "Import failed: ${err.localizedMessage}", Toast.LENGTH_LONG).show()
+                            }
                     }
                 }
             }
         }
-    }
 
     Dialog(onDismissRequest = onDismiss) {
         Surface(
             shape = RoundedCornerShape(20.dp),
             color = Color.White,
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(8.dp)
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .padding(8.dp),
         ) {
             Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(20.dp),
-                verticalArrangement = Arrangement.spacedBy(16.dp)
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .padding(20.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
                 // Header
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
                     ) {
                         Box(
-                            modifier = Modifier
-                                .size(40.dp)
-                                .clip(CircleShape)
-                                .background(Color(0xFFEDE7F6)),
-                            contentAlignment = Alignment.Center
+                            modifier =
+                                Modifier
+                                    .size(40.dp)
+                                    .clip(CircleShape)
+                                    .background(Color(0xFFEDE7F6)),
+                            contentAlignment = Alignment.Center,
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Save,
                                 contentDescription = null,
-                                tint = Color(0xFF673AB7)
+                                tint = Color(0xFF673AB7),
                             )
                         }
 
@@ -148,12 +167,12 @@ fun BackupRestoreDialog(
                                 text = "Backup & Restore Data",
                                 fontSize = 16.sp,
                                 fontWeight = FontWeight.Bold,
-                                color = Color(0xFF1C1B1F)
+                                color = Color(0xFF1C1B1F),
                             )
                             Text(
                                 text = "Offline device data migration",
                                 fontSize = 12.sp,
-                                color = Color.Gray
+                                color = Color.Gray,
                             )
                         }
                     }
@@ -169,7 +188,7 @@ fun BackupRestoreDialog(
                     text = "Export your store's inventory, bill history, and shop settings to a JSON file to transfer to another device, or restore data from a previous backup file.",
                     fontSize = 12.sp,
                     color = Color.DarkGray,
-                    lineHeight = 16.sp
+                    lineHeight = 16.sp,
                 )
 
                 // Export Card Action
@@ -177,26 +196,27 @@ fun BackupRestoreDialog(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(12.dp),
                     colors = CardDefaults.cardColors(containerColor = Color(0xFFF8F9FE)),
-                    border = androidx.compose.foundation.BorderStroke(1.dp, Color.LightGray.copy(alpha = 0.4f))
+                    border = androidx.compose.foundation.BorderStroke(1.dp, Color.LightGray.copy(alpha = 0.4f)),
                 ) {
                     Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(14.dp),
+                        modifier =
+                            Modifier
+                                .fillMaxWidth()
+                                .padding(14.dp),
                         horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
+                        verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
                                 text = "📤 Export Data Backup",
                                 fontSize = 13.sp,
                                 fontWeight = FontWeight.Bold,
-                                color = Color(0xFF1C1B1F)
+                                color = Color(0xFF1C1B1F),
                             )
                             Text(
                                 text = "Save backup file to device or share",
                                 fontSize = 11.sp,
-                                color = Color.Gray
+                                color = Color.Gray,
                             )
                         }
 
@@ -206,12 +226,12 @@ fun BackupRestoreDialog(
                                 exportLauncher.launch("BillNest_Backup_$timestamp.json")
                             },
                             shape = RoundedCornerShape(10.dp),
-                            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF673AB7))
+                            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF673AB7)),
                         ) {
                             Icon(
                                 imageVector = Icons.Default.FileUpload,
                                 contentDescription = null,
-                                modifier = Modifier.size(16.dp)
+                                modifier = Modifier.size(16.dp),
                             )
                             Spacer(modifier = Modifier.width(4.dp))
                             Text("Export", fontSize = 12.sp, fontWeight = FontWeight.Bold)
@@ -224,26 +244,27 @@ fun BackupRestoreDialog(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(12.dp),
                     colors = CardDefaults.cardColors(containerColor = Color(0xFFE8F5E9)),
-                    border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFA5D6A7))
+                    border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFA5D6A7)),
                 ) {
                     Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(14.dp),
+                        modifier =
+                            Modifier
+                                .fillMaxWidth()
+                                .padding(14.dp),
                         horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
+                        verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
                                 text = "📥 Import / Restore Data",
                                 fontSize = 13.sp,
                                 fontWeight = FontWeight.Bold,
-                                color = Color(0xFF1B5E20)
+                                color = Color(0xFF1B5E20),
                             )
                             Text(
                                 text = "Restore products & bills from backup file",
                                 fontSize = 11.sp,
-                                color = Color(0xFF2E7D32)
+                                color = Color(0xFF2E7D32),
                             )
                         }
 
@@ -252,12 +273,12 @@ fun BackupRestoreDialog(
                                 importLauncher.launch(arrayOf("application/json", "*/*"))
                             },
                             shape = RoundedCornerShape(10.dp),
-                            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2E7D32))
+                            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2E7D32)),
                         ) {
                             Icon(
                                 imageVector = Icons.Default.FileDownload,
                                 contentDescription = null,
-                                modifier = Modifier.size(16.dp)
+                                modifier = Modifier.size(16.dp),
                             )
                             Spacer(modifier = Modifier.width(4.dp))
                             Text("Import", fontSize = 12.sp, fontWeight = FontWeight.Bold)
@@ -268,7 +289,7 @@ fun BackupRestoreDialog(
                 OutlinedButton(
                     onClick = onDismiss,
                     modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(10.dp)
+                    shape = RoundedCornerShape(10.dp),
                 ) {
                     Text("Close")
                 }

@@ -20,7 +20,7 @@ data class AddInventoryUiState(
     val editingProductId: Int? = null,
     val isLoading: Boolean = false,
     val isSaved: Boolean = false,
-    val errorMessage: String? = null
+    val errorMessage: String? = null,
 ) {
     val profitPerUnit: Double?
         get() {

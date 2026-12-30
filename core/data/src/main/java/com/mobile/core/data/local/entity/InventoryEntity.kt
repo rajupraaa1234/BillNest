@@ -19,19 +19,20 @@ data class InventoryEntity(
     val minStockThreshold: Double = 5.0,
     val barcode: String? = null,
     val description: String? = null,
-    val createdAt: Long = System.currentTimeMillis()
+    val createdAt: Long = System.currentTimeMillis(),
 )
 
-fun InventoryEntity.toDomain(): InventoryItem {
-    return InventoryItem(
+fun InventoryEntity.toDomain(): InventoryItem =
+    InventoryItem(
         id = id,
         name = name,
         category = category,
-        pricingType = try {
-            PricingType.valueOf(pricingType)
-        } catch (_: Exception) {
-            PricingType.PIECE
-        },
+        pricingType =
+            try {
+                PricingType.valueOf(pricingType)
+            } catch (_: Exception) {
+                PricingType.PIECE
+            },
         costPrice = costPrice,
         sellingPrice = sellingPrice,
         quantity = quantity,
@@ -39,12 +40,11 @@ fun InventoryEntity.toDomain(): InventoryItem {
         minStockThreshold = minStockThreshold,
         barcode = barcode,
         description = description,
-        createdAt = createdAt
+        createdAt = createdAt,
     )
-}
 
-fun InventoryItem.toEntity(): InventoryEntity {
-    return InventoryEntity(
+fun InventoryItem.toEntity(): InventoryEntity =
+    InventoryEntity(
         id = id,
         name = name,
         category = category,
@@ -56,6 +56,5 @@ fun InventoryItem.toEntity(): InventoryEntity {
         minStockThreshold = minStockThreshold,
         barcode = barcode,
         description = description,
-        createdAt = createdAt
+        createdAt = createdAt,
     )
-}

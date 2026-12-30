@@ -15,5 +15,5 @@ data class BillEntity(
     val discount: Double,
     val tax: Double,
     val totalAmount: Double,
-    val createdAt: Long = System.currentTimeMillis()
+    val createdAt: Long = System.currentTimeMillis(),
 )

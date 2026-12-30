@@ -18,29 +18,31 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
+@Suppress("FunctionName")
 @Composable
 fun CustomButton(
     onClick: () -> Unit,
-    buttonText: String
+    buttonText: String,
 ) {
     Button(
         onClick = onClick,
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(52.dp),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .height(52.dp),
         shape = RoundedCornerShape(26.dp),
-        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF673AB7))
+        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF673AB7)),
     ) {
         Icon(
             imageVector = Icons.Default.Add,
             contentDescription = null,
-            tint = Color.White
+            tint = Color.White,
         )
         Spacer(modifier = Modifier.width(8.dp))
         Text(
             text = buttonText,
             fontSize = 17.sp,
-            fontWeight = FontWeight.Bold
+            fontWeight = FontWeight.Bold,
         )
     }
 }

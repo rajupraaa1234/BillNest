@@ -33,13 +33,14 @@ fun rememberUriBitmap(uriString: String?): ImageBitmap? {
         if (uriString.isNullOrBlank()) return@remember null
         try {
             val uri = Uri.parse(uriString)
-            val bitmap = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-                val source = ImageDecoder.createSource(context.contentResolver, uri)
-                ImageDecoder.decodeBitmap(source)
-            } else {
-                @Suppress("DEPRECATION")
-                MediaStore.Images.Media.getBitmap(context.contentResolver, uri)
-            }
+            val bitmap =
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                    val source = ImageDecoder.createSource(context.contentResolver, uri)
+                    ImageDecoder.decodeBitmap(source)
+                } else {
+                    @Suppress("DEPRECATION")
+                    MediaStore.Images.Media.getBitmap(context.contentResolver, uri)
+                }
             bitmap.asImageBitmap()
         } catch (e: Exception) {
             e.printStackTrace()
@@ -48,34 +49,36 @@ fun rememberUriBitmap(uriString: String?): ImageBitmap? {
     }
 }
 
+@Suppress("FunctionName")
 @Composable
 fun ShopLogoImage(
     logoUri: String?,
     size: Dp = 100.dp,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     val bitmap = rememberUriBitmap(logoUri)
 
     Box(
-        modifier = modifier
-            .size(size)
-            .clip(CircleShape)
-            .background(MaterialTheme.colorScheme.primaryContainer),
-        contentAlignment = Alignment.Center
+        modifier =
+            modifier
+                .size(size)
+                .clip(CircleShape)
+                .background(MaterialTheme.colorScheme.primaryContainer),
+        contentAlignment = Alignment.Center,
     ) {
         if (bitmap != null) {
             Image(
                 bitmap = bitmap,
                 contentDescription = "Shop Logo",
                 contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxSize()
+                modifier = Modifier.fillMaxSize(),
             )
         } else {
             Icon(
                 imageVector = Icons.Default.ShoppingCart,
                 contentDescription = "Default Shop Icon",
                 modifier = Modifier.size(size * 0.45f),
-                tint = MaterialTheme.colorScheme.onPrimaryContainer
+                tint = MaterialTheme.colorScheme.onPrimaryContainer,
             )
         }
     }

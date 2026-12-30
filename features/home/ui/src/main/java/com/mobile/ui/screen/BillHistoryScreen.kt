@@ -68,7 +68,7 @@ fun BillHistoryScreen(
     onBackClick: () -> Unit,
     onHomeClick: () -> Unit = {},
     onProductsClick: () -> Unit = {},
-    onBillingClick: () -> Unit = {}
+    onBillingClick: () -> Unit = {},
 ) {
     val uiState by viewModel.uiState.collectAsState()
     var billToDelete by remember { mutableStateOf<Bill?>(null) }
@@ -82,12 +82,12 @@ fun BillHistoryScreen(
                             text = "Bill History & Sales",
                             fontSize = 18.sp,
                             fontWeight = FontWeight.Bold,
-                            color = Color(0xFF1C1B1F)
+                            color = Color(0xFF1C1B1F),
                         )
                         Text(
                             text = "View and re-print receipts",
                             fontSize = 11.sp,
-                            color = Color.Gray
+                            color = Color.Gray,
                         )
                     }
                 },
@@ -96,11 +96,11 @@ fun BillHistoryScreen(
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                             contentDescription = "Back",
-                            tint = Color(0xFF1C1B1F)
+                            tint = Color(0xFF1C1B1F),
                         )
                     }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.White)
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.White),
             )
         },
         bottomBar = {
@@ -109,38 +109,40 @@ fun BillHistoryScreen(
                 onHomeClick = onHomeClick,
                 onProductsClick = onProductsClick,
                 onBillingClick = onBillingClick,
-                onSalesClick = {}
+                onSalesClick = {},
             )
-        }
+        },
     ) { innerPadding ->
         Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(Color(0xFFF8F9FE))
-                .padding(innerPadding)
+            modifier =
+                Modifier
+                    .fillMaxSize()
+                    .background(Color(0xFFF8F9FE))
+                    .padding(innerPadding),
         ) {
             // Analytics Row
             Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(16.dp),
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .padding(16.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 Card(
                     modifier = Modifier.weight(1f),
                     shape = RoundedCornerShape(14.dp),
-                    colors = CardDefaults.cardColors(containerColor = Color(0xFF673AB7))
+                    colors = CardDefaults.cardColors(containerColor = Color(0xFF673AB7)),
                 ) {
                     Column(
                         modifier = Modifier.padding(14.dp),
-                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                        verticalArrangement = Arrangement.spacedBy(4.dp),
                     ) {
                         Text("Total Revenue", fontSize = 11.sp, color = Color.White.copy(alpha = 0.8f))
                         Text(
                             text = "₹${String.format(Locale.getDefault(), "%.2f", uiState.totalRevenue)}",
                             fontSize = 18.sp,
                             fontWeight = FontWeight.Bold,
-                            color = Color.White
+                            color = Color.White,
                         )
                     }
                 }
@@ -148,18 +150,18 @@ fun BillHistoryScreen(
                 Card(
                     modifier = Modifier.weight(1f),
                     shape = RoundedCornerShape(14.dp),
-                    colors = CardDefaults.cardColors(containerColor = Color(0xFF2E7D32))
+                    colors = CardDefaults.cardColors(containerColor = Color(0xFF2E7D32)),
                 ) {
                     Column(
                         modifier = Modifier.padding(14.dp),
-                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                        verticalArrangement = Arrangement.spacedBy(4.dp),
                     ) {
                         Text("Total Bills", fontSize = 11.sp, color = Color.White.copy(alpha = 0.8f))
                         Text(
                             text = "${uiState.totalBillsCount} Orders",
                             fontSize = 18.sp,
                             fontWeight = FontWeight.Bold,
-                            color = Color.White
+                            color = Color.White,
                         )
                     }
                 }
@@ -174,20 +176,22 @@ fun BillHistoryScreen(
                     Icon(
                         imageVector = Icons.Default.Search,
                         contentDescription = null,
-                        tint = Color.Gray
+                        tint = Color.Gray,
                     )
                 },
                 singleLine = true,
-                colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = Color(0xFF673AB7),
-                    unfocusedBorderColor = Color.LightGray.copy(alpha = 0.5f),
-                    focusedContainerColor = Color.White,
-                    unfocusedContainerColor = Color.White
-                ),
+                colors =
+                    OutlinedTextFieldDefaults.colors(
+                        focusedBorderColor = Color(0xFF673AB7),
+                        unfocusedBorderColor = Color.LightGray.copy(alpha = 0.5f),
+                        focusedContainerColor = Color.White,
+                        unfocusedContainerColor = Color.White,
+                    ),
                 shape = RoundedCornerShape(12.dp),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp)
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp),
             )
 
             Spacer(modifier = Modifier.height(12.dp))
@@ -199,27 +203,29 @@ fun BillHistoryScreen(
                 }
             } else if (uiState.filteredBills.isEmpty()) {
                 Box(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(32.dp),
-                    contentAlignment = Alignment.Center
+                    modifier =
+                        Modifier
+                            .fillMaxSize()
+                            .padding(32.dp),
+                    contentAlignment = Alignment.Center,
                 ) {
                     Column(
                         horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.Center
+                        verticalArrangement = Arrangement.Center,
                     ) {
                         Box(
-                            modifier = Modifier
-                                .size(64.dp)
-                                .clip(CircleShape)
-                                .background(Color(0xFFEDE7F6)),
-                            contentAlignment = Alignment.Center
+                            modifier =
+                                Modifier
+                                    .size(64.dp)
+                                    .clip(CircleShape)
+                                    .background(Color(0xFFEDE7F6)),
+                            contentAlignment = Alignment.Center,
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Receipt,
                                 contentDescription = null,
                                 tint = Color(0xFF673AB7),
-                                modifier = Modifier.size(32.dp)
+                                modifier = Modifier.size(32.dp),
                             )
                         }
                         Spacer(modifier = Modifier.height(12.dp))
@@ -227,35 +233,36 @@ fun BillHistoryScreen(
                             text = "No Bills Found",
                             fontSize = 16.sp,
                             fontWeight = FontWeight.Bold,
-                            color = Color(0xFF1C1B1F)
+                            color = Color(0xFF1C1B1F),
                         )
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
                             text = "Generated bills will appear here.",
                             fontSize = 12.sp,
-                            color = Color.Gray
+                            color = Color.Gray,
                         )
                     }
                 }
             } else {
                 LazyColumn(
                     modifier = Modifier.fillMaxSize(),
-                    contentPadding = androidx.compose.foundation.layout.PaddingValues(
-                        start = 16.dp,
-                        end = 16.dp,
-                        bottom = 16.dp
-                    ),
-                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                    contentPadding =
+                        androidx.compose.foundation.layout.PaddingValues(
+                            start = 16.dp,
+                            end = 16.dp,
+                            bottom = 16.dp,
+                        ),
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
                     items(
                         items = uiState.filteredBills,
-                        key = { it.id }
+                        key = { it.id },
                     ) { bill ->
                         BillHistoryCard(
                             bill = bill,
                             onClick = { viewModel.selectBill(bill) },
                             onPrintClick = { viewModel.rePrintBill(bill) },
-                            onDeleteClick = { billToDelete = bill }
+                            onDeleteClick = { billToDelete = bill },
                         )
                     }
                 }
@@ -270,7 +277,7 @@ fun BillHistoryScreen(
             shopName = shopName,
             upiId = upiId,
             onPrintClick = { viewModel.rePrintBill(bill) },
-            onDismiss = viewModel::clearSelectedBill
+            onDismiss = viewModel::clearSelectedBill,
         )
     }
 
@@ -284,7 +291,7 @@ fun BillHistoryScreen(
                 viewModel.deleteBill(bill)
                 billToDelete = null
             },
-            onDismiss = { billToDelete = null }
+            onDismiss = { billToDelete = null },
         )
     }
 }
@@ -294,41 +301,43 @@ private fun BillHistoryCard(
     bill: Bill,
     onClick: () -> Unit,
     onPrintClick: () -> Unit,
-    onDeleteClick: () -> Unit
+    onDeleteClick: () -> Unit,
 ) {
     val dateFormat = remember { SimpleDateFormat("dd MMM, hh:mm a", Locale.getDefault()) }
     val formattedDate = remember(bill.createdAt) { dateFormat.format(Date(bill.createdAt)) }
 
     Card(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable(onClick = onClick),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .clickable(onClick = onClick),
         shape = RoundedCornerShape(14.dp),
         colors = CardDefaults.cardColors(containerColor = Color.White),
-        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
+        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
     ) {
         Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(14.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
+                verticalAlignment = Alignment.CenterVertically,
             ) {
                 Column {
                     Text(
                         text = bill.billNumber,
                         fontSize = 15.sp,
                         fontWeight = FontWeight.Bold,
-                        color = Color(0xFF1C1B1F)
+                        color = Color(0xFF1C1B1F),
                     )
                     Text(
                         text = "$formattedDate • ${bill.items.size} Items",
                         fontSize = 11.sp,
-                        color = Color.Gray
+                        color = Color.Gray,
                     )
                 }
 
@@ -336,36 +345,37 @@ private fun BillHistoryCard(
                     text = "₹${String.format(Locale.getDefault(), "%.2f", bill.totalAmount)}",
                     fontSize = 16.sp,
                     fontWeight = FontWeight.Bold,
-                    color = Color(0xFF2E7D32)
+                    color = Color(0xFF2E7D32),
                 )
             }
 
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
+                verticalAlignment = Alignment.CenterVertically,
             ) {
                 Row(
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    verticalAlignment = Alignment.CenterVertically
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
                         text = if (bill.customerName.isNotBlank()) bill.customerName else "Walk-in Customer",
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Medium,
-                        color = Color.DarkGray
+                        color = Color.DarkGray,
                     )
                     Box(
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(4.dp))
-                            .background(Color(0xFFEDE7F6))
-                            .padding(horizontal = 6.dp, vertical = 2.dp)
+                        modifier =
+                            Modifier
+                                .clip(RoundedCornerShape(4.dp))
+                                .background(Color(0xFFEDE7F6))
+                                .padding(horizontal = 6.dp, vertical = 2.dp),
                     ) {
                         Text(
                             text = bill.paymentMode,
                             fontSize = 10.sp,
                             fontWeight = FontWeight.Bold,
-                            color = Color(0xFF673AB7)
+                            color = Color(0xFF673AB7),
                         )
                     }
                 }
@@ -376,7 +386,7 @@ private fun BillHistoryCard(
                             imageVector = Icons.Default.Print,
                             contentDescription = "Print",
                             tint = Color(0xFF673AB7),
-                            modifier = Modifier.size(18.dp)
+                            modifier = Modifier.size(18.dp),
                         )
                     }
 
@@ -385,7 +395,7 @@ private fun BillHistoryCard(
                             imageVector = Icons.Default.DeleteOutline,
                             contentDescription = "Delete",
                             tint = Color.Red,
-                            modifier = Modifier.size(18.dp)
+                            modifier = Modifier.size(18.dp),
                         )
                     }
                 }

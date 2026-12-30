@@ -16,14 +16,13 @@ import com.mobile.ui.state.HomeUiState
 import java.util.Locale
 
 @Composable
-fun ShopMetricCard(
-    uiState: HomeUiState = HomeUiState()
-) {
-    val salesFormatted = if (uiState.todaysSales % 1.0 == 0.0) {
-        "₹${String.format(Locale.getDefault(), "%,.0f", uiState.todaysSales)}"
-    } else {
-        "₹${String.format(Locale.getDefault(), "%,.2f", uiState.todaysSales)}"
-    }
+fun ShopMetricCard(uiState: HomeUiState = HomeUiState()) {
+    val salesFormatted =
+        if (uiState.todaysSales % 1.0 == 0.0) {
+            "₹${String.format(Locale.getDefault(), "%,.0f", uiState.todaysSales)}"
+        } else {
+            "₹${String.format(Locale.getDefault(), "%,.2f", uiState.todaysSales)}"
+        }
     val billsFormatted = String.format(Locale.getDefault(), "%,d", uiState.todaysBillsCount)
     val stockFormatted = String.format(Locale.getDefault(), "%,d", uiState.totalItemsInStock)
     val lowStockFormatted = String.format(Locale.getDefault(), "%,d", uiState.lowStockCount)
@@ -36,7 +35,7 @@ fun ShopMetricCard(
                 icon = Icons.Default.ShoppingBag,
                 iconBg = Color(0xFFE8F5E9),
                 iconTint = Color(0xFF2E7D32),
-                modifier = Modifier.weight(1f)
+                modifier = Modifier.weight(1f),
             )
             MetricCard(
                 title = "Today's Bills",
@@ -44,7 +43,7 @@ fun ShopMetricCard(
                 icon = Icons.Default.Receipt,
                 iconBg = Color(0xFFE3F2FD),
                 iconTint = Color(0xFF1976D2),
-                modifier = Modifier.weight(1f)
+                modifier = Modifier.weight(1f),
             )
         }
 
@@ -55,7 +54,7 @@ fun ShopMetricCard(
                 icon = Icons.Default.Inventory2,
                 iconBg = Color(0xFFFFF3E0),
                 iconTint = Color(0xFFF57C00),
-                modifier = Modifier.weight(1f)
+                modifier = Modifier.weight(1f),
             )
             MetricCard(
                 title = "Low Stock",
@@ -63,7 +62,7 @@ fun ShopMetricCard(
                 icon = Icons.Default.Warning,
                 iconBg = Color(0xFFFFEBEE),
                 iconTint = Color(0xFFD32F2F),
-                modifier = Modifier.weight(1f)
+                modifier = Modifier.weight(1f),
             )
         }
     }

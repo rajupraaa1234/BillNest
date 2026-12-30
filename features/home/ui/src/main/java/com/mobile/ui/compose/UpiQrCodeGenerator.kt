@@ -28,8 +28,11 @@ import com.google.zxing.common.BitMatrix
 import com.google.zxing.qrcode.QRCodeWriter
 import java.util.Locale
 
-fun generateQrCodeBitmap(content: String, size: Int = 400): Bitmap? {
-    return try {
+fun generateQrCodeBitmap(
+    content: String,
+    size: Int = 400,
+): Bitmap? =
+    try {
         val writer = QRCodeWriter()
         val bitMatrix: BitMatrix = writer.encode(content, BarcodeFormat.QR_CODE, size, size)
         val width = bitMatrix.width
@@ -45,7 +48,6 @@ fun generateQrCodeBitmap(content: String, size: Int = 400): Bitmap? {
     } catch (_: Exception) {
         null
     }
-}
 
 @Composable
 fun UpiQrCodeView(
@@ -53,34 +55,37 @@ fun UpiQrCodeView(
     shopName: String,
     amount: Double,
     billNumber: String,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     if (upiId.isBlank() || amount <= 0) return
 
-    val upiUri = remember(upiId, shopName, amount, billNumber) {
-        val encodedShop = Uri.encode(shopName)
-        val amountStr = String.format(Locale.US, "%.2f", amount)
-        val note = Uri.encode("Bill_$billNumber")
-        "upi://pay?pa=$upiId&pn=$encodedShop&am=$amountStr&cu=INR&tn=$note"
-    }
+    val upiUri =
+        remember(upiId, shopName, amount, billNumber) {
+            val encodedShop = Uri.encode(shopName)
+            val amountStr = String.format(Locale.US, "%.2f", amount)
+            val note = Uri.encode("Bill_$billNumber")
+            "upi://pay?pa=$upiId&pn=$encodedShop&am=$amountStr&cu=INR&tn=$note"
+        }
 
-    val qrBitmap = remember(upiUri) {
-        generateQrCodeBitmap(upiUri, 400)
-    }
+    val qrBitmap =
+        remember(upiUri) {
+            generateQrCodeBitmap(upiUri, 400)
+        }
 
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
-        modifier = modifier
-            .clip(RoundedCornerShape(10.dp))
-            .background(Color.White)
-            .border(1.dp, Color.LightGray.copy(alpha = 0.5f), RoundedCornerShape(10.dp))
-            .padding(8.dp)
+        modifier =
+            modifier
+                .clip(RoundedCornerShape(10.dp))
+                .background(Color.White)
+                .border(1.dp, Color.LightGray.copy(alpha = 0.5f), RoundedCornerShape(10.dp))
+                .padding(8.dp),
     ) {
         Text(
             text = "SCAN & PAY VIA UPI",
             fontSize = 10.sp,
             fontWeight = FontWeight.Bold,
-            color = Color(0xFF673AB7)
+            color = Color(0xFF673AB7),
         )
 
         Spacer(modifier = Modifier.height(4.dp))
@@ -89,14 +94,15 @@ fun UpiQrCodeView(
             Image(
                 bitmap = qrBitmap.asImageBitmap(),
                 contentDescription = "UPI Payment QR Code",
-                modifier = Modifier.size(110.dp)
+                modifier = Modifier.size(110.dp),
             )
         } else {
             Box(
-                modifier = Modifier
-                    .size(110.dp)
-                    .background(Color.LightGray.copy(alpha = 0.2f)),
-                contentAlignment = Alignment.Center
+                modifier =
+                    Modifier
+                        .size(110.dp)
+                        .background(Color.LightGray.copy(alpha = 0.2f)),
+                contentAlignment = Alignment.Center,
             ) {
                 Text("QR Code Error", fontSize = 10.sp, color = Color.Gray)
             }
@@ -108,14 +114,14 @@ fun UpiQrCodeView(
             text = "UPI: $upiId",
             fontSize = 9.sp,
             fontWeight = FontWeight.SemiBold,
-            color = Color.DarkGray
+            color = Color.DarkGray,
         )
 
         Text(
             text = "Amount: ₹${String.format(Locale.getDefault(), "%.2f", amount)}",
             fontSize = 11.sp,
             fontWeight = FontWeight.Bold,
-            color = Color(0xFF2E7D32)
+            color = Color(0xFF2E7D32),
         )
     }
 }

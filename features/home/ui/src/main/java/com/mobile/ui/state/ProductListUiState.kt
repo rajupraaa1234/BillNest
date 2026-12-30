@@ -7,19 +7,21 @@ data class ProductListUiState(
     val isLoading: Boolean = true,
     val searchQuery: String = "",
     val selectedCategory: String = "All",
-    val selectedProduct: InventoryItem? = null
+    val selectedProduct: InventoryItem? = null,
 ) {
     val filteredProducts: List<InventoryItem>
-        get() = products.filter { item ->
-            val matchesQuery = searchQuery.isBlank() ||
-                    item.name.contains(searchQuery, ignoreCase = true) ||
-                    item.category.contains(searchQuery, ignoreCase = true) ||
-                    (item.barcode?.contains(searchQuery, ignoreCase = true) == true)
+        get() =
+            products.filter { item ->
+                val matchesQuery =
+                    searchQuery.isBlank() ||
+                        item.name.contains(searchQuery, ignoreCase = true) ||
+                        item.category.contains(searchQuery, ignoreCase = true) ||
+                        (item.barcode?.contains(searchQuery, ignoreCase = true) == true)
 
-            val matchesCategory = selectedCategory == "All" || item.category.equals(selectedCategory, ignoreCase = true)
+                val matchesCategory = selectedCategory == "All" || item.category.equals(selectedCategory, ignoreCase = true)
 
-            matchesQuery && matchesCategory
-        }
+                matchesQuery && matchesCategory
+            }
 
     val totalProductsCount: Int
         get() = filteredProducts.size

@@ -4,5 +4,5 @@ data class ShopDetails(
     val shopName: String,
     val logoUri: String? = null,
     val businessType: String = "Grocery",
-    val isSetupComplete: Boolean = false
+    val isSetupComplete: Boolean = false,
 )

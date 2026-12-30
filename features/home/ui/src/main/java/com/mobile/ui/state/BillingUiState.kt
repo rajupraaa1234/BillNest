@@ -28,5 +28,5 @@ data class BillingUiState(
     val weightDialogProduct: InventoryItem? = null,
     val lastGeneratedBill: Bill? = null,
     val isLoading: Boolean = false,
-    val toastMessage: String? = null
+    val toastMessage: String? = null,
 )

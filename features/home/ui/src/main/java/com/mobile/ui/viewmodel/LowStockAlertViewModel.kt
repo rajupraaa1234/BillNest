@@ -16,39 +16,43 @@ import javax.inject.Inject
 data class LowStockUiState(
     val lowStockItems: List<InventoryItem> = emptyList(),
     val isLoading: Boolean = false,
-    val toastMessage: String? = null
+    val toastMessage: String? = null,
 )
 
 @HiltViewModel
-class LowStockAlertViewModel @Inject constructor(
-    private val repository: InventoryRepository
-) : ViewModel() {
+class LowStockAlertViewModel
+    @Inject
+    constructor(
+        private val repository: InventoryRepository,
+    ) : ViewModel() {
+        private val _uiState = MutableStateFlow(LowStockUiState())
+        val uiState: StateFlow<LowStockUiState> = _uiState.asStateFlow()
 
-    private val _uiState = MutableStateFlow(LowStockUiState())
-    val uiState: StateFlow<LowStockUiState> = _uiState.asStateFlow()
+        init {
+            observeLowStock()
+        }
 
-    init {
-        observeLowStock()
-    }
-
-    private fun observeLowStock() {
-        viewModelScope.launch {
-            _uiState.update { it.copy(isLoading = true) }
-            repository.getLowStockItems().collectLatest { items ->
-                _uiState.update { it.copy(lowStockItems = items, isLoading = false) }
+        private fun observeLowStock() {
+            viewModelScope.launch {
+                _uiState.update { it.copy(isLoading = true) }
+                repository.getLowStockItems().collectLatest { items ->
+                    _uiState.update { it.copy(lowStockItems = items, isLoading = false) }
+                }
             }
         }
-    }
 
-    fun refillStock(item: InventoryItem, additionalQty: Double) {
-        viewModelScope.launch {
-            val updated = item.copy(quantity = item.quantity + additionalQty)
-            repository.updateItem(updated)
-            _uiState.update { it.copy(toastMessage = "Added +$additionalQty ${item.unit} to ${item.name} stock!") }
+        fun refillStock(
+            item: InventoryItem,
+            additionalQty: Double,
+        ) {
+            viewModelScope.launch {
+                val updated = item.copy(quantity = item.quantity + additionalQty)
+                repository.updateItem(updated)
+                _uiState.update { it.copy(toastMessage = "Added +$additionalQty ${item.unit} to ${item.name} stock!") }
+            }
+        }
+
+        fun clearToastMessage() {
+            _uiState.update { it.copy(toastMessage = null) }
         }
     }
-
-    fun clearToastMessage() {
-        _uiState.update { it.copy(toastMessage = null) }
-    }
-}

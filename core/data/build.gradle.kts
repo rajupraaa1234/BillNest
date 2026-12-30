@@ -7,9 +7,10 @@ plugins {
 android {
     namespace = "com.mobile.core.data"
     compileSdk {
-        version = release(36) {
-            minorApiLevel = 1
-        }
+        version =
+            release(36) {
+                minorApiLevel = 1
+            }
     }
 
     defaultConfig {

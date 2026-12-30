@@ -58,13 +58,15 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.mobile.core.data.repository.DataBackupEntryPoint
 import com.mobile.core.data.repository.DataBackupRepository
+import com.mobile.sdk.compose.R
 import com.mobile.sdk.compose.components.ShopLogoImage
+import com.mobile.sdk.compose.theme.Dimens
 import dagger.hilt.android.EntryPointAccessors
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
@@ -183,17 +185,17 @@ fun ShopSetupScreen(
                 Modifier
                     .fillMaxSize()
                     .padding(innerPadding)
-                    .padding(horizontal = 24.dp)
+                    .padding(horizontal = Dimens.paddingExtraLarge)
                     .verticalScroll(rememberScrollState()),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Spacer(modifier = Modifier.height(24.dp))
+            Spacer(modifier = Modifier.height(Dimens.paddingExtraLarge))
 
             Box(
                 modifier =
                     Modifier
                         .size(80.dp)
-                        .clip(RoundedCornerShape(20.dp))
+                        .clip(RoundedCornerShape(Dimens.cornerExtraLarge))
                         .background(Color(0xFF673AB7)),
                 contentAlignment = Alignment.Center,
             ) {
@@ -205,7 +207,7 @@ fun ShopSetupScreen(
                 )
             }
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(Dimens.paddingLarge))
 
             Text(
                 text = "Set Up Your Shop",
@@ -215,7 +217,7 @@ fun ShopSetupScreen(
                 color = MaterialTheme.colorScheme.onSurface,
             )
 
-            Spacer(modifier = Modifier.height(6.dp))
+            Spacer(modifier = Modifier.height(Dimens.cornerSmall))
 
             Text(
                 text = "A few details to personalize your BillNest experience.",
@@ -251,23 +253,23 @@ fun ShopSetupScreen(
                         imageVector = Icons.Default.Edit,
                         contentDescription = "Choose Logo",
                         tint = Color.White,
-                        modifier = Modifier.size(16.dp),
+                        modifier = Modifier.size(Dimens.iconSizeSmall),
                     )
                 }
             }
 
             TextButton(
                 onClick = { imagePickerLauncher.launch("image/*") },
-                modifier = Modifier.padding(top = 4.dp),
+                modifier = Modifier.padding(top = Dimens.paddingExtraSmall),
             ) {
                 Text(
                     text = if (selectedLogoUri == null) "Upload Shop Logo" else "Change Logo",
-                    fontSize = 13.sp,
+                    fontSize = Dimens.fontSizeSubhead,
                     color = Color(0xFF673AB7),
                 )
             }
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(Dimens.paddingLarge))
 
             // Shop Name Field
             OutlinedTextField(
@@ -277,7 +279,7 @@ fun ShopSetupScreen(
                     if (it.isNotBlank()) isError = false
                 },
                 label = { Text("Shop / Mart Name *") },
-                placeholder = { Text("Pinkvity General Store") },
+                placeholder = { Text(stringResource(R.string.default_shop_name)) },
                 leadingIcon = {
                     Icon(
                         imageVector = Icons.Default.Storefront,
@@ -297,7 +299,7 @@ fun ShopSetupScreen(
                 modifier = Modifier.fillMaxWidth(),
             )
 
-            Spacer(modifier = Modifier.height(24.dp))
+            Spacer(modifier = Modifier.height(Dimens.paddingExtraLarge))
 
             // Business Type Section
             Text(
@@ -307,14 +309,14 @@ fun ShopSetupScreen(
                 modifier = Modifier.fillMaxWidth(),
             )
 
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(Dimens.paddingMedium))
 
             // Grid of Business Types (2 columns x 3 rows)
-            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(Dimens.cornerMedium)) {
                 for (i in businessTypes.indices step 2) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        horizontalArrangement = Arrangement.spacedBy(Dimens.cornerMedium),
                     ) {
                         val item1 = businessTypes[i]
                         val isSelected1 = item1.name == selectedBusinessType
@@ -343,7 +345,7 @@ fun ShopSetupScreen(
                 }
             }
 
-            Spacer(modifier = Modifier.height(32.dp))
+            Spacer(modifier = Modifier.height(Dimens.paddingHuge))
 
             // Continue Button
             Button(
@@ -357,33 +359,33 @@ fun ShopSetupScreen(
                 modifier =
                     Modifier
                         .fillMaxWidth()
-                        .height(52.dp),
-                shape = RoundedCornerShape(26.dp),
+                        .height(Dimens.buttonHeightLarge),
+                shape = RoundedCornerShape(Dimens.cornerPill),
                 colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF673AB7)),
             ) {
                 Text(
                     text = "Continue  →",
-                    fontSize = 17.sp,
+                    fontSize = Dimens.fontSizeHeadline,
                     fontWeight = FontWeight.Bold,
                 )
             }
 
-            Spacer(modifier = Modifier.height(24.dp))
+            Spacer(modifier = Modifier.height(Dimens.paddingExtraLarge))
 
             // Offline Data Backup & Migration Section
             Card(
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(16.dp),
+                shape = RoundedCornerShape(Dimens.cornerLarge),
                 colors = CardDefaults.cardColors(containerColor = Color(0xFFF8F9FE)),
-                border = androidx.compose.foundation.BorderStroke(1.dp, Color.LightGray.copy(alpha = 0.5f)),
+                border = androidx.compose.foundation.BorderStroke(Dimens.paddingTiny / 2, Color.LightGray.copy(alpha = 0.5f)),
             ) {
                 Column(
-                    modifier = Modifier.padding(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                    modifier = Modifier.padding(Dimens.paddingLarge),
+                    verticalArrangement = Arrangement.spacedBy(Dimens.paddingMedium),
                 ) {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        horizontalArrangement = Arrangement.spacedBy(Dimens.paddingSmall),
                     ) {
                         Icon(
                             imageVector = Icons.Default.Save,
@@ -392,14 +394,14 @@ fun ShopSetupScreen(
                         )
                         Column {
                             Text(
-                                text = "Offline Device Migration",
-                                fontSize = 14.sp,
+                                text = stringResource(R.string.title_backup_restore),
+                                fontSize = Dimens.fontSizeTitle,
                                 fontWeight = FontWeight.Bold,
                                 color = Color(0xFF1C1B1F),
                             )
                             Text(
-                                text = "Export or restore all products & bills to another device",
-                                fontSize = 11.sp,
+                                text = stringResource(R.string.subtitle_backup_restore),
+                                fontSize = Dimens.fontSizeSmall,
                                 color = Color.Gray,
                             )
                         }
@@ -407,7 +409,7 @@ fun ShopSetupScreen(
 
                     Row(
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        horizontalArrangement = Arrangement.spacedBy(Dimens.cornerMedium),
                     ) {
                         OutlinedButton(
                             onClick = {
@@ -415,15 +417,15 @@ fun ShopSetupScreen(
                                 exportLauncher.launch("BillNest_Backup_$timestamp.json")
                             },
                             modifier = Modifier.weight(1f),
-                            shape = RoundedCornerShape(12.dp),
+                            shape = RoundedCornerShape(Dimens.cornerMedium),
                         ) {
                             Icon(
                                 imageVector = Icons.Default.FileUpload,
                                 contentDescription = null,
-                                modifier = Modifier.size(16.dp),
+                                modifier = Modifier.size(Dimens.iconSizeSmall),
                             )
-                            Spacer(modifier = Modifier.width(4.dp))
-                            Text("Export Backup", fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                            Spacer(modifier = Modifier.width(Dimens.paddingExtraSmall))
+                            Text(stringResource(R.string.btn_export_backup), fontSize = Dimens.fontSizeBody, fontWeight = FontWeight.Bold)
                         }
 
                         Button(
@@ -431,22 +433,22 @@ fun ShopSetupScreen(
                                 importLauncher.launch(arrayOf("application/json", "*/*"))
                             },
                             modifier = Modifier.weight(1f),
-                            shape = RoundedCornerShape(12.dp),
+                            shape = RoundedCornerShape(Dimens.cornerMedium),
                             colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF673AB7)),
                         ) {
                             Icon(
                                 imageVector = Icons.Default.FileDownload,
                                 contentDescription = null,
-                                modifier = Modifier.size(16.dp),
+                                modifier = Modifier.size(Dimens.iconSizeSmall),
                             )
-                            Spacer(modifier = Modifier.width(4.dp))
-                            Text("Import Backup", fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                            Spacer(modifier = Modifier.width(Dimens.paddingExtraSmall))
+                            Text(stringResource(R.string.btn_import_backup), fontSize = Dimens.fontSizeBody, fontWeight = FontWeight.Bold)
                         }
                     }
                 }
             }
 
-            Spacer(modifier = Modifier.height(24.dp))
+            Spacer(modifier = Modifier.height(Dimens.paddingExtraLarge))
         }
     }
 }
@@ -466,11 +468,11 @@ private fun BusinessTypeCard(
     Box(
         modifier =
             modifier
-                .clip(RoundedCornerShape(12.dp))
+                .clip(RoundedCornerShape(Dimens.cornerMedium))
                 .background(backgroundColor)
-                .border(1.dp, borderColor, RoundedCornerShape(12.dp))
+                .border(Dimens.paddingTiny / 2, borderColor, RoundedCornerShape(Dimens.cornerMedium))
                 .clickable(onClick = onClick)
-                .padding(vertical = 14.dp, horizontal = 12.dp),
+                .padding(vertical = Dimens.cornerLarge, horizontal = Dimens.paddingMedium),
         contentAlignment = Alignment.Center,
     ) {
         Column(
@@ -482,13 +484,13 @@ private fun BusinessTypeCard(
                     imageVector = item.icon,
                     contentDescription = item.name,
                     tint = contentColor,
-                    modifier = Modifier.size(24.dp),
+                    modifier = Modifier.size(Dimens.iconSizeLarge),
                 )
                 if (isSelected) {
                     Box(
                         modifier =
                             Modifier
-                                .size(14.dp)
+                                .size(Dimens.iconSizeSmall)
                                 .clip(CircleShape)
                                 .background(Color.White),
                         contentAlignment = Alignment.Center,
@@ -497,17 +499,17 @@ private fun BusinessTypeCard(
                             imageVector = Icons.Default.Check,
                             contentDescription = null,
                             tint = Color(0xFF673AB7),
-                            modifier = Modifier.size(10.dp),
+                            modifier = Modifier.size(Dimens.iconSizeTiny),
                         )
                     }
                 }
             }
 
-            Spacer(modifier = Modifier.height(6.dp))
+            Spacer(modifier = Modifier.height(Dimens.cornerSmall))
 
             Text(
                 text = item.name,
-                fontSize = 13.sp,
+                fontSize = Dimens.fontSizeSubhead,
                 fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
                 color = contentColor,
             )

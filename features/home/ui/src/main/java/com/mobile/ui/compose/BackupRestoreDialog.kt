@@ -39,11 +39,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import com.mobile.core.data.repository.DataBackupEntryPoint
+import com.mobile.sdk.compose.R
+import com.mobile.sdk.compose.theme.Dimens
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -123,19 +124,19 @@ fun BackupRestoreDialog(
 
     Dialog(onDismissRequest = onDismiss) {
         Surface(
-            shape = RoundedCornerShape(20.dp),
+            shape = RoundedCornerShape(Dimens.cornerExtraLarge),
             color = Color.White,
             modifier =
                 Modifier
                     .fillMaxWidth()
-                    .padding(8.dp),
+                    .padding(Dimens.paddingSmall),
         ) {
             Column(
                 modifier =
                     Modifier
                         .fillMaxWidth()
-                        .padding(20.dp),
-                verticalArrangement = Arrangement.spacedBy(16.dp),
+                        .padding(Dimens.paddingLarge),
+                verticalArrangement = Arrangement.spacedBy(Dimens.paddingLarge),
             ) {
                 // Header
                 Row(
@@ -145,12 +146,12 @@ fun BackupRestoreDialog(
                 ) {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        horizontalArrangement = Arrangement.spacedBy(Dimens.paddingMedium),
                     ) {
                         Box(
                             modifier =
                                 Modifier
-                                    .size(40.dp)
+                                    .size(Dimens.iconSizeExtraLarge)
                                     .clip(CircleShape)
                                     .background(Color(0xFFEDE7F6)),
                             contentAlignment = Alignment.Center,
@@ -164,59 +165,53 @@ fun BackupRestoreDialog(
 
                         Column {
                             Text(
-                                text = "Backup & Restore Data",
-                                fontSize = 16.sp,
+                                text = stringResource(R.string.title_backup_restore),
+                                fontSize = Dimens.fontSizeHeader,
                                 fontWeight = FontWeight.Bold,
                                 color = Color(0xFF1C1B1F),
                             )
                             Text(
-                                text = "Offline device data migration",
-                                fontSize = 12.sp,
+                                text = stringResource(R.string.subtitle_backup_restore),
+                                fontSize = Dimens.fontSizeBody,
                                 color = Color.Gray,
                             )
                         }
                     }
 
                     IconButton(onClick = onDismiss) {
-                        Icon(imageVector = Icons.Default.Close, contentDescription = "Close")
+                        Icon(imageVector = Icons.Default.Close, contentDescription = stringResource(R.string.btn_close))
                     }
                 }
 
                 HorizontalDivider()
 
                 Text(
-                    text = "Export your store's inventory, bill history, and shop settings to a JSON file to transfer to another device, or restore data from a previous backup file.",
-                    fontSize = 12.sp,
+                    text = stringResource(R.string.subtitle_backup_restore),
+                    fontSize = Dimens.fontSizeBody,
                     color = Color.DarkGray,
-                    lineHeight = 16.sp,
                 )
 
                 // Export Card Action
                 Card(
                     modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(12.dp),
+                    shape = RoundedCornerShape(Dimens.cornerMedium),
                     colors = CardDefaults.cardColors(containerColor = Color(0xFFF8F9FE)),
-                    border = androidx.compose.foundation.BorderStroke(1.dp, Color.LightGray.copy(alpha = 0.4f)),
+                    border = androidx.compose.foundation.BorderStroke(Dimens.paddingTiny, Color.LightGray.copy(alpha = 0.4f)),
                 ) {
                     Row(
                         modifier =
                             Modifier
                                 .fillMaxWidth()
-                                .padding(14.dp),
+                                .padding(Dimens.paddingMedium),
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "📤 Export Data Backup",
-                                fontSize = 13.sp,
+                                text = stringResource(R.string.btn_export_backup),
+                                fontSize = Dimens.fontSizeSubhead,
                                 fontWeight = FontWeight.Bold,
                                 color = Color(0xFF1C1B1F),
-                            )
-                            Text(
-                                text = "Save backup file to device or share",
-                                fontSize = 11.sp,
-                                color = Color.Gray,
                             )
                         }
 
@@ -225,16 +220,16 @@ fun BackupRestoreDialog(
                                 val timestamp = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.getDefault()).format(Date())
                                 exportLauncher.launch("BillNest_Backup_$timestamp.json")
                             },
-                            shape = RoundedCornerShape(10.dp),
+                            shape = RoundedCornerShape(Dimens.cornerMedium),
                             colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF673AB7)),
                         ) {
                             Icon(
                                 imageVector = Icons.Default.FileUpload,
                                 contentDescription = null,
-                                modifier = Modifier.size(16.dp),
+                                modifier = Modifier.size(Dimens.iconSizeSmall),
                             )
-                            Spacer(modifier = Modifier.width(4.dp))
-                            Text("Export", fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                            Spacer(modifier = Modifier.width(Dimens.paddingExtraSmall))
+                            Text(stringResource(R.string.btn_export_backup), fontSize = Dimens.fontSizeBody, fontWeight = FontWeight.Bold)
                         }
                     }
                 }
@@ -242,29 +237,24 @@ fun BackupRestoreDialog(
                 // Import Card Action
                 Card(
                     modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(12.dp),
+                    shape = RoundedCornerShape(Dimens.cornerMedium),
                     colors = CardDefaults.cardColors(containerColor = Color(0xFFE8F5E9)),
-                    border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFA5D6A7)),
+                    border = androidx.compose.foundation.BorderStroke(Dimens.paddingTiny, Color(0xFFA5D6A7)),
                 ) {
                     Row(
                         modifier =
                             Modifier
                                 .fillMaxWidth()
-                                .padding(14.dp),
+                                .padding(Dimens.paddingMedium),
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "📥 Import / Restore Data",
-                                fontSize = 13.sp,
+                                text = stringResource(R.string.btn_import_backup),
+                                fontSize = Dimens.fontSizeSubhead,
                                 fontWeight = FontWeight.Bold,
                                 color = Color(0xFF1B5E20),
-                            )
-                            Text(
-                                text = "Restore products & bills from backup file",
-                                fontSize = 11.sp,
-                                color = Color(0xFF2E7D32),
                             )
                         }
 
@@ -272,16 +262,16 @@ fun BackupRestoreDialog(
                             onClick = {
                                 importLauncher.launch(arrayOf("application/json", "*/*"))
                             },
-                            shape = RoundedCornerShape(10.dp),
+                            shape = RoundedCornerShape(Dimens.cornerMedium),
                             colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2E7D32)),
                         ) {
                             Icon(
                                 imageVector = Icons.Default.FileDownload,
                                 contentDescription = null,
-                                modifier = Modifier.size(16.dp),
+                                modifier = Modifier.size(Dimens.iconSizeSmall),
                             )
-                            Spacer(modifier = Modifier.width(4.dp))
-                            Text("Import", fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                            Spacer(modifier = Modifier.width(Dimens.paddingExtraSmall))
+                            Text(stringResource(R.string.btn_import_backup), fontSize = Dimens.fontSizeBody, fontWeight = FontWeight.Bold)
                         }
                     }
                 }
@@ -289,9 +279,9 @@ fun BackupRestoreDialog(
                 OutlinedButton(
                     onClick = onDismiss,
                     modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(10.dp),
+                    shape = RoundedCornerShape(Dimens.cornerMedium),
                 ) {
-                    Text("Close")
+                    Text(stringResource(R.string.btn_close))
                 }
             }
         }
